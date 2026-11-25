@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Físico-Química 3° · Entrenador Completo 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --navy: #0f2942;
+      --navy-mid: #1a3f63;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --emerald: #0d9488;
+      --emerald-soft: #e6f7f5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --space: #0b1220;
+      --space-card: #111c30;
+      --text: #1e293b;
+      --muted: #52637a;
+      --border: #d8e2ee;
+      --shadow: 0 8px 24px rgba(15, 41, 66, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header.app-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #1d3b72 60%, #4338ca 100%);
+      color: #fff;
+      padding: 18px 16px 16px;
+      box-shadow: 0 4px 18px rgba(15, 41, 66, 0.2);
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 1.42rem; letter-spacing: -0.01em; }
+    .brand p { margin: 3px 0 0; font-size: 0.9rem; color: #dbeafe; }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .controls-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.06);
+    }
+    .controls-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 9px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn, .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--navy);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover, .pill-btn:hover { border-color: var(--indigo); background: var(--indigo-soft); }
+    .tab-btn.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+    }
+    .pill-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    main.main-wrap { max-width: 1120px; margin: 18px auto 52px; padding: 0 14px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 { margin: 0; font-size: 1.22rem; color: var(--navy); }
+    .section-head h3 { margin: 0; font-size: 1.06rem; color: var(--navy); }
+
+    .alert-box {
+      background: var(--amber-soft);
+      border: 1px solid #f59e0b;
+      border-left: 6px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 0.91rem;
+    }
+    .alert-box.danger {
+      background: var(--red-soft);
+      border-color: #f87171;
+      border-left-color: var(--red);
+    }
+    .alert-box h3, .alert-box h4 { margin: 0 0 6px; font-size: 0.98rem; color: #92400e; }
+    .alert-box.danger h3, .alert-box.danger h4 { color: #991b1b; }
+    .alert-box ul { margin: 0; padding-left: 18px; }
+    .alert-box li { margin-bottom: 4px; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-soft); }
+    .btn-primary { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-emerald { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: #0b7d72; }
+    .btn-navy { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-mid); }
+    .btn-amber { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-sm { padding: 6px 10px; min-height: 36px; font-size: 0.82rem; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-exam { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+    .badge-ionic { background: #dbeafe; color: #1e40af; }
+    .badge-cov { background: var(--emerald-soft); color: #0f766e; }
+    .badge-met { background: #f3e8ff; color: #6b21a8; }
+
+    /* Grids & Lab */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Bohr Lab */
+    .nuclide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--indigo-soft);
+      border: 1px solid #c7d2fe;
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+    .nuclide-nums {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.05;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--indigo);
+    }
+    .nuclide-sym { font-size: 1.85rem; font-weight: 800; color: var(--navy); line-height: 1; }
+
+    .quantum-stage {
+      background: radial-gradient(circle at 28% 50%, #172542 0%, var(--space) 75%);
+      border-radius: 14px;
+      border: 1px solid #263554;
+      padding: 12px;
+      color: #e2e8f0;
+      text-align: center;
+    }
+    .quantum-stage svg { width: 100%; height: auto; max-width: 440px; display: block; margin: 0 auto; }
+
+    .step-banner {
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      color: #854d0e;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin: 10px 0;
+    }
+    .step-banner.ok { background: var(--green-soft); border-color: #86efac; color: #166534; }
+    .step-banner.err { background: var(--red-soft); border-color: #fca5a5; color: #991b1b; }
+
+    .inputs-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) { .inputs-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .field-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .field-box label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field-box input, .field-box select {
+      width: 100%;
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--navy);
+      background: #fff;
+    }
+
+    .shells-ctrl {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    @media (max-width: 500px) { .shells-ctrl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .shell-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 8px;
+      text-align: center;
+    }
+    .shell-card .sh-title { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .shell-card .sh-val { font-size: 1.08rem; font-weight: 800; color: var(--indigo); margin: 2px 0; }
+    .shell-btns { display: flex; justify-content: center; gap: 6px; }
+    .mini-btn {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1px solid #cbd5e1; background: #fff;
+      font-weight: 800; font-size: 1rem; cursor: pointer; color: var(--navy);
+    }
+    .mini-btn:hover { background: var(--indigo-soft); border-color: var(--indigo); }
+
+    select.clean-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #fff;
+      min-height: 40px;
+      max-width: 100%;
+    }
+
+    /* Lewis & Tables */
+    .lewis-board {
+      background: #fbfdff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .lewis-board svg { width: 100%; height: auto; max-width: 680px; display: block; margin: 0 auto; }
+
+    .table-wrap { overflow-x: auto; }
+    table.study-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.study-table th, table.study-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.study-table th { background: var(--surface-soft); color: var(--navy); font-weight: 700; }
+    table.study-table tr:nth-child(even) td { background: #fafcff; }
+
+    /* Equations & Penetration */
+    .eq-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .eq-formula {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 8px 0;
+    }
+    .coef-input {
+      width: 46px;
+      height: 36px;
+      border: 2px solid var(--indigo);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--indigo);
+      background: #fff;
+    }
+
+    /* Flashcards & Accordions */
+    details.guide-unit {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    details.guide-unit summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fbfdff;
+    }
+    details.guide-unit summary::-webkit-details-marker { display: none; }
+    details.guide-unit[open] summary { border-bottom: 1px solid var(--border); background: var(--surface-soft); }
+    .guide-body { padding: 14px 16px; font-size: 0.92rem; }
+
+    .fc-box {
+      perspective: 1000px;
+      max-width: 640px;
+      margin: 12px auto;
+    }
+    .fc-inner {
+      min-height: 220px;
+      border-radius: 16px;
+      border: 2px solid var(--indigo);
+      background: linear-gradient(160deg, #ffffff 0%, #f5f7ff 100%);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .fc-inner.flipped {
+      border-color: var(--emerald);
+      background: linear-gradient(160deg, #ffffff 0%, #edfaf8 100%);
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .quiz-option:hover { border-color: var(--indigo); background: var(--indigo-soft); }
+    .quiz-option.selected { border-color: var(--indigo); background: #e0e7ff; }
+    .quiz-option.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+    .quiz-option.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .flex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Cuatrimestre selector y Teoría Guiada */
+    .controls-inner { flex-direction: column; align-items: stretch; gap: 7px; }
+    .term-switch, .nav-tabs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .term-switch { padding-bottom: 7px; border-bottom: 1px dashed var(--border); }
+    .term-label { font-size: 0.78rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px; }
+    .pill-btn[data-term="2"].active { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); border-color: #0f766e; color: #fff; box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28); }
+    .tab-btn.term-dim { opacity: 0.58; }
+    .tab-btn.term-dim:hover, .tab-btn.term-dim.active { opacity: 1; }
+    .tab-btn.term-hi:not(.active) { border-color: #99f6e4; background: #f0fdfa; }
+
+    .badge-c1 { background: #dbeafe; color: #1e40af; }
+    .badge-c2 { background: var(--emerald-soft); color: #0f766e; border: 1px solid #99f6e4; }
+
+    .theory-hero {
+      background: linear-gradient(135deg, #0f2942 0%, #164e63 55%, #0d9488 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .theory-hero h2 { margin: 0 0 6px; font-size: 1.28rem; color: #fff; }
+    .theory-hero p { margin: 0 0 12px; color: #e0f2fe; font-size: 0.94rem; }
+    .roadmap-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 780px) { .roadmap-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 460px) { .roadmap-bar { grid-template-columns: 1fr; } }
+    .roadmap-step {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .roadmap-step:hover { background: rgba(255, 255, 255, 0.22); }
+    .roadmap-step.done { background: rgba(22, 163, 74, 0.35); border-color: #86efac; }
+
+    .teoria-stack { display: flex; flex-direction: column; gap: 16px; }
+    .step-badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--indigo);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border-radius: 8px;
+      padding: 4px 10px;
+      margin-right: 6px;
+    }
+    .step-badge-num.prio { background: var(--emerald); }
+
+    .pt-zones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .valence-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .traffic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    @media (max-width: 780px) {
+      .pt-zones-grid, .traffic-grid { grid-template-columns: 1fr; }
+      .valence-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 460px) {
+      .valence-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .zone-box {
+      border-radius: 12px;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .zone-metal { background: #eff6ff; border-color: #93c5fd; }
+    .zone-nonmetal { background: #ecfdf5; border-color: #6ee7b7; }
+    .zone-noble { background: #fefce8; border-color: #fde047; }
+    .zone-metalic { background: #f5f3ff; border-color: #c4b5fd; }
+
+    .val-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+    .val-chip strong { display: block; font-size: 0.96rem; color: var(--indigo); }
+
+    .recipe-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--indigo);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin: 10px 0;
+      font-size: 0.91rem;
+    }
+    .recipe-box.prio { border-left-color: var(--emerald); background: #f3fbf9; }
+    .walk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+    @media (max-width: 720px) { .walk-grid { grid-template-columns: 1fr; } }
+    .walk-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      overflow-wrap: break-word;
+    }
+    .code-chem {
+      display: inline-block;
+      background: #0f2942;
+      color: #e0f2fe;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-family: Consolas, monospace;
+      font-size: 0.92rem;
+    }
+    .mini-check-card {
+      background: #fbfdff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .mini-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .mini-opt-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 38px;
+    }
+    .mini-opt-btn:hover { border-color: var(--indigo); background: var(--indigo-soft); }
+    .mini-opt-btn.ok { background: var(--green-soft); border-color: var(--green); color: #14532d; }
+    .mini-opt-btn.err { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+    @media (max-width: 780px) { .controls-bar { position: static; } }
+  </style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="container">
+    <div class="header-top">
+      <div class="brand">
+        <h1>⚛️ Físico-Química 3° · Entrenador Completo 2026</h1>
+        <p>Teoría guiada desde cero + Carpeta ordenada + 2 Evaluaciones reales · Meta: sacar 8 en 2° Cuatrimestre</p>
+      </div>
+      <div class="stats-row">
+        <span class="stat-pill" id="statCuat2">🎯 2° Cuat.: — (Meta 8)</span>
+        <span class="stat-pill" id="statBohr">⚛️ Bohr/Iones: 0</span>
+        <span class="stat-pill" id="statFc">🃏 Tarjetas: 0/32</span>
+        <span class="stat-pill" id="statSim">📝 Mejor simulacro: —</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="controls-bar" aria-label="Selector de cuatrimestre y navegación principal">
+  <div class="controls-inner">
+    <div class="term-switch" role="group" aria-label="Filtro por cuatrimestre">
+      <span class="term-label">Cuatrimestre:</span>
+      <button class="pill-btn active" data-term="2">🎯 2° Cuatrimestre ★ Prioridad (Meta: 8)</button>
+      <button class="pill-btn" data-term="1">📘 1° Cuatrimestre (Base)</button>
+      <button class="pill-btn" data-term="all">📚 Todo el Año</button>
+    </div>
+    <div class="nav-tabs-row">
+      <button class="tab-btn active" data-tab="teoria" data-tab-term="all">🧭 Empezá por Acá (Teoría)</button>
+      <button class="tab-btn" data-tab="uniones" data-tab-term="2">🔗 Uniones y Lewis ★</button>
+      <button class="tab-btn" data-tab="reacciones" data-tab-term="2">⚗️ Reacciones y Radiac.</button>
+      <button class="tab-btn" data-tab="bohr" data-tab-term="1">⚛️ Bohr e Iones</button>
+      <button class="tab-btn" data-tab="resumen" data-tab-term="all">📚 Resumen y Tarjetas</button>
+      <button class="tab-btn" data-tab="simulacro" data-tab-term="all">📝 Simulacro Examen</button>
+      <button class="tab-btn" data-tab="oralidad" data-tab-term="all">🎤 Oralidad y Progreso</button>
+    </div>
+  </div>
+</nav>
+
+<main class="main-wrap">
+
+  <!-- ==================== TAB 0: EMPEZÁ POR ACÁ (TEORÍA PASO A PASO) ==================== -->
+  <section id="tab-teoria" class="tab-panel active">
+    <div class="theory-hero">
+      <h2>🧭 ¿Perdidos? Empecemos desde cero, paso a paso</h2>
+      <p><strong>Tu objetivo claro:</strong> como en el 1° Cuatrimestre sacaste <strong>6</strong>, si en este examen del <strong>2° Cuatrimestre</strong> sacás un <strong>8</strong> promediás <strong>7</strong> y aprobás la materia. El tema número uno que dijo la profe que sí o sí tenés que dominar es <strong>Uniones Químicas</strong>.</p>
+      <div class="roadmap-bar" id="roadmapBar">
+        <button type="button" class="roadmap-step" data-jump-step="step0" data-done-key="p0"><span>Paso 0: Tabla y Valencia</span><span id="rm-p0">⬜</span></button>
+        <button type="button" class="roadmap-step" data-jump-step="step1" data-done-key="p1"><span>Paso 1 ★ Uniones Químicas</span><span id="rm-p1">⬜</span></button>
+        <button type="button" class="roadmap-step" data-jump-step="step2" data-done-key="p2"><span>Paso 2: Reacciones</span><span id="rm-p2">⬜</span></button>
+        <button type="button" class="roadmap-step" data-jump-step="step3" data-done-key="p3"><span>Paso 3: Radiactividad</span><span id="rm-p3">⬜</span></button>
+      </div>
+    </div>
+
+    <div class="teoria-stack">
+      <!-- BLOQUE 2° CUATRIMESTRE -->
+      <div id="teoriaCuat2Box">
+        <!-- PASO 0 -->
+        <div class="card" id="step0">
+          <div class="section-head">
+            <div>
+              <span class="step-badge-num prio">PASO 0 · 3 MIN</span>
+              <h2 style="display:inline;vertical-align:middle;">Lo mínimo de Tabla Periódica para entender Uniones</h2>
+            </div>
+            <span class="badge badge-c2">Base obligatoria</span>
+          </div>
+          <p style="margin-top:0;">Antes de unir dos átomos, la Tabla Periódica te da <strong>dos datos al instante</strong> con solo mirar en qué zona y columna (Grupo) está cada elemento:</p>
+
+          <div class="pt-zones-grid">
+            <div class="zone-box zone-metal">
+              <strong>🔵 Izquierda y Centro: METALES</strong>
+              <p style="margin:6px 0 0;">Tienen pocos electrones en su última capa (1, 2 o 3). Les conviene <strong>CEDER (perder)</strong> electrones y quedar como <strong>Catión (+)</strong>.<br><em>Ej.: Na, K, Ca, Mg, Ba, Cs, Al.</em></p>
+            </div>
+            <div class="zone-box zone-nonmetal">
+              <strong>🟢 Arriba a la Derecha: NO METALES</strong>
+              <p style="margin:6px 0 0;">Tienen muchos electrones externos (5, 6 o 7; C tiene 4). Les falta poco para llegar a 8, por eso <strong>ACEPTAN o COMPARTEN</strong> electrones.<br><em>Ej.: O, Cl, F, Br, S, N, P, C (+ el H).</em></p>
+            </div>
+            <div class="zone-box zone-noble">
+              <strong>🟡 Columna 18: GASES NOBLES</strong>
+              <p style="margin:6px 0 0;">Ya tienen su último nivel completo (<strong>8 e⁻</strong>, y el Helio 2 e⁻). Por eso son <strong>inertes / estables</strong> y <strong>NO forman uniones</strong>.<br><em>Ej.: He, Ne, Ar, Kr, Xe.</em></p>
+            </div>
+          </div>
+
+          <div class="recipe-box prio">
+            <strong>🔑 Truco de Oro: ¿Cuántos electrones tiene en su último nivel? (¡Solo mirá el Grupo!)</strong>
+            <p style="margin:4px 0 6px;">Si el Grupo es del <strong>13 al 17</strong>, simplemente <strong>sacale el "1" de adelante</strong> y ya sabés cuántos puntitos o cruces lleva en Lewis:</p>
+            <div class="valence-strip">
+              <div class="val-chip">Grupo 1<strong>1 e⁻</strong>(H, Li, Na, K, Cs)</div>
+              <div class="val-chip">Grupo 2<strong>2 e⁻</strong>(Be, Mg, Ca, Ba)</div>
+              <div class="val-chip">Grupo 13<strong>3 e⁻</strong>(B, Al)</div>
+              <div class="val-chip">Grupo 14<strong>4 e⁻</strong>(C)</div>
+              <div class="val-chip">Grupo 15<strong>5 e⁻</strong>(N, P)</div>
+              <div class="val-chip">Grupo 16<strong>6 e⁻</strong>(O, S, Se)</div>
+              <div class="val-chip">Grupo 17<strong>7 e⁻</strong>(F, Cl, Br, I)</div>
+            </div>
+          </div>
+
+          <div class="flex-row" style="justify-content:space-between;margin-top:10px;">
+            <button type="button" class="btn btn-emerald btn-sm" data-mark-step="p0">✓ Entendí el Paso 0</button>
+            <button type="button" class="btn btn-sm" data-goto-tab="bohr">Si necesitás practicar Z, A, Bohr e Iones →</button>
+          </div>
+        </div>
+
+        <!-- PASO 1: UNIONES QUIMICAS -->
+        <div class="card" id="step1" style="border:2px solid var(--emerald);">
+          <div class="section-head">
+            <div>
+              <span class="step-badge-num prio">PASO 1 ★ EL MÁS IMPORTANTE</span>
+              <h2 style="display:inline;vertical-align:middle;">Uniones Químicas explicadas desde cero</h2>
+            </div>
+            <span class="badge badge-c2">2° Cuat. · Eval. 2</span>
+          </div>
+
+          <div class="recipe-box prio" style="margin-top:0;">
+            <strong>1) ¿Por qué se unen los átomos? — La Regla del Octeto de Lewis</strong>
+            <p style="margin:4px 0 0;">Un átomo suelto suele ser inestable. Los átomos <strong>ceden, aceptan o comparten electrones</strong> para completar <strong>8 electrones</strong> en su última órbita (como el gas noble más cercano). <em>Única excepción común:</em> el <strong>Hidrógeno (H)</strong> se llena con <strong>2 electrones</strong> (como el Helio).</p>
+          </div>
+
+          <strong style="color:var(--navy);display:block;margin:12px 0 4px;">2) La Regla del Semáforo: ¿Qué tipo de unión forman?</strong>
+          <div class="traffic-grid">
+            <div class="zone-box zone-metal">
+              <strong>⚡ UNIÓN IÓNICA</strong>
+              <p style="margin:6px 0 0;"><strong>Metal + No Metal</strong><br>El metal <strong>transfiere (cede)</strong> e⁻ al no metal.<br>Se forman <strong>cationes (+) y aniones (−)</strong> en redes sólidas.<br><em>Fusión alta (&gt; 600 °C). Conduce electricidad solo fundida o disuelta en agua.</em></p>
+            </div>
+            <div class="zone-box zone-nonmetal">
+              <strong>🔗 UNIÓN COVALENTE</strong>
+              <p style="margin:6px 0 0;"><strong>No Metal + No Metal</strong><br>Ambos átomos aportan electrones y <strong>comparten pares</strong> (nadie pierde).<br>Forman <strong>moléculas</strong>.<br><em>Fusión baja (&lt; 400 °C). Sólidos, líquidos o gases. No conducen.</em></p>
+            </div>
+            <div class="zone-box zone-metalic">
+              <strong>🪙 UNIÓN METÁLICA</strong>
+              <p style="margin:6px 0 0;"><strong>Metal + Metal</strong><br>Los metales pierden e⁻ externos formando cationes en una <strong>nube o mar de electrones libres</strong>.<br><em>¡Ojo! En la prueba NO la confundas con orbital atómico. Conducen ya en sólido.</em></p>
+            </div>
+          </div>
+
+          <div class="recipe-box">
+            <strong>3) Receta en 3 pasos para dibujar una UNIÓN IÓNICA (Eval. 2 · Punto 1)</strong>
+            <ol style="margin:6px 0;padding-left:20px;">
+              <li><strong>Anotá los electrones externos (Grupo):</strong> Metal (1, 2 o 3 e⁻) y No Metal (5, 6 o 7 e⁻).</li>
+              <li><strong>Equilibrá la cantidad de átomos:</strong> Todo lo que cede el metal tiene que alcanzar justo para que el No Metal llegue a <strong>8 e⁻</strong>. Si falta o sobra, agregás otro átomo del mismo tipo.</li>
+              <li><strong>Dibujá flechas y corchetes:</strong> Poné las cargas arriba del metal (<code>Na⁺</code>, <code>Ca²⁺</code>) y el No Metal entre <strong>[corchetes]</strong> con sus 8 electrones y carga negativa (<code>[O]²⁻</code>, <code>[F]⁻</code>). Al final escribí la <strong>Fórmula Molecular (FM)</strong>.</li>
+            </ol>
+            <div class="walk-grid">
+              <div class="walk-card">
+                <strong>Ejemplo A: Sodio + Oxígeno (Na₂O) ★ Eval. 2</strong><br>
+                • Na está en Grupo 1 → tiene <strong>1 e⁻</strong> para ceder.<br>
+                • O está en Grupo 16 → tiene <strong>6 e⁻</strong> (necesita <strong>2 e⁻</strong> para llegar a 8).<br>
+                • Como 1 solo Na da 1 e⁻ y el O necesita 2, ponés <strong>2 átomos de Na</strong>.<br>
+                • Resultado: <span class="code-chem">Na⁺ Na⁺ [O]²⁻ → FM: Na₂O</span><br>
+                <em>⚠️ Mismo caso para K + O: es <strong>K₂O</strong> (en la carpeta decía K₃O por error).</em>
+              </div>
+              <div class="walk-card">
+                <strong>Ejemplo B: Calcio + Flúor (CaF₂) ★ Eval. 2</strong><br>
+                • Ca está en Grupo 2 → tiene <strong>2 e⁻</strong> para ceder.<br>
+                • F está en Grupo 17 → tiene <strong>7 e⁻</strong> (cada F necesita <strong>1 e⁻</strong>).<br>
+                • Con los 2 e⁻ del Ca llenás a <strong>2 átomos de Flúor</strong>.<br>
+                • Resultado: <span class="code-chem">Ca²⁺ [F]⁻ [F]⁻ → FM: CaF₂</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="recipe-box prio">
+            <strong>4) Receta para UNIÓN COVALENTE y qué significan FE · FD · FM</strong>
+            <p style="margin:6px 0;">Cuando se unen dos <strong>No Metales</strong>, nadie cede todo: se acercan y <strong>comparten pares</strong> (1 par por cada electrón que les falte para 8, o para 2 si es H).</p>
+            <ul style="margin:4px 0 8px;padding-left:20px;">
+              <li><strong>FE (Fórmula Electrónica / Lewis):</strong> dibujás puntos (•) y cruces (×) alrededor de cada símbolo y encerrás en un óvalo los pares compartidos en el medio.</li>
+              <li><strong>FD (Fórmula Desarrollada):</strong> reemplazás cada par compartido por una <strong>rayita</strong>: 1 par = enlace simple (<code>—</code>), 2 pares = enlace doble (<code>=</code>).</li>
+              <li><strong>FM (Fórmula Molecular):</strong> contás cuántos átomos hay de cada elemento y ponés el número chiquito abajo (<strong>subíndice</strong>): ej. <span class="code-chem">O₂</span> (¡jamás escribir "O O" separado!).</li>
+            </ul>
+            <div class="walk-grid">
+              <div class="walk-card">
+                <strong>Ejemplo Cl₂ (Enlace simple):</strong><br>
+                Cada Cl (Grupo 17) tiene 7 e⁻ → le falta 1.<br>
+                Comparten <strong>1 par</strong>: <strong>FD:</strong> <span class="code-chem">Cl — Cl</span> · <strong>FM:</strong> <span class="code-chem">Cl₂</span>
+              </div>
+              <div class="walk-card">
+                <strong>Ejemplo O₂ (Enlace doble · ★ Eval. 2):</strong><br>
+                Cada O (Grupo 16) tiene 6 e⁻ → le faltan 2.<br>
+                Comparten <strong>2 pares</strong>: <strong>FD:</strong> <span class="code-chem">O = O</span> · <strong>FM:</strong> <span class="code-chem">O₂</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <strong style="color:var(--navy);display:block;margin-bottom:8px;">5) Mini-Chequeo Rápido: probá si ya entendiste Uniones (sin salir de acá)</strong>
+            <div id="miniCheckHost"></div>
+          </div>
+
+          <div class="flex-row" style="justify-content:space-between;margin-top:12px;">
+            <button type="button" class="btn btn-emerald btn-sm" data-mark-step="p1">✓ Entendí Uniones Químicas</button>
+            <div class="flex-row">
+              <button type="button" class="btn btn-primary btn-sm" data-goto-tab="uniones">🔗 Practicar Clasificador y Taller de Lewis →</button>
+              <button type="button" class="btn btn-amber btn-sm" data-goto-quiz="eval2">📝 Hacer Simulacro Eval. 2 (Uniones) →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 2: REACCIONES QUIMICAS -->
+        <div class="card" id="step2">
+          <div class="section-head">
+            <div>
+              <span class="step-badge-num prio">PASO 2</span>
+              <h2 style="display:inline;vertical-align:middle;">Reacciones Químicas y Cómo Balancear sin Adivinar</h2>
+            </div>
+            <span class="badge badge-c2">2° Cuat. · Unidad 7</span>
+          </div>
+          <p style="margin-top:0;">En una ecuación química: los <strong>Reactivos</strong> están a la izquierda de la flecha (lo que ponés al principio) y los <strong>Productos</strong> a la derecha (lo nuevo que se forma). La flecha (→) significa <em>"para dar"</em>.</p>
+          <ul style="margin:6px 0 10px;padding-left:20px;font-size:0.92rem;">
+            <li><strong>Energía de Activación:</strong> es el empujón o chispa mínima necesaria para que empiece la reacción (ej. chispa eléctrica en <code>H₂ + I₂ → 2 HI</code>).</li>
+            <li><strong>Energía de Reacción:</strong> es el balance energético total entre reactivos y productos.</li>
+            <li><strong>Los 4 tipos de reacciones:</strong> <strong>Síntesis</strong> (<code>A + B → C</code>), <strong>Descomposición</strong> (<code>A → B + C</code>), <strong>Desplazamiento / Sustitución</strong> (incluye precipitación ↓ y neutralización), y <strong>Óxido-reducción (Redox)</strong> (intercambio de e⁻).</li>
+          </ul>
+          <div class="recipe-box">
+            <strong>⚖️ Receta en 3 pasos para BALANCEAR ecuaciones (Ley de conservación):</strong>
+            <ol style="margin:6px 0;padding-left:20px;">
+              <li><strong>Regla prohibida:</strong> <strong>NUNCA cambies los números chiquitos de abajo (subíndices)</strong> porque cambiás la sustancia. Solo podés cambiar el número grande de adelante (<strong>coeficiente</strong>).</li>
+              <li><strong>Contá átomos de cada elemento</strong> a la izquierda y a la derecha. Empezá por metales / no metales y dejá H y O para el final.</li>
+              <li><strong>Ejemplo real corregido de carpeta:</strong> en <code>__ KI + __ Pb(NO₃)₂ → __ PbI₂↓ + __ KNO₃</code>:<br>
+              Hay 2 Iodos en <code>PbI₂</code> ⇒ ponés un <strong>2</strong> delante de <code>KI</code>. Como ahora hay 2 Potasios (K), ponés un <strong>2</strong> delante de <code>KNO₃</code>: <span class="code-chem">2 KI + Pb(NO₃)₂ → PbI₂↓ + 2 KNO₃</span>. ¡Igualados 2 K, 2 I, 1 Pb y 2 NO₃!</li>
+            </ol>
+          </div>
+          <div class="flex-row" style="justify-content:space-between;margin-top:10px;">
+            <button type="button" class="btn btn-emerald btn-sm" data-mark-step="p2">✓ Entendí Reacciones</button>
+            <button type="button" class="btn btn-primary btn-sm" data-goto-tab="reacciones">⚗️ Practicar las 5 Ecuaciones en el Laboratorio →</button>
+          </div>
+        </div>
+
+        <!-- PASO 3: RADIACTIVIDAD -->
+        <div class="card" id="step3">
+          <div class="section-head">
+            <div>
+              <span class="step-badge-num prio">PASO 3</span>
+              <h2 style="display:inline;vertical-align:middle;">Radiactividad Fácil (α, β, γ · Fisión vs. Fusión)</h2>
+            </div>
+            <span class="badge badge-c2">2° Cuat. · Unidad 8</span>
+          </div>
+          <p style="margin-top:0;">Algunos núcleos pesados e inestables emiten espontáneamente partículas o energía para transformarse en otro elemento más estable (<strong>transmutación</strong>). Si se encadenan varias, es una <strong>desintegración radiactiva</strong>, y el tiempo en reducirse a la mitad se llama <strong>vida media</strong>.</p>
+          <div class="table-wrap">
+            <table class="study-table">
+              <thead><tr><th>Radiación</th><th>¿Qué es y carga?</th><th>¿Qué la frena? (Penetración)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>α Alfa</strong></td><td>2 protones + 2 neutrones (núcleo de He, carga <strong>+2</strong>)</td><td>Baja: la frena una simple <strong>hoja de papel</strong></td></tr>
+                <tr><td><strong>β Beta</strong></td><td>Electrones rápidos del núcleo (carga <strong>−1</strong>)</td><td>Media: frena en <strong>aluminio o madera</strong></td></tr>
+                <tr><td><strong>γ Gamma</strong></td><td>Ondas de energía pura (<strong>sin masa ni carga</strong>)</td><td>Altísima: requiere gruesos bloques de <strong>plomo</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="walk-grid" style="margin-top:10px;">
+            <div class="walk-card">
+              <strong>Truco para no mezclarlas:</strong><br>
+              • <strong>FI-SIÓN = FISURAR (romper):</strong> un núcleo pesado + neutrón se parte en dos más livianos + 3 neutrones (<strong>centrales nucleares</strong>).<br>
+              • <strong>FU-SIÓN = FUNDIR (unir):</strong> dos núcleos livianos se unen en uno más pesado (<strong>Sol y estrellas</strong>: H → He).
+            </div>
+            <div class="walk-card">
+              <strong>Científicos y usos de carpeta:</strong><br>
+              • <strong>Henri Becquerel:</strong> descubrió la radiactividad (sales de uranio).<br>
+              • <strong>Pierre y Marie Curie:</strong> descubrieron el <strong>Polonio</strong> y el <strong>Radio</strong>.<br>
+              • <strong>Carbono-14:</strong> datar fósiles (y la radiactividad también existe de forma natural).
+            </div>
+          </div>
+          <div class="flex-row" style="justify-content:space-between;margin-top:10px;">
+            <button type="button" class="btn btn-emerald btn-sm" data-mark-step="p3">✓ Entendí Radiactividad</button>
+            <div class="flex-row">
+              <button type="button" class="btn btn-sm" data-goto-tab="reacciones">☢️ Abrir Laboratorio α / β / γ →</button>
+              <button type="button" class="btn btn-amber btn-sm" data-goto-quiz="cuat2">🎯 Ir al Simulacro 2° Cuatrimestre (Meta 8) →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 1° CUATRIMESTRE -->
+      <div id="teoriaCuat1Box">
+        <details class="guide-unit" id="teoriaCuat1Details">
+          <summary>
+            <span>📘 Repaso de Base: Teoría completa del 1° Cuatrimestre (Átomo, Modelos, Bohr e Iones)</span>
+            <span class="badge badge-c1">1° Cuat. · Unidades 1–5</span>
+          </summary>
+          <div class="guide-body">
+            <div class="recipe-box" style="margin-top:0;">
+              <strong>1) Constitución de la materia, Z, A y Neutrones</strong>
+              <ul style="margin:6px 0 0;padding-left:20px;">
+                <li>Toda materia está hecha de partículas. <strong>Átomo</strong> = unidad fundamental del elemento; <strong>Molécula</strong> = 2 o más átomos unidos (ej. H₂O, O₂).</li>
+                <li><strong>Z (Número atómico) = p⁺ (protones)</strong> en el núcleo. En un átomo neutro también es igual a <strong>e⁻ (electrones)</strong>.</li>
+                <li><strong>A (Número másico) = p⁺ + n⁰</strong> ⇒ para hallar neutrones siempre hacés la resta: <span class="code-chem">n⁰ = A − Z</span>.</li>
+                <li><strong>Período (fila):</strong> cantidad de niveles o arcos de energía. <strong>Grupo (columna):</strong> electrones en el último nivel.</li>
+              </ul>
+            </div>
+
+            <div class="walk-grid">
+              <div class="walk-card">
+                <strong>2) Cómo armar Bohr en el papel (Ejemplo ⁴⁰₂₀Ca):</strong><br>
+                • Z = 20 ⇒ 20 p⁺ y 20 e⁻ · n⁰ = 40 − 20 = 20.<br>
+                • Repartís los 20 e⁻ por capas: <strong>2 - 8 - 8 - 2</strong> (4 arcos = Período 4; termina en 2 = Grupo 2).<br>
+                • <em>⚠️ Errata de carpeta:</em> <strong>Bario (Z=56)</strong> va en <strong>Grupo 2</strong> (<code>2-8-18-18-8-2</code>).
+              </div>
+              <div class="walk-card">
+                <strong>3) IsótoPos vs. IsóbAros (regla de las letras):</strong><br>
+                • Isóto<strong>P</strong>os = igual <strong>p⁺</strong> (mismo Z, distinto A: <code>¹²C, ¹³C, ¹⁴C</code>).<br>
+                • Isób<strong>A</strong>ros = igual <strong>A</strong> (distinto Z: <code>⁴⁰₂₀Ca</code> y <code>⁴⁰₁₈Ar</code> — ¡Argón es Z=18!).
+              </div>
+            </div>
+
+            <div class="recipe-box" style="margin-top:10px;">
+              <strong>4) Iones y Modelos Atómicos (Trampas reales de Eval. 1)</strong>
+              <ul style="margin:6px 0 0;padding-left:20px;">
+                <li><strong>Ca+ión (+):</strong> pierde/cede e⁻ negativos, queda con carga positiva (+) y es <strong>MÁS CHICO</strong> que el átomo neutro.</li>
+                <li><strong>Anión (−):</strong> <strong>A</strong>cepta/gana e⁻ negativos y queda con carga negativa (−). Debajo del corchete escribí <em>Catión</em> o <em>Anión</em> (¡nunca "átomo neutro"!). Un ion NO tiene igual cantidad de p⁺ y e⁻.</li>
+                <li><strong>Línea de modelos:</strong> Demócrito (indivisible) → 1803 Dalton (esfera) → 1897 Thomson (electrón, budín de pasas) → 1911 Rutherford (núcleo positivo) → 1913 Bohr (niveles) → Actualidad (orbitales).</li>
+              </ul>
+            </div>
+
+            <div class="flex-row" style="margin-top:10px;">
+              <button type="button" class="btn btn-primary btn-sm" data-goto-tab="bohr">⚛️ Practicar en el Laboratorio de Bohr e Iones →</button>
+              <button type="button" class="btn btn-sm" data-goto-quiz="eval1">📝 Hacer Simulacro Eval. 1 (1° Cuat.) →</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 1: BOHR E IONES ==================== -->
+  <section id="tab-bohr" class="tab-panel">
+    <div class="card">
+      <div class="section-head">
+        <h2>Laboratorio Cuántico de Bohr e Iones</h2>
+        <div class="flex-row">
+          <button class="pill-btn active" id="subModeAtom">⚛️ Armar Átomo (Bohr)</button>
+          <button class="pill-btn" id="subModeIon">⚡ Formar Iones (+ / −)</button>
+        </div>
+      </div>
+
+      <!-- SUBMODO A: ÁTOMO -->
+      <div id="bohrAtomPanel">
+        <div class="section-head" style="margin-bottom:10px;">
+          <div class="flex-row">
+            <label for="elSelect" style="font-weight:700;font-size:0.9rem;">Elemento:</label>
+            <select id="elSelect" class="clean-select"></select>
+            <span id="elExamBadge" class="badge badge-exam" style="display:none;">★ Evaluado en Examen 1</span>
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-sm" id="btnRandomEl">🎲 Al azar</button>
+            <button class="btn btn-sm" id="btnResetEl">↺ Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="flex-row" style="justify-content:space-between;margin-bottom:10px;">
+              <div class="nuclide-badge">
+                <div class="nuclide-nums">
+                  <span id="nucA">40</span>
+                  <span id="nucZ">20</span>
+                </div>
+                <span class="nuclide-sym" id="nucSym">Ca</span>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-weight:800;font-size:1.05rem;color:var(--navy);" id="nucName">Calcio</div>
+                <div class="muted" id="nucClassTag">Metal · Reactivo</div>
+              </div>
+            </div>
+
+            <div class="quantum-stage">
+              <svg id="bohrSvg" viewBox="0 0 420 290" aria-label="Diagrama atómico de Bohr"></svg>
+              <div class="muted" style="color:#94a3b8;font-size:0.8rem;margin-top:4px;" id="bohrSvgCaption">
+                Núcleo + niveles de energía (arcos) igual que en la carpeta
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="step-banner" id="bohrStatus">
+              Paso 1: Calculá protones (p⁺), neutrones (n⁰ = A − Z), Grupo y Período. Luego ubicá electrones por nivel.
+            </div>
+
+            <div class="inputs-row">
+              <div class="field-box">
+                <label for="inP">p⁺ (Protones = Z)</label>
+                <input type="number" id="inP" min="1" max="120" placeholder="?" />
+              </div>
+              <div class="field-box">
+                <label for="inN">n⁰ (A − Z)</label>
+                <input type="number" id="inN" min="0" max="180" placeholder="?" />
+              </div>
+              <div class="field-box">
+                <label for="inGrp">Grupo (1–18)</label>
+                <input type="number" id="inGrp" min="1" max="18" placeholder="?" />
+              </div>
+              <div class="field-box">
+                <label for="inPer">Período (1–7)</label>
+                <input type="number" id="inPer" min="1" max="7" placeholder="?" />
+              </div>
+            </div>
+
+            <div style="font-weight:700;font-size:0.86rem;color:var(--navy);margin-bottom:4px;">
+              Paso 2: Distribución de electrones por niveles (N1 a N6) · Cargados: <span id="elTotalPlaced">0</span> / <span id="elTotalTarget">20</span> e⁻
+            </div>
+            <div class="shells-ctrl" id="shellsCtrl"></div>
+
+            <div class="flex-row">
+              <button class="btn btn-primary" id="btnCheckBohr">✅ Verificar Bohr</button>
+              <button class="btn" id="btnSolveBohr">👁️ Ver solución</button>
+            </div>
+            <div id="bohrExtraNote" class="alert-box" style="display:none;margin-top:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBMODO B: IONES -->
+      <div id="bohrIonPanel" style="display:none;">
+        <div class="alert-box danger" style="margin-bottom:14px;">
+          <h4>⚠️ Recordatorios clave de la Evaluación 1 sobre Iones</h4>
+          <ul>
+            <li><strong>Tamaño:</strong> Al perder electrones, un <strong>catión</strong> es <strong>MÁS CHICO</strong> que el átomo neutro (nunca más grande).</li>
+            <li><strong>Etiqueta correcta:</strong> Debajo del corchete del ion ya formado debés escribir <strong>Catión</strong> o <strong>Anión</strong> (jamás "átomo neutro").</li>
+          </ul>
+        </div>
+
+        <div class="section-head" style="margin-bottom:10px;">
+          <div class="flex-row">
+            <label for="ionSelect" style="font-weight:700;">Ion de carpeta / examen:</label>
+            <select id="ionSelect" class="clean-select"></select>
+          </div>
+          <button class="btn btn-sm" id="btnRandomIon">🎲 Otro ion</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="quantum-stage">
+            <div style="font-size:0.85rem;font-weight:700;color:#cbd5e1;margin-bottom:4px;">Comparación visual: Átomo Neutro vs. Ion Final</div>
+            <svg id="ionSvg" viewBox="0 0 460 280" aria-label="Diagrama de formación de ion"></svg>
+          </div>
+
+          <div>
+            <div class="step-banner" id="ionStatus">Completá la transformación del átomo neutro en ion estable (octeto).</div>
+            <div class="inputs-row" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+              <div class="field-box">
+                <label for="ionAction">¿Qué hace el átomo?</label>
+                <select id="ionAction">
+                  <option value="">Elegir...</option>
+                  <option value="cede">Cede (pierde) e⁻</option>
+                  <option value="acepta">Acepta (gana) e⁻</option>
+                </select>
+              </div>
+              <div class="field-box">
+                <label for="ionDelta">Cantidad de e⁻</label>
+                <select id="ionDelta">
+                  <option value="">?</option>
+                  <option value="1">1 e⁻</option>
+                  <option value="2">2 e⁻</option>
+                  <option value="3">3 e⁻</option>
+                </select>
+              </div>
+              <div class="field-box">
+                <label for="ionType">Se transforma en...</label>
+                <select id="ionType">
+                  <option value="">Elegir...</option>
+                  <option value="Catión">Catión (carga +)</option>
+                  <option value="Anión">Anión (carga −)</option>
+                </select>
+              </div>
+              <div class="field-box">
+                <label for="ionFinalE">e⁻ finales del ion</label>
+                <input type="number" id="ionFinalE" min="1" max="90" placeholder="?" />
+              </div>
+            </div>
+            <div class="flex-row">
+              <button class="btn btn-primary" id="btnCheckIon">✅ Verificar Ion</button>
+              <button class="btn" id="btnSolveIon">👁️ Ver corchete resuelto</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: UNIONES Y LEWIS ==================== -->
+  <section id="tab-uniones" class="tab-panel">
+    <!-- Clasificador rápido Eval 2 Punto 4 -->
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>1. Clasificador Rápido con Tabla Periódica</h2>
+          <p class="muted" style="margin:2px 0 0;">Igual al Punto 4 de la Evaluación 2 · Puntuación: <strong id="pairScore">0 / 0</strong></p>
+        </div>
+        <div class="flex-row">
+          <button class="btn btn-sm" id="btnPairHint">💡 Pista (Metal / No Metal)</button>
+          <button class="btn btn-sm" id="btnPairNext">Siguiente par →</button>
+        </div>
+      </div>
+      <div id="pairBox" style="background:var(--surface-soft);border-radius:12px;padding:16px;text-align:center;">
+        <div style="font-size:1.18rem;font-weight:800;color:var(--navy);margin-bottom:6px;" id="pairPrompt">—</div>
+        <div id="pairHintText" class="muted" style="display:none;margin-bottom:10px;"></div>
+        <div class="flex-row" style="justify-content:center;">
+          <button class="btn btn-navy" data-pair-ans="Iónica">⚡ Iónica (Me + NoMe)</button>
+          <button class="btn btn-emerald" data-pair-ans="Covalente">🔗 Covalente (NoMe + NoMe)</button>
+          <button class="btn btn-amber" data-pair-ans="Metálica">🪙 Metálica (Me + Me)</button>
+        </div>
+        <div id="pairFeedback" style="margin-top:10px;font-weight:700;font-size:0.92rem;"></div>
+      </div>
+    </div>
+
+    <!-- Taller visual de Lewis -->
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>2. Taller Visual de Estructuras de Lewis (FE · FD · FM)</h2>
+          <p class="muted" style="margin:2px 0 0;">Todos los compuestos reales de la carpeta y de la Evaluación 2 (incluye K₂O y O₂ corregidos).</p>
+        </div>
+        <div class="flex-row">
+          <select id="lewisSelect" class="clean-select"></select>
+          <button class="btn btn-sm" id="btnLewisPractice">🙈 Modo práctica</button>
+        </div>
+      </div>
+
+      <div id="lewisPracticeBanner" class="step-banner" style="display:none;">
+        Modo práctica activado: intentá deducir primero el tipo de unión y los electrones compartidos o cedidos antes de pulsar "Mostrar solución".
+        <button class="btn btn-sm btn-primary" id="btnLewisReveal" style="margin-left:8px;">👁️ Mostrar solución</button>
+      </div>
+
+      <div class="lewis-board">
+        <div class="flex-row" style="justify-content:space-between;margin-bottom:8px;">
+          <span id="lewisNameTitle" style="font-weight:800;font-size:1.05rem;color:var(--navy);"></span>
+          <span id="lewisTypeBadge" class="badge"></span>
+        </div>
+        <svg id="lewisSvg" viewBox="0 0 680 230" aria-label="Estructura de Lewis"></svg>
+        <div id="lewisSummary" style="margin-top:8px;font-size:0.9rem;color:var(--text);"></div>
+      </div>
+    </div>
+
+    <!-- Cuadro Comparativo + Alerta Metálica -->
+    <div class="card">
+      <div class="section-head">
+        <h3>3. Cuadro Comparativo y Propiedades (Punto 2 y 5 · Eval. 2)</h3>
+      </div>
+      <div class="alert-box danger">
+        <h4>⚠️ No confundir en el examen: Definición de Unión Metálica</h4>
+        <p style="margin:0;">En la Evaluación 2 se descontó 1 punto por escribir la definición de orbital atómico. Recordá: <strong>Unión Metálica (Metal + Metal)</strong> = los átomos metálicos pierden fácilmente electrones externos formando una red de cationes rodeados por una <strong>nube o mar de electrones libres</strong>.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="study-table">
+          <thead>
+            <tr>
+              <th>Propiedad</th>
+              <th>Unión Iónica</th>
+              <th>Unión Covalente</th>
+              <th>Unión Metálica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Participan</strong></td><td>Metal + No Metal</td><td>No Metal + No Metal</td><td>Metal + Metal</td></tr>
+            <tr><td><strong>Cómo se unen</strong></td><td>Transferencia de e⁻ (forma cationes y aniones)</td><td>Comparten pares de e⁻ (forman moléculas)</td><td>Nube / mar de electrones libres</td></tr>
+            <tr><td><strong>Punto de fusión</strong></td><td>Altos (&gt; 600 °C)</td><td>Bajos en general (&lt; 400 °C)</td><td>Variados (−39 °C a 3400 °C)</td></tr>
+            <tr><td><strong>Punto de ebullición</strong></td><td>Altos</td><td>Bajos</td><td>Variables</td></tr>
+            <tr><td><strong>Estado de agregación</strong></td><td>Sólidos en su mayoría</td><td>Sólido, líquido y gaseoso</td><td>Sólidos en su mayoría (Hg líquido)</td></tr>
+            <tr><td><strong>Conductividad eléctrica</strong></td><td>Solo fundidos o disueltos en agua</td><td>Poco conductores o aislantes</td><td>Buenos conductores en estado sólido</td></tr>
+            <tr><td><strong>Solubilidad</strong></td><td>Solubles en agua y solventes polares</td><td>Insolubles en agua; solubles en solventes orgánicos (éter, acetona)</td><td>Solubles en otro metal fundido (aleaciones)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: REACCIONES Y RADIACTIVIDAD ==================== -->
+  <section id="tab-reacciones" class="tab-panel">
+    <!-- Reacciones Químicas -->
+    <div class="card">
+      <div class="section-head">
+        <h2>1. Transformaciones Químicas y Balanceo de Ecuaciones</h2>
+      </div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="eq-card" style="margin-bottom:0;">
+          <strong style="color:var(--navy);">Esquema de Ecuación Química (Hoja 15)</strong>
+          <div style="margin:8px 0;font-size:1.05rem;font-weight:800;color:var(--indigo);text-align:center;">
+            [ Reactivos: A + B ] &nbsp;──▶&nbsp; [ Productos: C + D ]
+          </div>
+          <p class="muted" style="margin:0;">El signo <strong>+</strong> en reactivos se lee <em>"se combina con"</em>, la flecha <strong>→</strong> indica <em>"para dar (sentido de la reacción)"</em> y el <strong>+</strong> en productos se lee <em>"y"</em>.</p>
+        </div>
+        <div class="eq-card" style="margin-bottom:0;">
+          <strong style="color:var(--navy);">Energía de Activación vs. de Reacción</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;font-size:0.89rem;">
+            <li><strong>E. de Activación:</strong> barrera energética mínima para iniciar la reacción (ej. chispa eléctrica en H₂ + I₂ → HI).</li>
+            <li><strong>E. de Reacción:</strong> balance energético total que acompaña a la reacción.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 8px;color:var(--navy);font-size:1rem;">Practicá las 5 ecuaciones reales de la carpeta (incluye los balanceos corregidos):</h3>
+      <div id="equationsList"></div>
+    </div>
+
+    <!-- Laboratorio de Radiactividad -->
+    <div class="card">
+      <div class="section-head">
+        <h2>2. Laboratorio de Radiactividad: Alfa (α), Beta (β) y Gamma (γ)</h2>
+        <div class="flex-row">
+          <button class="pill-btn active" data-rad="alpha">α Alfa</button>
+          <button class="pill-btn" data-rad="beta">β Beta</button>
+          <button class="pill-btn" data-rad="gamma">γ Gamma</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="quantum-stage">
+          <svg id="radSvg" viewBox="0 0 460 210" aria-label="Poder de penetración de radiaciones"></svg>
+        </div>
+        <div id="radInfoBox" style="background:var(--surface-soft);border-radius:12px;padding:14px;"></div>
+      </div>
+
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="eq-card" style="margin-bottom:0;">
+          <strong style="color:var(--indigo);">Transmutación, Desintegración y Vida Media</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;font-size:0.86rem;">
+            <li><strong>Transmutación:</strong> un elemento se convierte en otro más liviano tras emitir radiación.</li>
+            <li><strong>Desintegración radiactiva:</strong> cadena o sucesión de transmutaciones.</li>
+            <li><strong>Vida media:</strong> tiempo en que se desintegra la mitad de la sustancia inicial.</li>
+          </ul>
+        </div>
+        <div class="eq-card" style="margin-bottom:0;">
+          <strong style="color:var(--amber);">⚡ Fisión Nuclear</strong>
+          <p style="margin:6px 0 0;font-size:0.86rem;">Un núcleo inestable es bombardeado con neutrones y se divide en <strong>dos núcleos más livianos + 3 neutrones</strong> (reacción en cadena). <em>Ejemplo:</em> centrales nucleares de energía.</p>
+        </div>
+        <div class="eq-card" style="margin-bottom:0;">
+          <strong style="color:var(--emerald);">☀️ Fusión Nuclear</strong>
+          <p style="margin:6px 0 0;font-size:0.86rem;">Proceso inverso: dos núcleos livianos se unen formando uno más pesado y liberando enorme energía. <em>Ejemplo:</em> en el Sol y las estrellas (H → He).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: RESUMEN Y TARJETAS ==================== -->
+  <section id="tab-resumen" class="tab-panel">
+    <div class="card">
+      <div class="section-head">
+        <h2>🃏 Mazo de Flashcards (32 tarjetas clave)</h2>
+        <div class="flex-row">
+          <button class="pill-btn active" data-fc-cat="all">Todas</button>
+          <button class="pill-btn" data-fc-cat="trampa">★ Trampas de Examen</button>
+          <button class="pill-btn" data-fc-cat="atomo">Átomo y Bohr</button>
+          <button class="pill-btn" data-fc-cat="uniones">Iones y Uniones</button>
+          <button class="pill-btn" data-fc-cat="reac">Reacciones y Radiac.</button>
+        </div>
+      </div>
+
+      <div class="fc-box">
+        <div class="fc-inner" id="fcCard" tabindex="0" role="button" aria-label="Voltear tarjeta">
+          <span class="badge badge-ionic" id="fcCatBadge">Categoría</span>
+          <h3 id="fcFront" style="margin:12px 0 6px;color:var(--navy);font-size:1.12rem;"></h3>
+          <p class="muted" id="fcHint" style="margin:0;">Tocá la tarjeta para ver la respuesta</p>
+        </div>
+      </div>
+
+      <div class="flex-row" style="justify-content:center;margin-top:10px;">
+        <button class="btn" id="fcPrev">← Anterior</button>
+        <span id="fcCounter" style="font-weight:700;font-size:0.9rem;">1 / 32</span>
+        <button class="btn" id="fcNext">Siguiente →</button>
+        <button class="btn btn-emerald" id="fcKnownBtn">✅ La sé</button>
+        <button class="btn" id="fcPracticeBtn">🔁 Repasar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>📚 Resumen Completo de las 8 Unidades (Orden Cronológico)</h2>
+      </div>
+      <div id="unitsAccordion"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: SIMULACRO EXAMEN ==================== -->
+  <section id="tab-simulacro" class="tab-panel">
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>📝 Simulacros de Examen (2° Cuatrimestre Meta 8, Eval. 1, Eval. 2 y Diciembre)</h2>
+          <p class="muted" style="margin:2px 0 0;">Con un <strong>6</strong> en el 1° Cuatrimestre, necesitás <strong>8 o más</strong> en el 2° Cuatrimestre para promediar 7 y sacar la materia.</p>
+        </div>
+        <div class="flex-row">
+          <button class="btn btn-amber" id="startCuat2">🎯 Simulacro 2° Cuatrimestre Completo (12 preg. · Meta 8)</button>
+          <button class="btn btn-emerald" id="startEval2">Simulacro Eval. 2 Uniones (10 preg.)</button>
+          <button class="btn btn-navy" id="startEval1">Simulacro Eval. 1 · 1° Cuat. (10 preg.)</button>
+          <button class="btn btn-primary" id="startIntegrador">Integrador Diciembre (15 preg.)</button>
+        </div>
+      </div>
+
+      <div id="quizBody">
+        <p class="muted">Elegí un simulacro arriba. Si estás estudiando el <strong>2° Cuatrimestre</strong>, arrancá por <strong>Simulacro 2° Cuatrimestre Completo (12 preg.)</strong> o <strong>Eval. 2 Uniones</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: ORALIDAD Y PROGRESO ==================== -->
+  <section id="tab-oralidad" class="tab-panel">
+    <div class="card">
+      <div class="section-head">
+        <h2>🎤 Entrenador de Defensa Oral (12 preguntas típicas de mesa)</h2>
+        <div class="flex-row">
+          <button class="btn btn-sm" id="oralPrev">← Anterior</button>
+          <span id="oralCounter" style="font-weight:700;">1 / 12</span>
+          <button class="btn btn-sm" id="oralNext">Siguiente →</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface-soft);border-radius:12px;padding:16px;">
+        <span class="badge badge-cov" id="oralTopic">Unidad</span>
+        <h3 id="oralQ" style="margin:10px 0;color:var(--navy);"></h3>
+        <div class="flex-row">
+          <button class="btn btn-primary btn-sm" id="btnOralSpeak">🔊 Escuchar pregunta</button>
+          <button class="btn btn-sm" id="btnOralToggle">👁️ Ver respuesta modelo</button>
+          <button class="btn btn-emerald btn-sm" id="btnOralGood">✅ La expliqué bien</button>
+        </div>
+        <div id="oralAnsBox" style="display:none;margin-top:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:0.92rem;"></div>
+        <div id="oralVoiceMsg" class="muted" style="margin-top:6px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>📊 Tu Progreso Guardado</h2>
+        <button class="btn btn-sm" id="btnResetProgress">🗑️ Reiniciar progreso</button>
+      </div>
+      <div class="grid-3" id="progressSummaryCards"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  // ===================== DATOS VERIFICADOS =====================
+  const ELEMENTS = [
+    { z:1,  a:1,   sym:"H",  name:"Hidrógeno", grp:1,  per:1, shells:[1],             cat:"No Metal", exam:false },
+    { z:3,  a:7,   sym:"Li", name:"Litio",     grp:1,  per:2, shells:[2,1],           cat:"Metal",    exam:false },
+    { z:4,  a:9,   sym:"Be", name:"Berilio",   grp:2,  per:2, shells:[2,2],           cat:"Metal",    exam:false },
+    { z:5,  a:11,  sym:"B",  name:"Boro",      grp:13, per:2, shells:[2,3],           cat:"No Metal", exam:false },
+    { z:6,  a:12,  sym:"C",  name:"Carbono",   grp:14, per:2, shells:[2,4],           cat:"No Metal", exam:true  },
+    { z:7,  a:14,  sym:"N",  name:"Nitrógeno", grp:15, per:2, shells:[2,5],           cat:"No Metal", exam:true  },
+    { z:8,  a:16,  sym:"O",  name:"Oxígeno",   grp:16, per:2, shells:[2,6],           cat:"No Metal", exam:false },
+    { z:9,  a:19,  sym:"F",  name:"Flúor",     grp:17, per:2, shells:[2,7],           cat:"No Metal", exam:false },
+    { z:10, a:20,  sym:"Ne", name:"Neón",      grp:18, per:2, shells:[2,8],           cat:"Gas noble",exam:false },
+    { z:11, a:23,  sym:"Na", name:"Sodio",     grp:1,  per:3, shells:[2,8,1],         cat:"Metal",    exam:true  },
+    { z:12, a:24,  sym:"Mg", name:"Magnesio",  grp:2,  per:3, shells:[2,8,2],         cat:"Metal",    exam:true  },
+    { z:13, a:27,  sym:"Al", name:"Aluminio",  grp:13, per:3, shells:[2,8,3],         cat:"Metal",    exam:true  },
+    { z:15, a:31,  sym:"P",  name:"Fósforo",   grp:15, per:3, shells:[2,8,5],         cat:"No Metal", exam:false },
+    { z:16, a:32,  sym:"S",  name:"Azufre",    grp:16, per:3, shells:[2,8,6],         cat:"No Metal", exam:true  },
+    { z:17, a:35,  sym:"Cl", name:"Cloro",     grp:17, per:3, shells:[2,8,7],         cat:"No Metal", exam:true  },
+    { z:18, a:40,  sym:"Ar", name:"Argón",     grp:18, per:3, shells:[2,8,8],         cat:"Gas noble",exam:false, note:"Atención: Z=18 (en la carpeta habían escrito Z=10 por error). Es isóbaro del Ca-40." },
+    { z:19, a:39,  sym:"K",  name:"Potasio",   grp:1,  per:4, shells:[2,8,8,1],       cat:"Metal",    exam:true  },
+    { z:20, a:40,  sym:"Ca", name:"Calcio",    grp:2,  per:4, shells:[2,8,8,2],       cat:"Metal",    exam:true  },
+    { z:30, a:65,  sym:"Zn", name:"Zinc",      grp:12, per:4, shells:[2,8,18,2],      cat:"Metal",    exam:true  },
+    { z:35, a:80,  sym:"Br", name:"Bromo",     grp:17, per:4, shells:[2,8,18,7],      cat:"No Metal", exam:false },
+    { z:36, a:84,  sym:"Kr", name:"Kriptón",   grp:18, per:4, shells:[2,8,18,8],      cat:"Gas noble",exam:true  },
+    { z:38, a:88,  sym:"Sr", name:"Estroncio", grp:2,  per:5, shells:[2,8,18,8,2],    cat:"Metal",    exam:false },
+    { z:47, a:108, sym:"Ag", name:"Plata",     grp:11, per:5, shells:[2,8,18,18,1],   cat:"Metal",    exam:true  },
+    { z:53, a:127, sym:"I",  name:"Yodo",      grp:17, per:5, shells:[2,8,18,18,7],   cat:"No Metal", exam:false },
+    { z:54, a:131, sym:"Xe", name:"Xenón",     grp:18, per:5, shells:[2,8,18,18,8],   cat:"Gas noble",exam:false },
+    { z:56, a:137, sym:"Ba", name:"Bario",     grp:2,  per:6, shells:[2,8,18,18,8,2], cat:"Metal",    exam:true, note:"¡Clave! Grupo 2 y 2-8-18-18-8-2 (en la carpeta decía Grupo 1 y terminaba en 1)." }
+  ];
+
+  const IONS = [
+    { id:"K+",   z:19, a:39,  sym:"K",  name:"Potasio → K⁺",   action:"cede",   delta:1, type:"Catión", charge:"+1", neutral:[2,8,8,1],       ionShells:[2,8,8],       finalE:18, src:"Eval. 1 (Pto. 5a)" },
+    { id:"Cl-",  z:17, a:35,  sym:"Cl", name:"Cloro → Cl⁻",    action:"acepta", delta:1, type:"Anión",  charge:"-1", neutral:[2,8,7],         ionShells:[2,8,8],       finalE:18, src:"Eval. 1 (Pto. 5b)" },
+    { id:"Mg2+", z:12, a:24,  sym:"Mg", name:"Magnesio → Mg²⁺",action:"cede",   delta:2, type:"Catión", charge:"+2", neutral:[2,8,2],         ionShells:[2,8],         finalE:10, src:"Eval. 1 (Pto. 5c)" },
+    { id:"S2-",  z:16, a:32,  sym:"S",  name:"Azufre → S²⁻",   action:"acepta", delta:2, type:"Anión",  charge:"-2", neutral:[2,8,6],         ionShells:[2,8,8],       finalE:18, src:"Eval. 1 (Pto. 5d)" },
+    { id:"Ca2+", z:20, a:40,  sym:"Ca", name:"Calcio → Ca²⁺",  action:"cede",   delta:2, type:"Catión", charge:"+2", neutral:[2,8,8,2],       ionShells:[2,8,8],       finalE:18, src:"Carpeta 29/04" },
+    { id:"Ba2+", z:56, a:137, sym:"Ba", name:"Bario → Ba²⁺",   action:"cede",   delta:2, type:"Catión", charge:"+2", neutral:[2,8,18,18,8,2], ionShells:[2,8,18,18,8], finalE:54, src:"Carpeta 29/04" },
+    { id:"Br-",  z:35, a:80,  sym:"Br", name:"Bromo → Br⁻",    action:"acepta", delta:1, type:"Anión",  charge:"-1", neutral:[2,8,18,7],      ionShells:[2,8,18,8],    finalE:36, src:"Carpeta 29/04" },
+    { id:"Na+",  z:11, a:23,  sym:"Na", name:"Sodio → Na⁺",    action:"cede",   delta:1, type:"Catión", charge:"+1", neutral:[2,8,1],         ionShells:[2,8],         finalE:10, src:"Carpeta 29/04" },
+    { id:"P3-",  z:15, a:31,  sym:"P",  name:"Fósforo → P³⁻",  action:"acepta", delta:3, type:"Anión",  charge:"-3", neutral:[2,8,5],         ionShells:[2,8,8],       finalE:18, src:"Carpeta 29/04" }
+  ];
+
+  const PAIRS_QUIZ = [
+    { text:"Calcio y Bromo ★ (Eval. 2)", ans:"Iónica", hint:"Calcio (Grupo 2) = Metal · Bromo (Grupo 17) = No Metal" },
+    { text:"Sodio y Bromo ★ (Eval. 2)", ans:"Iónica", hint:"Sodio (Grupo 1) = Metal · Bromo (Grupo 17) = No Metal" },
+    { text:"Aluminio y Azufre ★ (Eval. 2)", ans:"Iónica", hint:"Aluminio (Grupo 13) = Metal · Azufre (Grupo 16) = No Metal" },
+    { text:"Oxígeno y Oxígeno ★ (Eval. 2)", ans:"Covalente", hint:"Oxígeno (Grupo 16) = No Metal + No Metal" },
+    { text:"Oxígeno y Flúor ★ (Eval. 2)", ans:"Covalente", hint:"Oxígeno y Flúor son ambos No Metales" },
+    { text:"Cesio y Cloro (Eval. 2 Pto. 1)", ans:"Iónica", hint:"Cesio (Grupo 1) = Metal · Cloro (Grupo 17) = No Metal" },
+    { text:"Calcio y Flúor (Eval. 2 Pto. 1)", ans:"Iónica", hint:"Calcio = Metal · Flúor = No Metal" },
+    { text:"Sodio y Oxígeno (Eval. 2 Pto. 1)", ans:"Iónica", hint:"Sodio = Metal · Oxígeno = No Metal" },
+    { text:"Potasio y Selenio", ans:"Iónica", hint:"Potasio = Metal · Selenio = No Metal" },
+    { text:"Hidrógeno y Bromo", ans:"Covalente", hint:"H y Br son No Metales que comparten 1 par de electrones" },
+    { text:"Carbono e Hidrógeno (CH₄)", ans:"Covalente", hint:"C (No Metal) + H (No Metal)" },
+    { text:"Hierro y Hierro (red sólida)", ans:"Metálica", hint:"Metal + Metal formando nube de electrones" },
+    { text:"Cobre y Cobre (cable conductor)", ans:"Metálica", hint:"Metal + Metal con alta conductividad eléctrica" },
+    { text:"Aluminio y Flúor", ans:"Iónica", hint:"Aluminio (Metal, 3 e⁻) + Flúor (No Metal, 7 e⁻)" }
+  ];
+
+  const LEWIS_COMPOUNDS = [
+    { id:"CsCl",  title:"Cloruro de cesio (CsCl) ★ Eval. 2", type:"Iónica",
+      donors:[{sym:"Cs", val:1, q:"+1"}], acceptors:[{sym:"Cl", val:7, q:"-1"}],
+      fm:"CsCl", desc:"Cs (Metal, 1 e⁻) cede 1 electrón al Cl (No Metal, 7 e⁻): Cs⁺ [Cl]⁻." },
+    { id:"CaF2",  title:"Fluoruro de calcio (CaF₂) ★ Eval. 2", type:"Iónica",
+      donors:[{sym:"Ca", val:2, q:"+2"}], acceptors:[{sym:"F", val:7, q:"-1"}, {sym:"F", val:7, q:"-1"}],
+      fm:"CaF₂", desc:"Ca (2 e⁻) transfiere 1 electrón a cada F (7 e⁻): Ca²⁺ [F]⁻ [F]⁻." },
+    { id:"Na2O",  title:"Óxido de sodio (Na₂O) ★ Eval. 2", type:"Iónica",
+      donors:[{sym:"Na", val:1, q:"+1"}, {sym:"Na", val:1, q:"+1"}], acceptors:[{sym:"O", val:6, q:"-2"}],
+      fm:"Na₂O", desc:"Dos átomos de Na (1 e⁻ c/u) transfieren sus electrones al O (6 e⁻): Na⁺ Na⁺ [O]²⁻." },
+    { id:"K2O",   title:"Óxido de potasio (K₂O) ★ Corregido de carpeta", type:"Iónica",
+      donors:[{sym:"K", val:1, q:"+1"}, {sym:"K", val:1, q:"+1"}], acceptors:[{sym:"O", val:6, q:"-2"}],
+      fm:"K₂O", desc:"¡Corregido! El O tiene 6 e⁻ de valencia y toma 2 e⁻ de dos potasios (no K₃O): K⁺ K⁺ [O]²⁻." },
+    { id:"K2Se",  title:"Seleniuro de potasio (K₂Se)", type:"Iónica",
+      donors:[{sym:"K", val:1, q:"+1"}, {sym:"K", val:1, q:"+1"}], acceptors:[{sym:"Se", val:6, q:"-2"}],
+      fm:"K₂Se", desc:"Cada K (1 e⁻) cede 1 electrón al Se (6 e⁻): K⁺ [Se]²⁻ K⁺." },
+    { id:"NaCl",  title:"Cloruro de sodio (NaCl)", type:"Iónica",
+      donors:[{sym:"Na", val:1, q:"+1"}], acceptors:[{sym:"Cl", val:7, q:"-1"}],
+      fm:"NaCl", desc:"Na cede 1 e⁻ al Cl formando Na⁺ [Cl]⁻." },
+    { id:"Li2O",  title:"Óxido de litio (Li₂O)", type:"Iónica",
+      donors:[{sym:"Li", val:1, q:"+1"}, {sym:"Li", val:1, q:"+1"}], acceptors:[{sym:"O", val:6, q:"-2"}],
+      fm:"Li₂O", desc:"Dos Li (1 e⁻ c/u) transfieren 2 electrones al O: Li⁺ Li⁺ [O]²⁻." },
+    { id:"AlF3",  title:"Fluoruro de aluminio (AlF₃)", type:"Iónica",
+      donors:[{sym:"Al", val:3, q:"+3"}], acceptors:[{sym:"F", val:7, q:"-1"}, {sym:"F", val:7, q:"-1"}, {sym:"F", val:7, q:"-1"}],
+      fm:"AlF₃", desc:"Al (3 e⁻) transfiere 1 e⁻ a cada uno de los tres átomos de F: Al³⁺ 3[F]⁻." },
+    { id:"BeF2",  title:"Fluoruro de berilio (BeF₂)", type:"Iónica",
+      donors:[{sym:"Be", val:2, q:"+2"}], acceptors:[{sym:"F", val:7, q:"-1"}, {sym:"F", val:7, q:"-1"}],
+      fm:"BeF₂", desc:"Be (2 e⁻) transfiere 1 e⁻ a cada F: Be²⁺ [F]⁻ [F]⁻." },
+    { id:"RbCl",  title:"Cloruro de rubidio (RbCl)", type:"Iónica",
+      donors:[{sym:"Rb", val:1, q:"+1"}], acceptors:[{sym:"Cl", val:7, q:"-1"}],
+      fm:"RbCl", desc:"Rb (1 e⁻) cede 1 e⁻ al Cl: Rb⁺ [Cl]⁻." },
+    { id:"Cl2",   title:"Cloro molecular (Cl₂)", type:"Covalente",
+      fd:"Cl — Cl", fm:"Cl₂", left:"Cl", right:"Cl", shared:1, shape:"diatomic",
+      desc:"Dos átomos de Cl (7 e⁻ c/u) comparten 1 par de electrones (enlace simple)." },
+    { id:"O2",    title:"Oxígeno molecular (O₂) ★ Eval. 2 & Act. 13d", type:"Covalente",
+      fd:"O = O", fm:"O₂", left:"O", right:"O", shared:2, shape:"diatomic",
+      desc:"Dos átomos de O (6 e⁻ c/u) comparten 2 pares de electrones (enlace doble). ¡FM: O₂, no O O!" },
+    { id:"HBr",   title:"Bromuro de hidrógeno (HBr)", type:"Covalente",
+      fd:"H — Br", fm:"HBr", left:"H", right:"Br", shared:1, shape:"diatomic",
+      desc:"H (1 e⁻) comparte 1 par con Br (7 e⁻) para completar 2 e⁻ en H y 8 e⁻ en Br." },
+    { id:"H2O",   title:"Agua (H₂O)", type:"Covalente",
+      fd:"H — O — H", fm:"H₂O", center:"O", side:"H", arms:2, shape:"water",
+      desc:"El O (6 e⁻) comparte 1 par con cada H (2 enlaces simples + 2 pares libres)." },
+    { id:"CO2",   title:"Dióxido de carbono (CO₂)", type:"Covalente",
+      fd:"O = C = O", fm:"CO₂", center:"C", side:"O", arms:2, shape:"co2",
+      desc:"El C (4 e⁻) forma dos enlaces dobles compartiendo 2 pares con cada O." },
+    { id:"PH3",   title:"Fosfina (PH₃)", type:"Covalente",
+      fd:"H — P(—H) — H", fm:"PH₃", center:"P", side:"H", arms:3, shape:"tri",
+      desc:"El P (5 e⁻) comparte 3 enlaces simples con tres H y conserva 1 par libre." },
+    { id:"CH4",   title:"Metano (CH₄)", type:"Covalente",
+      fd:"C unido a 4 H", fm:"CH₄", center:"C", side:"H", arms:4, shape:"tetra",
+      desc:"El C (4 e⁻) comparte 4 enlaces simples con 4 átomos de H completando el octeto." }
+  ];
+
+  const EQUATIONS = [
+    {
+      name:"Síntesis: Pentóxido de fósforo + agua → ácido fosfórico",
+      type:"Combinación o síntesis",
+      parts:[ {coef:1, txt:"P₂O₅ + "}, {coef:3, txt:"H₂O  →  "}, {coef:2, txt:"H₃PO₄"} ],
+      hint:"2 átomos de P, 6 de H y 8 de O en cada lado."
+    },
+    {
+      name:"Descomposición del agua oxigenada",
+      type:"Descomposición",
+      parts:[ {coef:2, txt:"H₂O₂  →  "}, {coef:2, txt:"H₂O + "}, {coef:1, txt:"O₂"} ],
+      hint:"4 H y 4 O a la izquierda; 2·2=4 H y (2 + 2)=4 O a la derecha."
+    },
+    {
+      name:"Precipitación (★ balanceo corregido de carpeta)",
+      type:"Desplazamiento o sustitución",
+      parts:[ {coef:2, txt:"KI + "}, {coef:1, txt:"Pb(NO₃)₂  →  "}, {coef:1, txt:"PbI₂↓ + "}, {coef:2, txt:"KNO₃"} ],
+      hint:"¡Ojo! En la carpeta faltaba el coeficiente 2 delante de KNO₃ para igualar 2 K y 2 grupos NO₃."
+    },
+    {
+      name:"Neutralización: Ácido clorhídrico + Hidróxido de aluminio",
+      type:"Desplazamiento o sustitución",
+      parts:[ {coef:3, txt:"HCl + "}, {coef:1, txt:"Al(OH)₃  →  "}, {coef:1, txt:"AlCl₃ + "}, {coef:3, txt:"H₂O"} ],
+      hint:"3 Cl requieren 3 HCl; los 3 H + 3 OH forman 3 H₂O."
+    },
+    {
+      name:"Redox (★ fórmula y balanceo corregidos de carpeta)",
+      type:"Óxido-reducción (Redox)",
+      parts:[ {coef:2, txt:"Fe + "}, {coef:6, txt:"HCl  →  "}, {coef:2, txt:"FeCl₃ + "}, {coef:3, txt:"H₂(g)↑"} ],
+      hint:"Se forma cloruro férrico (FeCl₃) y 3 moléculas de hidrógeno gaseoso."
+    }
+  ];
+
+  const RAD_DATA = {
+    alpha: {
+      title:"Partículas Alfa (α)",
+      color:"#f59e0b",
+      stopX:158,
+      comp:"2 protones + 2 neutrones (equivalente a un núcleo de Helio, carga +2).",
+      mass:"Masa y volumen apreciables.",
+      pen:"Bajo poder de penetración: las detiene una simple hoja de papel.",
+      note:"Pregunta V/F real de carpeta: 'Una hoja de papel frena las partículas alfa' → VERDADERO."
+    },
+    beta: {
+      title:"Partículas Beta (β)",
+      color:"#38bdf8",
+      stopX:276,
+      comp:"Electrones de alta velocidad emitidos por el núcleo (desintegración de un neutrón, carga −1).",
+      mass:"Masa muy pequeña.",
+      pen:"Poder de penetración medio: las frena una lámina de aluminio o un bloque de madera sólida.",
+      note:"Atraviesa el papel pero se detiene en el aluminio / madera."
+    },
+    gamma: {
+      title:"Rayos Gamma (γ)",
+      color:"#ef4444",
+      stopX:396,
+      comp:"Ondas electromagnéticas de alta energía (sin masa ni carga eléctrica).",
+      mass:"Masa despreciable; energía pura.",
+      pen:"Muy penetrantes: solo se detienen con gruesos bloques de plomo.",
+      note:"Pregunta V/F real: 'Son peligrosas por su gran poder de penetración en los tejidos' → VERDADERO."
+    }
+  };
+
+  const MINI_CHECKS = [
+    { q:"1) Mirás la Tabla Periódica: ¿cuántos electrones en su último nivel tiene el Flúor (Grupo 17)?",
+      opts:["17 e⁻","7 e⁻ (sacás el 1 de adelante) y le falta 1 para llegar a 8","2 e⁻","8 e⁻ completos"],
+      ans:1, exp:"¡Exacto! En los grupos 13 al 17 sacás el 1 de adelante: Grupo 17 = 7 e⁻ externos (solo le falta 1)." },
+    { q:"2) Unís Sodio (Metal, Grupo 1) + Cloro (No Metal, Grupo 17). ¿Qué unión es?",
+      opts:["Unión Covalente","Unión Iónica (transferencia de 1 e⁻)","Unión Metálica","No se unen"],
+      ans:1, exp:"Metal + No Metal = Unión Iónica. Na cede 1 e⁻ y Cl lo acepta formando Na⁺ [Cl]⁻." },
+    { q:"3) Unís Potasio (Grupo 1, 1 e⁻) con Oxígeno (Grupo 16, 6 e⁻). ¿Cuál es la fórmula molecular correcta?",
+      opts:["K₃O","K₂O (dos K dan 1 e⁻ cada uno al O)","KO","KO₂"],
+      ans:1, exp:"¡Bien! Como al O (6 e⁻) le faltan 2 e⁻ y cada K solo tiene 1 e⁻, necesitás 2 átomos de K → K₂O (la carpeta tenía K₃O por error)." },
+    { q:"4) En el oxígeno gaseoso (No Metal + No Metal) los dos átomos O comparten 2 pares de e⁻. ¿Cómo se escribe la FM?",
+      opts:["O O","O = O (esa es la FD)","O₂ (subíndice 2)","2O"],
+      ans:2, exp:"La Fórmula Desarrollada (FD) es O = O y la Fórmula Molecular (FM) lleva subíndice: O₂ (nunca 'O O')." },
+    { q:"5) ¿Cuál es la definición correcta de UNIÓN METÁLICA para la evaluación?",
+      opts:["Región del átomo donde es probable hallar un electrón","Átomos metálicos que ceden e⁻ externos formando una nube o mar de electrones libres","Compartición de 1 par de electrones entre no metales","Transferencia del metal al no metal"],
+      ans:1, exp:"¡Clave para no perder puntos! La primera opción define orbital atómico; Unión Metálica es red de cationes + nube o mar de electrones libres." }
+  ];
+
+  const FLASHCARDS = [
+    { term:1, cat:"trampa", tag:"★ Trampa Eval. 1", q:"V o F: 'Un catión es más grande que el átomo neutro original del que se formó.'", a:"FALSO. Al ceder electrones (y muchas veces perder la última capa), el catión queda MÁS CHICO que su átomo neutro." },
+    { term:1, cat:"trampa", tag:"★ Trampa Eval. 1", q:"V o F: 'Un ion es un átomo que siempre tiene la misma cantidad de protones y electrones.'", a:"FALSO. Igual cantidad de p⁺ y e⁻ corresponde al ÁTOMO NEUTRO. El ion tiene distinto número de electrones." },
+    { term:1, cat:"trampa", tag:"★ Trampa Eval. 1", q:"V o F: 'Los aniones son iones que tienen carga eléctrica negativa.'", a:"VERDADERO. Se forman cuando un átomo neutro gana/acepta uno o más electrones (−)." },
+    { term:1, cat:"trampa", tag:"★ Trampa Eval. 1", q:"Debajo del corchete de un ion (ej. Mg²⁺ o K⁺), ¿se debe escribir 'átomo neutro'?", a:"NO. Debajo del corchete del ion formado debés escribir 'Catión' (si perdió e⁻) o 'Anión' (si ganó e⁻)." },
+    { term:2, cat:"trampa", tag:"★ Trampa Eval. 2", q:"¿Cuál es la definición correcta de Unión Metálica? (Error de 1 punto en Eval. 2)", a:"Unión entre átomos metálicos que pierden electrones externos con facilidad formando una nube o mar de electrones libres. (NO es orbital atómico)." },
+    { term:1, cat:"trampa", tag:"★ Errata Carpeta", q:"En el Bario (Ba, Z=56), ¿a qué Grupo pertenece y cuál es su distribución electrónica?", a:"Pertenece al Grupo 2 y su distribución es 2 - 8 - 18 - 18 - 8 - 2. (La carpeta decía Grupo 1 y terminaba en 1)." },
+    { term:1, cat:"trampa", tag:"★ Errata Carpeta", q:"Para los isóbaros del Calcio-40 (⁴⁰₂₀Ca), ¿cuál es el número atómico Z del Argón?", a:"Z = 18 (⁴⁰₁₈Ar). En la carpeta figuraba Z = 10 por error." },
+    { term:2, cat:"trampa", tag:"★ Errata Carpeta", q:"Unión iónica de Oxígeno y Potasio (Act. 16c): ¿es K₃O o K₂O?", a:"Es K₂O. El oxígeno (Grupo 16) tiene 6 e⁻ de valencia y acepta 2 electrones de dos átomos de potasio: K⁺ [O]²⁻ K⁺." },
+    { term:2, cat:"trampa", tag:"★ Errata Carpeta", q:"¿Cómo queda correctamente balanceada la ecuación KI + Pb(NO₃)₂ → PbI₂↓ + KNO₃?", a:"2 KI + Pb(NO₃)₂ → PbI₂↓ + 2 KNO₃ (faltaba el coeficiente 2 en KNO₃)." },
+    { term:2, cat:"trampa", tag:"★ Errata Carpeta", q:"¿Cómo queda correctamente balanceada la reacción redox Fe + HCl → ?", a:"2 Fe + 6 HCl → 2 FeCl₃ + 3 H₂(g)↑ (cloruro férrico es FeCl₃ y se liberan 3 H₂)." },
+    { term:1, cat:"atomo", tag:"Diagnóstico 04/03", q:"¿Cómo está formada la materia según el diagnóstico?", a:"Por partículas pequeñas (átomos, iones o moléculas según la sustancia). Átomo: unidad fundamental; Molécula: átomos iguales o distintos unidos." },
+    { term:1, cat:"atomo", tag:"Tabla Periódica", q:"¿Qué indican Z (Número Atómico) y A (Número Másico)?", a:"Z = cantidad de protones (= electrones si el átomo es neutro). A = protones + neutrones. Neutrones: N = A − Z." },
+    { term:1, cat:"atomo", tag:"Tabla Periódica", q:"¿Qué indican el Período y el Grupo en la Tabla Periódica?", a:"El Período indica los niveles de energía ocupados. El Grupo agrupa elementos con los mismos electrones del último nivel (similar reactividad)." },
+    { term:1, cat:"atomo", tag:"Modelos Atómicos", q:"¿Quiénes postularon los primeros modelos modernos: 1803, 1897, 1911 y 1913?", a:"1803 Dalton (esfera indivisible) · 1897 Thomson (electrón / budín de pasas) · 1911 Rutherford (núcleo positivo) · 1913 Bohr (niveles de energía)." },
+    { term:1, cat:"atomo", tag:"Modelos Atómicos", q:"¿En qué año organizó Mendeléiev la primera Tabla Periódica y qué aportó Demócrito?", a:"Demócrito (465 a.C.) llamó 'átomo' a la partícula indivisible e introdujo el vacío. Mendeléiev publicó su tabla periódica en 1869." },
+    { term:1, cat:"atomo", tag:"Bohr", q:"¿Cómo describe el modelo actual (mecánico-cuántico) a los electrones?", a:"Los electrones se ubican en orbitales (zonas de probabilidad) y se usa el concepto de Configuración Electrónica." },
+    { term:1, cat:"atomo", tag:"Bohr", q:"Diferencia exacta entre Isótopos e Isóbaros:", a:"Isótopos: mismo elemento, igual Z y distinto A (ej. ¹²C, ¹³C, ¹⁴C). Isóbaros: distintos elementos, igual A y distinto Z (ej. ⁴⁰₂₀Ca y ⁴⁰₁₈Ar)." },
+    { term:1, cat:"atomo", tag:"Gases Nobles", q:"V o F: 'Los gases nobles son muy reactivos y forman iones fácilmente.'", a:"FALSO. Tienen su último nivel completo (8 e⁻, o 2 en el He), por lo que son muy estables / inertes." },
+    { term:2, cat:"uniones", tag:"Uniones", q:"Enunciá la Regla del Octeto de Lewis:", a:"Los átomos captan, ceden o comparten electrones para adquirir la configuración electrónica del gas inerte más cercano (8 e⁻ en el último nivel)." },
+    { term:2, cat:"uniones", tag:"Uniones", q:"¿Qué representa la Estructura de Lewis?", a:"Una notación donde se rodea el símbolo químico del elemento con puntos o cruces que muestran los electrones del último nivel." },
+    { term:2, cat:"uniones", tag:"Uniones", q:"¿Por qué se producen las uniones químicas? (Opción múltiple Eval. 2)", a:"Todas son correctas: lograr configuración estable, adquirir configuración de gas raro y rodearse de 8 e⁻ en la última órbita." },
+    { term:2, cat:"uniones", tag:"Uniones", q:"¿Cómo se clasifica la unión entre Ca + Br, Al + S, O + O y O + F?", a:"Ca+Br y Al+S son IÓNICAS (Metal + No Metal). O+O y O+F son COVALENTES (No Metal + No Metal)." },
+    { term:2, cat:"uniones", tag:"Propiedades", q:"Compará el punto de fusión y estado de agregación de compuestos iónicos vs. covalentes:", a:"Iónicos: puntos de fusión altos (> 600 °C), mayormente sólidos. Covalentes: fusión baja (< 400 °C), sólidos, líquidos y gaseosos." },
+    { term:2, cat:"uniones", tag:"Propiedades", q:"¿Cuándo conducen la electricidad los compuestos iónicos y cuándo los metálicos?", a:"Iónicos: solo fundidos o disueltos en agua. Metálicos: buenos conductores ya en estado sólido (y poseen alta conductividad térmica)." },
+    { term:2, cat:"reac", tag:"Reacciones", q:"¿Qué es la Energía de Activación? Da el ejemplo de la carpeta.", a:"Barrera energética mínima que hay que vencer para que ocurra la reacción. Ej.: chispa eléctrica para iniciar H₂ + I₂ → 2 HI." },
+    { term:2, cat:"reac", tag:"Reacciones", q:"Definí brevemente: Síntesis, Descomposición, Sustitución y Redox.", a:"Síntesis: A+B→C · Descomposición: A→B+C · Sustitución: reemplazan átomos (AB+CD→AC+BD) · Redox: intercambio de electrones." },
+    { term:2, cat:"reac", tag:"Radiactividad", q:"¿Qué es la radiactividad y qué es un elemento radiactivo?", a:"Propiedad de ciertos núcleos atómicos inestables de emitir espontáneamente partículas o energía. Elemento radiactivo: cuyos átomos presentan este fenómeno." },
+    { term:2, cat:"reac", tag:"Radiactividad", q:"Compará las radiaciones α, β y γ según su poder de penetración:", a:"Alfa (α): núcleo de He (+2), la frena una hoja de papel. Beta (β): electrones rápidos (−1), frena aluminio/madera. Gamma (γ): energía pura, requiere plomo." },
+    { term:2, cat:"reac", tag:"Radiactividad", q:"Definí Transmutación, Desintegración Radiactiva y Vida Media:", a:"Transmutación: un elemento pasa a otro más liviano al emitir radiación. Desintegración: sucesión de transmutaciones. Vida media: tiempo en desintegrarse la mitad." },
+    { term:2, cat:"reac", tag:"Radiactividad", q:"Diferencia y ejemplo de Fisión vs. Fusión nuclear:", a:"Fisión: romper un núcleo pesado con neutrones (reacción en cadena en centrales nucleares). Fusión: unir núcleos livianos en uno pesado (Sol y estrellas)." },
+    { term:2, cat:"reac", tag:"Científicos", q:"¿Quién descubrió la radiactividad con sales de uranio y quiénes el Polonio y el Radio?", a:"Henri Becquerel descubrió accidentalmente la radiactividad; Pierre y Marie Curie descubrieron el Polonio y el Radio." },
+    { term:2, cat:"reac", tag:"Aplicaciones", q:"V o F: 'La radiactividad solo ocurre en forma artificial' y 'El Carbono-14 data fósiles'.", a:"1ª FALSA (también es natural en la Tierra). 2ª VERDADERA (además los radioisótopos se usan en medicina, destruir células tumorales y rastrear procesos)." }
+  ];
+
+  const UNITS_SUMMARY = [
+    { term:1, badge:"1° Cuat. · 04/03/26", title:"Unidad 1 — Diagnóstico: Constitución de la Materia",
+      html:`<ul>
+        <li>La materia está formada por <strong>partículas</strong> (átomos, iones o moléculas según la sustancia).</li>
+        <li><strong>Átomo:</strong> unidad fundamental de la materia que conserva las propiedades del elemento.</li>
+        <li><strong>Molécula:</strong> menor porción de una sustancia con sus propiedades químicas (ej. agua: 1 O + 2 H = H₂O).</li>
+      </ul>` },
+    { term:1, badge:"1° Cuat. · 11/03 y 18/03", title:"Unidad 2 — Tabla Periódica: Z, A, Períodos y Grupos",
+      html:`<ul>
+        <li><strong>Número atómico (Z):</strong> protones (p⁺) del núcleo (= e⁻ en átomo neutro).</li>
+        <li><strong>Número másico (A):</strong> p⁺ + n⁰ ⇒ <strong>n⁰ = A − Z</strong>.</li>
+        <li><strong>Períodos (filas):</strong> cantidad de niveles de energía ocupados. <strong>Grupos (columnas):</strong> misma cantidad de electrones en el último nivel (reactividad similar).</li>
+      </ul>` },
+    { term:1, badge:"1° Cuat. · 25/03/26", title:"Unidad 3 — Modelos Atómicos y Tabla Periódica (Línea de Tiempo Corregida)",
+      html:`<table class="study-table">
+        <tr><th>Época / Año</th><th>Científico / Pensador</th><th>Aporte clave (fechas corregidas)</th></tr>
+        <tr><td>500–465 a.C.</td><td>Leucipo y Demócrito</td><td>Partículas indivisibles llamadas "átomos", vacío y movimiento.</td></tr>
+        <tr><td>Siglo IV a.C.</td><td>Aristóteles</td><td>Rechaza la teoría atómica; predomina por más de 2000 años.</td></tr>
+        <tr><td>1589–1600</td><td>Galileo / Gassendi</td><td>Retoman y difunden la teoría atómica impulsando la ciencia.</td></tr>
+        <tr><td>1803</td><td>John Dalton</td><td>Primera teoría atómica moderna; átomos propios por elemento se combinan.</td></tr>
+        <tr><td>1869</td><td>Dmitri Mendeléiev</td><td>Primera Tabla Periódica ordenada por masa atómica y propiedades.</td></tr>
+        <tr><td>1897 (s. XIX)</td><td>J. J. Thomson</td><td>Descubre el electrón y propone el modelo del "Budín de pasas".</td></tr>
+        <tr><td>1911</td><td>Ernest Rutherford</td><td>Descubre el núcleo atómico central positivo (modelo nuclear).</td></tr>
+        <tr><td>1913</td><td>Niels Bohr / H. Moseley</td><td>Bohr fija niveles de energía; Moseley ordena la tabla por Z.</td></tr>
+        <tr><td>Actualidad</td><td>Modelo Cuántico</td><td>Electrones en orbitales y concepto de Configuración Electrónica.</td></tr>
+      </table>` },
+    { term:1, badge:"1° Cuat. · 08/04/26", title:"Unidad 4 — Modelo de Bohr, Isótopos e Isóbaros",
+      html:`<ul>
+        <li>Ejemplo trabajado: <strong>Calcio (⁴⁰₂₀Ca)</strong> → 20 p⁺, 20 e⁻, 20 n⁰, Período 4 (2-8-8-2).</li>
+        <li><strong>Isótopos:</strong> mismo Z, distinto A (ej. ¹²₆C, ¹³₆C, ¹⁴₆C).</li>
+        <li><strong>Isóbaros:</strong> distinto Z, igual A (ej. ⁴⁰₂₀Ca y ⁴⁰₁₈Ar — ¡Ar es Z=18, no 10!).</li>
+        <li><strong>Errata Ba corregida:</strong> Bario (Z=56) está en el <strong>Grupo 2</strong> (2-8-18-18-8-2).</li>
+      </ul>` },
+    { term:1, badge:"1° Cuat. · 29/04/26", title:"Unidad 5 — Iones: Cationes (+) y Aniones (−)",
+      html:`<ul>
+        <li><strong>Catión (+):</strong> átomo (metal) que <strong>cede</strong> electrones. Es más chico que su átomo neutro.</li>
+        <li><strong>Anión (−):</strong> átomo (no metal) que <strong>acepta</strong> electrones.</li>
+        <li>Ejemplos resueltos: K⁺, Mg²⁺, Ca²⁺, Ba²⁺, Na⁺ (cationes); Cl⁻, S²⁻, Br⁻, P³⁻ (aniones).</li>
+      </ul>` },
+    { term:2, badge:"2° Cuat. ★ Prioridad · 03/06 al 02/09", title:"Unidad 6 — Uniones Químicas (Iónica, Covalente, Metálica) y Propiedades",
+      html:`<ul>
+        <li><strong>Regla del octeto de Lewis:</strong> alcanzar 8 e⁻ externos (configuración de gas inerte).</li>
+        <li><strong>Iónica (Metal + No Metal):</strong> transferencia de e⁻ formando iones y redes cristalinas (fusión &gt; 600 °C).</li>
+        <li><strong>Covalente (No Metal + No Metal):</strong> comparten pares de e⁻ formando moléculas (ej. Cl₂, H₂O, O₂, CO₂, HBr, PH₃, CH₄).</li>
+        <li><strong>Metálica (Metal + Metal):</strong> nube de electrones libres; alta conductividad eléctrica sólida y térmica.</li>
+      </ul>` },
+    { term:2, badge:"2° Cuat. ★ · 16/09/26", title:"Unidad 7 — Transformaciones y Reacciones Químicas",
+      html:`<ul>
+        <li><strong>Energía de activación:</strong> energía mínima inicial. <strong>E. de reacción:</strong> balance total de energía.</li>
+        <li><strong>Tipos:</strong> Síntesis (P₂O₅ + 3H₂O → 2H₃PO₄), Descomposición (2H₂O₂ → 2H₂O + O₂), Sustitución/Precipitación (2KI + Pb(NO₃)₂ → PbI₂↓ + 2KNO₃), Neutralización (3HCl + Al(OH)₃ → AlCl₃ + 3H₂O), Redox (2Fe + 6HCl → 2FeCl₃ + 3H₂↑).</li>
+      </ul>` },
+    { term:2, badge:"2° Cuat. ★ · 30/09 y 28/10", title:"Unidad 8 — Radiactividad, Fisión y Fusión Nuclear",
+      html:`<ul>
+        <li><strong>Radiactividad:</strong> emisión espontánea de partículas/energía por núcleos inestables (Becquerel; Polonio/Radio por Pierre y Marie Curie).</li>
+        <li><strong>Alfa (α):</strong> 2p⁺+2n⁰, carga +2, frena en papel. <strong>Beta (β):</strong> electrones, carga −1, frena en aluminio/madera. <strong>Gamma (γ):</strong> energía pura sin masa ni carga, frena en plomo.</li>
+        <li><strong>Fisión:</strong> ruptura de núcleo pesado (centrales nucleares). <strong>Fusión:</strong> unión de núcleos livianos (Sol y estrellas).</li>
+      </ul>` }
+  ];
+
+  const QUIZ_BANK = [
+    // EVAL 1 pool (1° Cuatrimestre)
+    { term:1, exam:"eval1", q:"Para el elemento Bario (A = 137, Z = 56), ¿cuáles son sus valores correctos de p⁺, n⁰, Grupo y Período?",
+      opts:["56 p⁺, 81 n⁰, Grupo 2, Período 6","56 p⁺, 81 n⁰, Grupo 1, Período 6","56 p⁺, 137 n⁰, Grupo 2, Período 5","81 p⁺, 56 n⁰, Grupo 2, Período 6"],
+      ans:0, exp:"Z = 56 p⁺; n⁰ = 137 − 56 = 81; distribución 2-8-18-18-8-2 ⇒ 6 niveles (Período 6) y 2 e⁻ externos (Grupo 2)." },
+    { term:1, exam:"eval1", q:"Para el elemento Plata (Ag, A = 108, Z = 47) del cuadro de la Evaluación 1, ¿cuántos neutrones tiene?",
+      opts:["47 neutrones","61 neutrones","108 neutrones","155 neutrones"],
+      ans:1, exp:"n⁰ = A − Z = 108 − 47 = 61 neutrones." },
+    { term:1, exam:"eval1", q:"¿Cómo se distribuyen los electrones del Zinc (Zn, Z = 30) en el modelo de Bohr (Eval. 1)?",
+      opts:["2 - 8 - 8 - 12","2 - 8 - 18 - 2","2 - 18 - 8 - 2","2 - 8 - 10 - 10"],
+      ans:1, exp:"El Zinc tiene Z = 30 en el Período 4: 2 + 8 + 18 + 2 = 30 electrones." },
+    { term:1, exam:"eval1", q:"(V/F Real Eval. 1) 'Los metales tienden a perder electrones para lograr la estabilidad.'",
+      opts:["Verdadero","Falso"], ans:0, exp:"Verdadero: al ceder sus electrones externos forman cationes estables." },
+    { term:1, exam:"eval1", q:"(V/F Real Eval. 1) 'Los gases nobles son muy reactivos y forman iones fácilmente.'",
+      opts:["Verdadero","Falso"], ans:1, exp:"Falso: los gases nobles tienen el último nivel completo, por eso son inertes." },
+    { term:1, exam:"eval1", q:"(★ Trampa Eval. 1) 'Un catión es más grande que el átomo neutro original del que se formó.'",
+      opts:["Verdadero","Falso"], ans:1, exp:"Falso: al ceder electrones (y perder muchas veces su última capa), el catión siempre queda más chico." },
+    { term:1, exam:"eval1", q:"(★ Trampa Eval. 1) 'Un ion es un átomo que siempre tiene la misma cantidad de protones y electrones.'",
+      opts:["Verdadero","Falso"], ans:1, exp:"Falso: igual cantidad de p⁺ y e⁻ es un átomo neutro; un ion ganó o perdió electrones." },
+    { term:1, exam:"eval1", q:"(V/F Real Eval. 1) 'Un átomo que pierde electrones se carga negativamente.'",
+      opts:["Verdadero","Falso"], ans:1, exp:"Falso: como el electrón tiene carga negativa (−), al perderlo el átomo queda con carga positiva (+)." },
+    { term:1, exam:"eval1", q:"(★ Trampa Eval. 1) 'Los aniones son iones que tienen carga eléctrica negativa.'",
+      opts:["Verdadero","Falso"], ans:0, exp:"Verdadero: los aniones aceptan electrones (carga −) y quedan negativos." },
+    { term:1, exam:"eval1", q:"Al representar la formación del ion Potasio (Z = 19), el átomo neutro:",
+      opts:["Acepta 1 e⁻ formando Anión K⁻ con 20 e⁻","Cede 1 e⁻ formando Catión K⁺ con 18 e⁻","Cede 2 e⁻ formando Catión K²⁺ con 17 e⁻","Mantiene 19 e⁻ y sigue siendo átomo neutro"],
+      ans:1, exp:"K (2-8-8-1) cede 1 e⁻ y forma Catión K⁺ con 19 p⁺ y 18 e⁻ (2-8-8)." },
+
+    // EVAL 2 pool (2° Cuatrimestre — Uniones)
+    { term:2, exam:"eval2", q:"¿Qué tipo de unión química forman el Calcio y el Bromo (Eval. 2)?",
+      opts:["Unión Covalente","Unión Iónica","Unión Metálica","Puente Hidrógeno"],
+      ans:1, exp:"Calcio es Metal y Bromo es No Metal ⇒ Unión Iónica." },
+    { term:2, exam:"eval2", q:"¿Qué tipo de unión forman Oxígeno y Flúor (Eval. 2)?",
+      opts:["Unión Iónica","Unión Covalente","Unión Metálica","Ninguna"],
+      ans:1, exp:"Oxígeno y Flúor son ambos No Metales ⇒ comparten electrones (Unión Covalente)." },
+    { term:2, exam:"eval2", q:"En el compuesto Na₂O (Eval. 2 Punto 1), ¿qué ocurre según Lewis?",
+      opts:["Un Na cede 2 e⁻ a dos O","Cada uno de los 2 Na cede 1 e⁻ al O (que tiene 6 e⁻)","El O y el Na comparten 2 pares de e⁻","Se forma una nube metálica"],
+      ans:1, exp:"Na (Grupo 1) aporta 1 e⁻ cada uno; O (Grupo 16, 6 e⁻) recibe 2 e⁻ formando Na⁺ Na⁺ [O]²⁻." },
+    { term:2, exam:"eval2", q:"(Opción Múltiple Eval. 2) La unión covalente se forma cuando:",
+      opts:["Se comparten electrones aportados por un solo elemento","Un átomo pierde electrones y el otro los recibe","Se comparten electrones entre dos átomos, aportando electrones cada elemento","Existen iones positivos y negativos en el compuesto"],
+      ans:2, exp:"Respuesta exacta c) de la Evaluación 2: ambos átomos no metálicos aportan electrones para compartir." },
+    { term:2, exam:"eval2", q:"(Opción Múltiple Eval. 2) Las uniones químicas se forman para que:",
+      opts:["Los átomos tengan una configuración estable","Adquieran configuración de gases raros","Se rodeen de 8 e⁻ en su última órbita","Todas las respuestas son correctas"],
+      ans:3, exp:"Respuesta exacta d) de la Evaluación 2: todas expresan la regla del octeto." },
+    { term:2, exam:"eval2", q:"(★ Corregida Eval. 2) ¿Cuál define correctamente la Unión Metálica?",
+      opts:["Región externa del átomo donde hay alta probabilidad de hallar electrones","Transferencia definitiva de electrones de un metal a un no metal","Átomos metálicos que ceden e⁻ externos formando una nube o mar de electrones libres","Compartición fija de electrones entre no metales"],
+      ans:2, exp:"La opción A define un orbital atómico; la Unión Metálica es una nube o mar de electrones libres." },
+    { term:2, exam:"eval2", q:"En el cuadro de Evaluación 2, los compuestos covalentes tienen puntos de fusión:",
+      opts:["Altos, por encima de 600 °C","Bajos, en general menores a 400 °C","Exactamente iguales a 3400 °C","Negativos únicamente"],
+      ans:1, exp:"Los compuestos covalentes suelen tener puntos de fusión y ebullición bajos (< 400 °C)." },
+    { term:2, exam:"eval2", q:"En estado de agregación a temperatura ambiente, ¿qué compuestos pueden ser sólidos, líquidos y gaseosos?",
+      opts:["Solo los iónicos","Los compuestos covalentes","Solo los metálicos","Los gases nobles iónicos"],
+      ans:1, exp:"Iónicos: mayormente sólidos. Metálicos: mayormente sólidos (salvo Hg). Covalentes: sólidos, líquidos y gases." },
+    { term:2, exam:"eval2", q:"Aluminio y Azufre (Eval. 2 Punto 4) se combinan formando una unión:",
+      opts:["Covalente polar","Iónica (Al es metal y S es no metal)","Metálica","Covalente doble"],
+      ans:1, exp:"Aluminio (Metal, Grupo 13) + Azufre (No Metal, Grupo 16) ⇒ Unión Iónica." },
+    { term:2, exam:"eval2", q:"La fórmula de Lewis correcta para la unión de Oxígeno y Potasio es:",
+      opts:["K₃O porque K tiene 3 electrones","K₂O porque O tiene 6 e⁻ y recibe 2 e⁻ de dos potasios","KO₂ por enlace covalente","K₂O₃"],
+      ans:1, exp:"Cada K pierde 1 e⁻ (K⁺) y el O (6 e⁻) gana 2 e⁻ (O²⁻) ⇒ K₂O." },
+
+    // Nuevas 2° Cuatrimestre (cuat2)
+    { term:2, exam:"cuat2", q:"¿Cuántos electrones en su último nivel tienen los elementos del Grupo 16 (como el Oxígeno y el Azufre) y cuántos les faltan para el octeto?",
+      opts:["6 e⁻ externos; les faltan 2 e⁻","16 e⁻ externos; les faltan 4 e⁻","2 e⁻ externos; ceden 6 e⁻","7 e⁻ externos; les falta 1 e⁻"],
+      ans:0, exp:"En los grupos 13 al 17 sacás el 1 de adelante: Grupo 16 ⇒ 6 electrones de valencia, por eso aceptan o comparten 2 e⁻ para llegar a 8." },
+    { term:2, exam:"cuat2", q:"Para el dióxido de carbono (CO₂), ¿cuál es su Fórmula Desarrollada (FD) y su Fórmula Molecular (FM) correctas?",
+      opts:["FD: O — C — O · FM: C₂O","FD: O = C = O · FM: CO₂","FD: O ≡ C — O · FM: OCO","FD: [C]⁴⁺ 2[O]²⁻ · FM: CO₂"],
+      ans:1, exp:"Carbono (4 e⁻) comparte dos pares con cada Oxígeno (6 e⁻) formando dos enlaces dobles: FD: O = C = O y FM: CO₂." },
+    { term:2, exam:"cuat2", q:"¿Cuál es la Fórmula Molecular (FM) correcta para el oxígeno gaseoso (dos átomos O compartiendo 2 pares de e⁻)?",
+      opts:["O O","2O","O₂","O⁴⁻"],
+      ans:2, exp:"La Fórmula Molecular se escribe con subíndice indicando la cantidad de átomos unidos: O₂ (¡jamás 'O O'!)." },
+    { term:2, exam:"cuat2", q:"¿Qué sustancia conduce la corriente eléctrica incluso en estado sólido, y cuál solo cuando está fundida o disuelta en agua?",
+      opts:["Covalente conduce sólido; Iónica no conduce nunca","Metálica conduce ya en estado sólido; Iónica solo fundida o disuelta en agua","Iónica conduce en sólido; Metálica solo en agua","Ninguna conduce electricidad"],
+      ans:1, exp:"En la unión metálica los electrones libres circulan en estado sólido; en la iónica los iones quedan rígidos en el cristal sólido y recién se mueven al fundirse o disolverse." },
+    { term:2, exam:"cuat2", q:"¿Qué papel cumple la chispa eléctrica al iniciar la reacción H₂ + I₂ → 2 HI vista en carpeta?",
+      opts:["Es la Energía de Activación (barrera mínima necesaria para que empiece la reacción)","Es un reactivo químico que se transforma en yodo","Indica que es una reacción de fisión nuclear","Sirve para disminuir los protones del hidrógeno"],
+      ans:0, exp:"La energía de activación es la barrera energética mínima inicial para que comience una reacción química." },
+    { term:2, exam:"cuat2", q:"Frente a las radiaciones α, β y γ, ¿cuál se frena ya en una simple hoja de papel y qué reacción nuclear ocurre en el Sol?",
+      opts:["Gamma en papel · Fisión en el Sol","Beta en papel · Neutralización en el Sol","Alfa (α) se frena en papel · Fusión nuclear ocurre en el Sol","Alfa atraviesa el plomo · Fisión en el Sol"],
+      ans:2, exp:"Las partículas alfa (α = 2 p⁺ + 2 n⁰) tienen bajo poder de penetración y las frena una hoja de papel; en el Sol ocurre fusión nuclear (H → He)." },
+
+    // INTEGRADOR extras
+    { term:1, exam:"int", q:"¿Quién descubrió el núcleo atómico en 1911 y quién propuso los niveles de energía en 1913?",
+      opts:["Mendeléiev (1911) y Dalton (1913)","Rutherford (1911) y Bohr (1913)","Thomson (1911) y Demócrito (1913)","Aristóteles (1911) y Becquerel (1913)"],
+      ans:1, exp:"Rutherford descubrió el núcleo atómico en 1911 y Bohr estableció los niveles de energía en 1913." },
+    { term:1, exam:"int", q:"El Calcio-40 (⁴⁰₂₀Ca) y el Argón-40 (⁴⁰₁₈Ar) tienen igual A (40) y distinto Z (20 y 18), por eso son:",
+      opts:["Isótopos","Isóbaros","Cationes","Aniones"],
+      ans:1, exp:"Igual número másico A y diferente Z = Isóbaros. (Isótopos tienen igual Z)." },
+    { term:2, exam:"int", q:"En la reacción 2 KI + Pb(NO₃)₂ → PbI₂↓ + ___ KNO₃, ¿qué coeficiente balancea la ecuación?",
+      opts:["1","2","3","6"],
+      ans:1, exp:"Con 2 delante de KNO₃ quedan 2 K y 2 grupos NO₃ en ambos miembros." },
+    { term:2, exam:"int", q:"En la reacción redox de hierro con ácido clorhídrico: 2 Fe + 6 HCl → ?",
+      opts:["2 FeCl + H₂","2 FeCl₃ + 3 H₂(g)↑","Fe₃Cl₂ + 6 H₂","2 FeCl₂ + H₂O"],
+      ans:1, exp:"Se forma cloruro férrico (2 FeCl₃) con desprendimiento de 3 H₂(g)↑." },
+    { term:2, exam:"int", q:"¿Qué radiación solo se detiene con gruesos bloques de plomo y no tiene masa ni carga?",
+      opts:["Partículas alfa (α)","Partículas beta (β)","Rayos gamma (γ)","Protones"],
+      ans:2, exp:"Los rayos gamma (γ) son ondas electromagnéticas de alta energía, muy penetrantes." },
+    { term:2, exam:"int", q:"¿Qué tipo de reacción nuclear ocurre en el Sol y las estrellas formando helio a partir de hidrógeno?",
+      opts:["Fisión nuclear","Fusión nuclear","Neutralización","Descomposición térmica"],
+      ans:1, exp:"En el Sol ocurre FUSIÓN nuclear (unión de núcleos livianos); en las centrales nucleares ocurre FISIÓN." },
+    { term:2, exam:"int", q:"¿Qué científico descubrió accidentalmente la radiactividad trabajando con sales de uranio?",
+      opts:["Henri Becquerel","Niels Bohr","John Dalton","Isaac Newton"],
+      ans:0, exp:"Henri Becquerel descubrió la radiactividad; Pierre y Marie Curie descubrieron Polonio y Radio." }
+  ];
+
+  const ORAL_QUESTIONS = [
+    { term:1, unit:"Unidad 1 · Diagnóstico", q:"¿Cómo está formada la materia y cuál es la diferencia entre átomo y molécula?",
+      a:"La materia está formada por partículas (átomos, iones o moléculas según la sustancia). El átomo es la unidad fundamental de un elemento; la molécula es la unión de dos o más átomos (iguales como O₂ o distintos como H₂O) porque aislados suelen ser inestables." },
+    { term:1, unit:"Unidad 2 · Tabla Periódica", q:"¿Qué significan Z, A, Período y Grupo en la tabla periódica?",
+      a:"Z es el número atómico (protones, igual a electrones en átomo neutro). A es el número másico (protones + neutrones). El Período indica los niveles de energía ocupados y el Grupo los elementos con mismos electrones externos (reactividad química)." },
+    { term:1, unit:"Unidad 3 · Modelos Atómicos", q:"Resumí la evolución del átomo desde Demócrito hasta la actualidad.",
+      a:"Demócrito llamó átomo a la partícula indivisible; Aristóteles lo rechazó por 2000 años; Dalton (1803) formuló la primera teoría atómica moderna; Thomson (1897) descubrió el electrón ('budín de pasas'); Rutherford (1911) descubrió el núcleo positivo; Bohr (1913) propuso niveles de energía; hoy usamos orbitales y configuración electrónica." },
+    { term:1, unit:"Unidad 4 · Bohr, Isótopos e Isóbaros", q:"¿Cuál es la diferencia entre isótopos e isóbaros? Da un ejemplo.",
+      a:"Los isótopos son átomos del mismo elemento con igual Z y distinto A (ej. Carbono-12, 13 y 14). Los isóbaros son elementos distintos con igual A y distinto Z, como Calcio-40 (Z=20) y Argón-40 (Z=18)." },
+    { term:1, unit:"Unidad 5 · Iones", q:"¿Cómo se forma un catión y cómo un anión? ¿Cambia el tamaño del átomo?",
+      a:"Un catión (+) se forma cuando un átomo (metal) cede electrones; al perderlos, queda MÁS CHICO que el átomo neutro. Un anión (−) se forma cuando un no metal acepta electrones y queda con carga negativa." },
+    { term:2, unit:"Unidad 6 · Octeto y Lewis", q:"¿Por qué se unen los átomos según la regla del octeto?",
+      a:"Para alcanzar la configuración electrónica estable del gas inerte más cercano, completando 8 electrones en su último nivel de energía (2 en el caso del hidrógeno)." },
+    { term:2, unit:"Unidad 6 · Uniones Químicas", q:"Explicá en 30 segundos los 3 tipos de uniones interatómicas y qué partículas forman.",
+      a:"Iónica (Metal + No Metal): transferencia de e⁻ formando cationes y aniones en cristales. Covalente (No Metal + No Metal): comparten pares de e⁻ formando moléculas. Metálica (Metal + Metal): átomos metálicos inmersos en una nube de electrones libres." },
+    { term:2, unit:"Unidad 6 · Propiedades", q:"¿Por qué un compuesto iónico conduce la electricidad disuelto en agua y uno metálico ya sólido?",
+      a:"El iónico tiene los iones fijos en estado sólido, pero al fundirse o disolverse los iones se mueven libremente. En el metálico los electrones de la nube libre ya pueden desplazarse en estado sólido." },
+    { term:2, unit:"Unidad 7 · Reacciones Químicas", q:"¿Qué diferencia hay entre energía de activación y energía de reacción?",
+      a:"La energía de activación es el impulso o barrera inicial necesaria para romper los primeros enlaces y que arranque la reacción (como una chispa). La energía de reacción es el balance energético total de toda la transformación." },
+    { term:2, unit:"Unidad 7 · Tipos de Reacciones", q:"¿Cuáles son los 4 tipos principales de reacciones químicas vistas en clase?",
+      a:"Combinación o síntesis (A+B→C), descomposición (A→B+C), desplazamiento/sustitución como precipitación y neutralización (AB+CD→AC+BD), y óxido-reducción o redox (intercambio de electrones)." },
+    { term:2, unit:"Unidad 8 · Radiactividad", q:"Compará las radiaciones alfa, beta y gamma.",
+      a:"Alfa (α) son núcleos de helio (+2) con poca penetración, frenan con papel. Beta (β) son electrones rápidos (−1) que frenan con aluminio o madera. Gamma (γ) son ondas electromagnéticas sin masa ni carga, muy penetrantes, que solo detiene el plomo." },
+    { term:2, unit:"Unidad 8 · Fisión y Fusión", q:"¿Cuál es la diferencia entre fisión y fusión nuclear?",
+      a:"La fisión rompe un núcleo pesado inestable bombardeado con neutrones generando energía en cadena (centrales nucleares). La fusión une dos núcleos livianos en uno más pesado liberando muchísima energía (como ocurre en el Sol)." }
+  ];
+
+  // ===================== ESTADO Y PROGRESO =====================
+  const STORE_KEY = "fq_3ro_marito_2026_v1";
+  let state = {
+    term: "2",
+    theoryDone: {},
+    bohrSolved: [],
+    ionsSolved: [],
+    eqSolved: [],
+    fcKnown: {},
+    oralDone: {},
+    bestSim: { eval1: null, eval2: null, cuat2: null, int: null }
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      state = Object.assign(state, saved, {
+        theoryDone: Object.assign({}, saved.theoryDone || {}),
+        bestSim: Object.assign({ eval1: null, eval2: null, cuat2: null, int: null }, saved.bestSim || {})
+      });
+      if (!["1", "2", "all"].includes(state.term)) state.term = "2";
+    }
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    renderHeaderStats();
+    renderProgressPanel();
+  }
+
+  function renderHeaderStats() {
+    const bCount = new Set([...state.bohrSolved, ...state.ionsSolved]).size;
+    document.getElementById("statBohr").textContent = `⚛️ Bohr/Iones: ${bCount}`;
+    const fcCount = Object.values(state.fcKnown).filter(Boolean).length;
+    document.getElementById("statFc").textContent = `🃏 Tarjetas: ${fcCount}/${FLASHCARDS.length}`;
+    const c2Scores = [state.bestSim.cuat2, state.bestSim.eval2].filter(v => v !== null);
+    const c2Best = c2Scores.length ? Math.max(...c2Scores) : null;
+    document.getElementById("statCuat2").textContent = c2Best !== null
+      ? `🎯 2° Cuat.: ${c2Best.toFixed(1)}/10 (Meta 8)`
+      : "🎯 2° Cuat.: — (Meta 8)";
+    const scores = [state.bestSim.eval1, state.bestSim.eval2, state.bestSim.cuat2, state.bestSim.int].filter(v => v !== null);
+    document.getElementById("statSim").textContent = scores.length
+      ? `📝 Mejor simulacro: ${Math.max(...scores).toFixed(1)}/10`
+      : "📝 Mejor simulacro: —";
+  }
+
+  // ===================== NAVEGACIÓN Y FILTRO CUATRIMESTRE =====================
+  function switchTab(tabId) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  function renderRoadmap() {
+    ["p0", "p1", "p2", "p3"].forEach(k => {
+      const done = !!state.theoryDone[k];
+      const pill = document.getElementById("rm-" + k);
+      const stepBtn = document.querySelector(`[data-done-key="${k}"]`);
+      const markBtn = document.querySelector(`[data-mark-step="${k}"]`);
+      if (pill) pill.textContent = done ? "✅" : "⬜";
+      if (stepBtn) stepBtn.classList.toggle("done", done);
+      if (markBtn) markBtn.textContent = done ? "✅ Paso completado (tocar para desmarcar)" : `✓ Entendí ${k === "p0" ? "el Paso 0" : k === "p1" ? "Uniones Químicas" : k === "p2" ? "Reacciones" : "Radiactividad"}`;
+    });
+  }
+
+  function renderMiniChecks() {
+    const host = document.getElementById("miniCheckHost");
+    if (!host) return;
+    host.innerHTML = MINI_CHECKS.map((item, qi) => `
+      <div class="mini-check-card">
+        <div style="font-weight:700;font-size:0.9rem;color:var(--navy);">${item.q}</div>
+        <div class="mini-opts">
+          ${item.opts.map((opt, oi) => `<button type="button" class="mini-opt-btn" data-mc-q="${qi}" data-mc-o="${oi}">${opt}</button>`).join("")}
+        </div>
+        <div id="mc-fb-${qi}" style="margin-top:6px;font-size:0.84rem;font-weight:700;display:none;"></div>
+      </div>`).join("");
+
+    host.querySelectorAll("[data-mc-q]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qi = Number(btn.dataset.mcQ);
+        const oi = Number(btn.dataset.mcO);
+        const item = MINI_CHECKS[qi];
+        const ok = oi === item.ans;
+        host.querySelectorAll(`[data-mc-q="${qi}"]`).forEach((b, idx) => {
+          b.classList.remove("ok", "err");
+          if (idx === item.ans) b.classList.add("ok");
+          else if (idx === oi && !ok) b.classList.add("err");
+        });
+        const fb = document.getElementById(`mc-fb-${qi}`);
+        fb.style.display = "block";
+        fb.style.color = ok ? "var(--green)" : "var(--red)";
+        fb.textContent = (ok ? "✅ " : "❌ ") + item.exp;
+      });
+    });
+  }
+
+  function applyTermFilter() {
+    document.querySelectorAll(".term-switch [data-term]").forEach(b => {
+      b.classList.toggle("active", b.dataset.term === state.term);
+    });
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      const t = b.dataset.tabTerm;
+      b.classList.remove("term-dim", "term-hi");
+      if (state.term !== "all" && t !== "all") {
+        if (t === state.term) b.classList.add("term-hi");
+        else b.classList.add("term-dim");
+      }
+    });
+    const box2 = document.getElementById("teoriaCuat2Box");
+    const box1 = document.getElementById("teoriaCuat1Box");
+    const det1 = document.getElementById("teoriaCuat1Details");
+    if (box2 && box1 && det1) {
+      if (state.term === "1") {
+        box1.style.order = "1";
+        box2.style.order = "2";
+        det1.open = true;
+      } else if (state.term === "2") {
+        box2.style.order = "1";
+        box1.style.order = "2";
+        det1.open = false;
+      } else {
+        box2.style.order = "1";
+        box1.style.order = "2";
+        det1.open = true;
+      }
+    }
+    if (typeof rebuildFcList === "function") rebuildFcList();
+    if (typeof renderUnits === "function") renderUnits();
+    if (typeof rebuildOralList === "function") rebuildOralList();
+  }
+
+  document.querySelectorAll(".term-switch [data-term]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.term = btn.dataset.term;
+      saveState();
+      applyTermFilter();
+    });
+  });
+
+  document.querySelectorAll("[data-jump-step]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const el = document.getElementById(btn.dataset.jumpStep);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  document.querySelectorAll("[data-mark-step]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.markStep;
+      state.theoryDone[k] = !state.theoryDone[k];
+      saveState();
+      renderRoadmap();
+    });
+  });
+
+  document.querySelectorAll("[data-goto-tab]").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.gotoTab));
+  });
+
+  document.querySelectorAll("[data-goto-quiz]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      switchTab("simulacro");
+      const mode = btn.dataset.gotoQuiz;
+      startQuiz(mode, mode === "cuat2" ? 12 : 10);
+    });
+  });
+
+  // ===================== TAB 1: BOHR E IONES =====================
+  let curEl = ELEMENTS.find(e => e.sym === "Ca");
+  let placedShells = [0, 0, 0, 0, 0, 0];
+  const shellMax = [2, 8, 18, 18, 18, 8];
+
+  const elSelect = document.getElementById("elSelect");
+  ELEMENTS.forEach(e => {
+    const opt = document.createElement("option");
+    opt.value = e.sym;
+    opt.textContent = `${e.z} - ${e.name} (${e.sym})${e.exam ? " ★ Eval.1" : ""}`;
+    if (e.sym === "Ca") opt.selected = true;
+    elSelect.appendChild(opt);
+  });
+
+  function renderBohrSvg(svgEl, sym, pCount, nCount, shellsArr, isIonBracket, chargeStr, labelBelow) {
+    const W = svgEl.viewBox.baseVal.width || 420;
+    const H = svgEl.viewBox.baseVal.height || 290;
+    const cx = isIonBracket ? 74 : 78;
+    const cy = H / 2 - 4;
+    let out = `<defs>
+      <radialGradient id="nucGrad-${svgEl.id}" cx="35%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#f87171"/>
+        <stop offset="100%" stop-color="#991b1b"/>
+      </radialGradient>
+    </defs>`;
+
+    if (isIonBracket) {
+      out += `<path d="M 32 34 L 16 34 L 16 ${H - 36} L 32 ${H - 36}" fill="none" stroke="#38bdf8" stroke-width="3.5"/>`;
+    }
+
+    // Arcos circulares reales centrados en el núcleo (estilo carpeta + FQ Pro V44)
+    let activeCount = 0;
+    const stepR = 36;
+    const baseR = 54;
+    shellsArr.forEach((cnt, idx) => {
+      if (cnt <= 0) return;
+      activeCount++;
+      const r = baseR + idx * stepR;
+      const halfSpan = H / 2 - 34;
+      const sinA = Math.min(0.82, halfSpan / r);
+      const a = Math.asin(sinA);
+      const sx = cx + r * Math.cos(a);
+      const syTop = cy - r * Math.sin(a);
+      const syBot = cy + r * Math.sin(a);
+      const badgeA = a * 0.68;
+      const bx = cx + r * Math.cos(badgeA);
+      const by = cy - r * Math.sin(badgeA);
+      const dotX = cx + r * Math.cos(badgeA);
+      const dotY = cy + r * Math.sin(badgeA);
+
+      out += `<path d="M ${sx.toFixed(1)} ${syTop.toFixed(1)} A ${r} ${r} 0 0 1 ${sx.toFixed(1)} ${syBot.toFixed(1)}" fill="none" stroke="#38bdf8" stroke-width="2.4" opacity="0.88"/>`;
+      out += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>`;
+      out += `<text x="${bx.toFixed(1)}" y="${(by + 3.8).toFixed(1)}" text-anchor="middle" fill="#e0f2fe" font-size="10.8" font-weight="800">${cnt}e⁻</text>`;
+      out += `<circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="4.5" fill="#38bdf8"/>`;
+    });
+
+    if (activeCount === 0) {
+      out += `<text x="${W * 0.62}" y="${cy}" text-anchor="middle" fill="#64748b" font-size="13" font-weight="600">Agregá electrones en N1..N6 →</text>`;
+    }
+
+    if (isIonBracket) {
+      const lastIdx = Math.max(0, shellsArr.length - 1);
+      const rightX = Math.min(W - 44, cx + baseR + lastIdx * stepR + 30);
+      out += `<path d="M ${rightX - 16} 30 L ${rightX} 30 L ${rightX} ${H - 32} L ${rightX - 16} ${H - 32}" fill="none" stroke="#38bdf8" stroke-width="3.5"/>`;
+      out += `<text x="${rightX + 8}" y="40" fill="#fbbf24" font-size="18" font-weight="800">${chargeStr}</text>`;
+      if (labelBelow) {
+        out += `<text x="${(16 + rightX) / 2}" y="${H - 10}" text-anchor="middle" fill="#34d399" font-size="13" font-weight="800">${labelBelow}</text>`;
+      }
+    }
+
+    // Núcleo
+    out += `<circle cx="${cx}" cy="${cy}" r="36" fill="url(#nucGrad-${svgEl.id})" stroke="#fca5a5" stroke-width="2"/>`;
+    out += `<text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">${sym}</text>`;
+    out += `<text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="#fee2e2" font-size="11.5" font-weight="700">${pCount} p⁺</text>`;
+    out += `<text x="${cx}" y="${cy + 23}" text-anchor="middle" fill="#fee2e2" font-size="11.5" font-weight="700">${nCount} n⁰</text>`;
+
+    svgEl.innerHTML = out;
+  }
+
+  function buildShellControls() {
+    const box = document.getElementById("shellsCtrl");
+    box.innerHTML = "";
+    for (let i = 0; i < 6; i++) {
+      const div = document.createElement("div");
+      div.className = "shell-card";
+      div.innerHTML = `
+        <div class="sh-title">Nivel ${i + 1} (máx ${shellMax[i]})</div>
+        <div class="sh-val" id="shVal-${i}">${placedShells[i]}</div>
+        <div class="shell-btns">
+          <button type="button" class="mini-btn" data-sh="${i}" data-d="-1">−</button>
+          <button type="button" class="mini-btn" data-sh="${i}" data-d="1">+</button>
+        </div>`;
+      box.appendChild(div);
+    }
+    box.querySelectorAll(".mini-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        const idx = Number(b.dataset.sh);
+        const d = Number(b.dataset.d);
+        placedShells[idx] = Math.max(0, Math.min(shellMax[idx], placedShells[idx] + d));
+        updateBohrUI();
+      });
+    });
+  }
+
+  function loadElement(sym) {
+    curEl = ELEMENTS.find(e => e.sym === sym) || ELEMENTS[0];
+    placedShells = [0, 0, 0, 0, 0, 0];
+    document.getElementById("nucA").textContent = curEl.a;
+    document.getElementById("nucZ").textContent = curEl.z;
+    document.getElementById("nucSym").textContent = curEl.sym;
+    document.getElementById("nucName").textContent = curEl.name;
+    document.getElementById("nucClassTag").textContent = `${curEl.cat} · Z = ${curEl.z}`;
+    document.getElementById("elExamBadge").style.display = curEl.exam ? "inline-block" : "none";
+    document.getElementById("elTotalTarget").textContent = curEl.z;
+    ["inP", "inN", "inGrp", "inPer"].forEach(id => { document.getElementById(id).value = ""; });
+    const status = document.getElementById("bohrStatus");
+    status.className = "step-banner";
+    status.textContent = "Paso 1: Completá p⁺, n⁰, Grupo y Período. Paso 2: Cargá los electrones en los niveles.";
+    const extra = document.getElementById("bohrExtraNote");
+    if (curEl.note) {
+      extra.style.display = "block";
+      extra.innerHTML = `<strong>📌 Dato de carpeta:</strong> ${curEl.note}`;
+    } else {
+      extra.style.display = "none";
+    }
+    updateBohrUI();
+  }
+
+  function updateBohrUI() {
+    for (let i = 0; i < 6; i++) {
+      const el = document.getElementById(`shVal-${i}`);
+      if (el) el.textContent = placedShells[i];
+    }
+    const sum = placedShells.reduce((a, b) => a + b, 0);
+    document.getElementById("elTotalPlaced").textContent = sum;
+    const pTxt = document.getElementById("inP").value || "?";
+    const nTxt = document.getElementById("inN").value || "?";
+    renderBohrSvg(document.getElementById("bohrSvg"), curEl.sym, pTxt, nTxt, placedShells, false, "", "");
+  }
+
+  ["inP", "inN"].forEach(id => document.getElementById(id).addEventListener("input", updateBohrUI));
+
+  elSelect.addEventListener("change", () => loadElement(elSelect.value));
+  document.getElementById("btnResetEl").addEventListener("click", () => loadElement(curEl.sym));
+  document.getElementById("btnRandomEl").addEventListener("click", () => {
+    const pick = ELEMENTS[Math.floor(Math.random() * ELEMENTS.length)];
+    elSelect.value = pick.sym;
+    loadElement(pick.sym);
+  });
+
+  document.getElementById("btnCheckBohr").addEventListener("click", () => {
+    const p = Number(document.getElementById("inP").value);
+    const n = Number(document.getElementById("inN").value);
+    const grp = Number(document.getElementById("inGrp").value);
+    const per = Number(document.getElementById("inPer").value);
+    const targetN = curEl.a - curEl.z;
+    const trimmed = [];
+    let lastNonZero = -1;
+    placedShells.forEach((v, i) => { if (v > 0) lastNonZero = i; });
+    for (let i = 0; i <= lastNonZero; i++) trimmed.push(placedShells[i]);
+
+    const errs = [];
+    if (p !== curEl.z) errs.push(`p⁺ debe ser ${curEl.z}`);
+    if (n !== targetN) errs.push(`n⁰ = A − Z = ${targetN}`);
+    if (grp !== curEl.grp) errs.push(`Grupo es ${curEl.grp}`);
+    if (per !== curEl.per) errs.push(`Período es ${curEl.per}`);
+    if (JSON.stringify(trimmed) !== JSON.stringify(curEl.shells)) {
+      errs.push(`Niveles correctos: ${curEl.shells.join(" - ")}`);
+    }
+
+    const st = document.getElementById("bohrStatus");
+    if (errs.length === 0) {
+      st.className = "step-banner ok";
+      st.textContent = `¡Excelente! ${curEl.name} (${curEl.sym}) completo: ${curEl.z} p⁺, ${targetN} n⁰, niveles ${curEl.shells.join("-")}.`;
+      if (!state.bohrSolved.includes(curEl.sym)) {
+        state.bohrSolved.push(curEl.sym);
+        saveState();
+      }
+    } else {
+      st.className = "step-banner err";
+      st.textContent = "Revisá: " + errs.join(" · ");
+    }
+  });
+
+  document.getElementById("btnSolveBohr").addEventListener("click", () => {
+    document.getElementById("inP").value = curEl.z;
+    document.getElementById("inN").value = curEl.a - curEl.z;
+    document.getElementById("inGrp").value = curEl.grp;
+    document.getElementById("inPer").value = curEl.per;
+    placedShells = [0, 0, 0, 0, 0, 0];
+    curEl.shells.forEach((v, i) => { placedShells[i] = v; });
+    updateBohrUI();
+    const st = document.getElementById("bohrStatus");
+    st.className = "step-banner ok";
+    st.textContent = `Solución: ${curEl.name} — ${curEl.z} p⁺, ${curEl.a - curEl.z} n⁰ · Grupo ${curEl.grp}, Período ${curEl.per} · Niveles ${curEl.shells.join(" - ")}.`;
+  });
+
+  // Submode switch Atom / Ion
+  document.getElementById("subModeAtom").addEventListener("click", () => {
+    document.getElementById("subModeAtom").classList.add("active");
+    document.getElementById("subModeIon").classList.remove("active");
+    document.getElementById("bohrAtomPanel").style.display = "block";
+    document.getElementById("bohrIonPanel").style.display = "none";
+  });
+  document.getElementById("subModeIon").addEventListener("click", () => {
+    document.getElementById("subModeIon").classList.add("active");
+    document.getElementById("subModeAtom").classList.remove("active");
+    document.getElementById("bohrAtomPanel").style.display = "none";
+    document.getElementById("bohrIonPanel").style.display = "block";
+  });
+
+  // Ion builder
+  let curIon = IONS[0];
+  const ionSelect = document.getElementById("ionSelect");
+  IONS.forEach(ion => {
+    const opt = document.createElement("option");
+    opt.value = ion.id;
+    opt.textContent = `${ion.name} (${ion.src})`;
+    ionSelect.appendChild(opt);
+  });
+
+  function loadIon(id, showFinal) {
+    curIon = IONS.find(x => x.id === id) || IONS[0];
+    const svg = document.getElementById("ionSvg");
+    const nCount = curIon.a - curIon.z;
+    if (!showFinal) {
+      document.getElementById("ionAction").value = "";
+      document.getElementById("ionDelta").value = "";
+      document.getElementById("ionType").value = "";
+      document.getElementById("ionFinalE").value = "";
+      const st = document.getElementById("ionStatus");
+      st.className = "step-banner";
+      st.textContent = `${curIon.name}: átomo neutro tiene ${curIon.z} p⁺, ${curIon.z} e⁻ (${curIon.neutral.join("-")}). Completá cómo alcanza el octeto.`;
+    }
+    const labelBelow = showFinal ? `${curIon.type} · ${curIon.z} p⁺ · ${curIon.finalE} e⁻` : "Corchete del ion (verificá para completar)";
+    const shellsToDraw = showFinal ? curIon.ionShells : curIon.neutral;
+    renderBohrSvg(svg, curIon.sym, curIon.z, nCount, shellsToDraw, showFinal, curIon.charge, showFinal ? labelBelow : "");
+    if (!showFinal) {
+      svg.insertAdjacentHTML("beforeend", `<text x="230" y="264" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600">Mostrando átomo neutro: ${curIon.neutral.join(" - ")}</text>`);
+    }
+  }
+
+  ionSelect.addEventListener("change", () => loadIon(ionSelect.value, false));
+  document.getElementById("btnRandomIon").addEventListener("click", () => {
+    const pick = IONS[Math.floor(Math.random() * IONS.length)];
+    ionSelect.value = pick.id;
+    loadIon(pick.id, false);
+  });
+  document.getElementById("btnCheckIon").addEventListener("click", () => {
+    const a = document.getElementById("ionAction").value;
+    const d = Number(document.getElementById("ionDelta").value);
+    const t = document.getElementById("ionType").value;
+    const fe = Number(document.getElementById("ionFinalE").value);
+    const errs = [];
+    if (a !== curIon.action) errs.push(`debe ${curIon.action} electrones`);
+    if (d !== curIon.delta) errs.push(`son ${curIon.delta} e⁻`);
+    if (t !== curIon.type) errs.push(`se forma un ${curIon.type}`);
+    if (fe !== curIon.finalE) errs.push(`quedan ${curIon.finalE} e⁻ finales`);
+
+    const st = document.getElementById("ionStatus");
+    if (errs.length === 0) {
+      loadIon(curIon.id, true);
+      st.className = "step-banner ok";
+      st.textContent = `¡Correcto! ${curIon.name}: ${curIon.action} ${curIon.delta} e⁻ → ${curIon.type} (${curIon.z} p⁺, ${curIon.finalE} e⁻, niveles ${curIon.ionShells.join("-")}).`;
+      if (!state.ionsSolved.includes(curIon.id)) {
+        state.ionsSolved.push(curIon.id);
+        saveState();
+      }
+    } else {
+      st.className = "step-banner err";
+      st.textContent = "Revisá: " + errs.join(" · ");
+    }
+  });
+  document.getElementById("btnSolveIon").addEventListener("click", () => {
+    document.getElementById("ionAction").value = curIon.action;
+    document.getElementById("ionDelta").value = String(curIon.delta);
+    document.getElementById("ionType").value = curIon.type;
+    document.getElementById("ionFinalE").value = curIon.finalE;
+    loadIon(curIon.id, true);
+    const st = document.getElementById("ionStatus");
+    st.className = "step-banner ok";
+    st.textContent = `Solución: ${curIon.type} ${curIon.id} · ${curIon.ionShells.join("-")} (${curIon.z} p⁺ y ${curIon.finalE} e⁻).`;
+  });
+
+  // ===================== TAB 2: UNIONES Y LEWIS =====================
+  let pairIdx = 0, pairRight = 0, pairTotal = 0;
+  function renderPair() {
+    const item = PAIRS_QUIZ[pairIdx];
+    document.getElementById("pairPrompt").textContent = `¿Qué unión forman: ${item.text}?`;
+    const h = document.getElementById("pairHintText");
+    h.textContent = item.hint;
+    h.style.display = "none";
+    document.getElementById("pairFeedback").textContent = "";
+    document.getElementById("pairScore").textContent = `${pairRight} / ${pairTotal}`;
+  }
+  document.getElementById("btnPairHint").addEventListener("click", () => {
+    const h = document.getElementById("pairHintText");
+    h.style.display = h.style.display === "none" ? "block" : "none";
+  });
+  document.getElementById("btnPairNext").addEventListener("click", () => {
+    pairIdx = (pairIdx + 1) % PAIRS_QUIZ.length;
+    renderPair();
+  });
+  document.querySelectorAll("[data-pair-ans]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = PAIRS_QUIZ[pairIdx];
+      const ok = btn.dataset.pairAns === item.ans;
+      pairTotal++;
+      if (ok) pairRight++;
+      document.getElementById("pairScore").textContent = `${pairRight} / ${pairTotal}`;
+      const fb = document.getElementById("pairFeedback");
+      fb.style.color = ok ? "var(--green)" : "var(--red)";
+      fb.textContent = ok
+        ? `✅ ¡Correcto! Es unión ${item.ans}. (${item.hint})`
+        : `❌ Es unión ${item.ans}. (${item.hint})`;
+    });
+  });
+
+  // Lewis Workshop SVG Renderer
+  const lewisSelect = document.getElementById("lewisSelect");
+  LEWIS_COMPOUNDS.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c.id;
+    opt.textContent = `${c.title} [${c.type}]`;
+    lewisSelect.appendChild(opt);
+  });
+
+  let lewisPractice = false;
+  function drawDotsOrCrosses(cx, cy, count, isCross, color, customOffsets) {
+    // Up to 8 slots around (N, E, S, W in pairs) unless customOffsets specified
+    const offsets = customOffsets || [
+      [-5, -24], [5, -24], [24, -5], [24, 5],
+      [-5, 24],  [5, 24],  [-24, -5], [-24, 5]
+    ];
+    let s = "";
+    for (let i = 0; i < Math.min(offsets.length, count); i++) {
+      const [dx, dy] = offsets[i];
+      if (isCross) {
+        s += `<text x="${cx + dx}" y="${cy + dy + 4}" text-anchor="middle" fill="${color}" font-size="13" font-weight="800">×</text>`;
+      } else {
+        s += `<circle cx="${cx + dx}" cy="${cy + dy}" r="3.4" fill="${color}"/>`;
+      }
+    }
+    return s;
+  }
+
+  function renderLewis() {
+    const comp = LEWIS_COMPOUNDS.find(c => c.id === lewisSelect.value) || LEWIS_COMPOUNDS[0];
+    document.getElementById("lewisNameTitle").textContent = comp.title;
+    const badge = document.getElementById("lewisTypeBadge");
+    badge.textContent = comp.type === "Iónica" ? "Unión Iónica" : "Unión Covalente";
+    badge.className = comp.type === "Iónica" ? "badge badge-ionic" : "badge badge-cov";
+
+    const svg = document.getElementById("lewisSvg");
+    const sum = document.getElementById("lewisSummary");
+
+    if (lewisPractice) {
+      svg.innerHTML = `<rect x="40" y="30" width="600" height="170" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="6 5"/>
+        <text x="340" y="108" text-anchor="middle" fill="#475569" font-size="16" font-weight="700">Modo práctica: resolvé en tu carpeta ${comp.id}</text>
+        <text x="340" y="136" text-anchor="middle" fill="#64748b" font-size="13">Luego tocá "Mostrar solución" arriba para comprobar FE, FD y FM.</text>`;
+      sum.textContent = "";
+      return;
+    }
+
+    let g = "";
+    if (comp.type === "Iónica") {
+      g += `<text x="155" y="24" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">Transferencia de electrones</text>`;
+      g += `<text x="515" y="24" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">Iones formados + Fórmula (${comp.fm})</text>`;
+      g += `<line x1="335" y1="18" x2="335" y2="215" stroke="#e2e8f0" stroke-width="2"/>`;
+
+      // Left: Donors + Acceptors with green arrows
+      comp.donors.forEach((d, idx) => {
+        const y = comp.donors.length === 1 ? 115 : 70 + idx * 92;
+        g += `<text x="72" y="${y + 7}" text-anchor="middle" fill="#0f2942" font-size="24" font-weight="800">${d.sym}</text>`;
+        g += drawDotsOrCrosses(72, y, d.val, false, "#db2777");
+      });
+      comp.acceptors.forEach((a, idx) => {
+        const step = comp.acceptors.length === 1 ? 0 : (comp.acceptors.length === 2 ? 92 : 62);
+        const y0 = comp.acceptors.length === 1 ? 115 : (comp.acceptors.length === 2 ? 70 : 54);
+        const y = y0 + idx * step;
+        g += `<text x="235" y="${y + 7}" text-anchor="middle" fill="#0f2942" font-size="24" font-weight="800">${a.sym}</text>`;
+        g += drawDotsOrCrosses(235, y, a.val, true, "#db2777");
+        const dy = comp.donors.length === 1 ? 115 : (comp.donors.length > idx ? 70 + idx * 92 : 70);
+        g += `<line x1="106" y1="${dy}" x2="196" y2="${y}" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrGreen)"/>`;
+      });
+      g = `<defs><marker id="arrGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#16a34a"/></marker></defs>` + g;
+
+      // Right: Bracketed result
+      let rx = 385;
+      comp.donors.forEach(d => {
+        g += `<text x="${rx}" y="120" text-anchor="middle" fill="#1e40af" font-size="22" font-weight="800">${d.sym}<tspan dy="-11" font-size="13">${d.q}</tspan></text>`;
+        rx += 62;
+      });
+      comp.acceptors.forEach((a, idx) => {
+        const ay = comp.acceptors.length === 1 ? 115 : (comp.acceptors.length === 2 ? 72 + idx * 88 : 54 + idx * 62);
+        const ax = rx + 26;
+        g += `<text x="${ax}" y="${ay + 7}" text-anchor="middle" fill="#0f2942" font-size="21" font-weight="800">${a.sym}</text>`;
+        g += drawDotsOrCrosses(ax, ay, a.val, true, "#db2777");
+        const gained = 8 - a.val;
+        for (let k = 0; k < gained; k++) {
+          const pos = [[ -22, 6 ], [ 22, -6 ]][k % 2];
+          g += `<circle cx="${ax + pos[0]}" cy="${ay + pos[1]}" r="3.4" fill="#16a34a"/>`;
+        }
+        g += `<text x="${ax - 35}" y="${ay + 10}" font-size="34" fill="#475569">[</text>`;
+        g += `<text x="${ax + 31}" y="${ay + 10}" font-size="34" fill="#475569">]</text>`;
+        g += `<text x="${ax + 44}" y="${ay - 12}" font-size="13" font-weight="800" fill="#be123c">${a.q}</text>`;
+      });
+    } else {
+      // Covalente: FE | FD | FM
+      g += `<text x="220" y="24" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">Fórmula Electrónica (FE)</text>`;
+      g += `<text x="485" y="24" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">Fórmula Desarrollada (FD) y Molecular (FM)</text>`;
+      g += `<line x1="390" y1="18" x2="390" y2="215" stroke="#e2e8f0" stroke-width="2"/>`;
+
+      if (comp.shape === "diatomic") {
+        g += `<text x="145" y="122" text-anchor="middle" fill="#0f2942" font-size="28" font-weight="800">${comp.left}</text>`;
+        g += `<text x="275" y="122" text-anchor="middle" fill="#0f2942" font-size="28" font-weight="800">${comp.right}</text>`;
+        // Shared loop
+        g += `<rect x="180" y="88" width="60" height="50" rx="22" fill="rgba(22,163,74,0.10)" stroke="#16a34a" stroke-width="2"/>`;
+        for (let s = 0; s < comp.shared; s++) {
+          const yy = comp.shared === 1 ? 113 : 101 + s * 24;
+          g += `<circle cx="198" cy="${yy}" r="3.8" fill="#db2777"/>`;
+          g += `<text x="220" y="${yy + 4}" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="800">×</text>`;
+        }
+        // Remaining outer dots for Cl/Br/O placed away from shared central bond
+        const leftOuter = [[-5, -24], [5, -24], [-5, 24], [5, 24], [-25, -5], [-25, 5]];
+        const rightOuter = [[-5, -24], [5, -24], [-5, 24], [5, 24], [25, -5], [25, 5]];
+        if (comp.left !== "H") {
+          g += drawDotsOrCrosses(145, 115, comp.shared === 1 ? 6 : 4, true, "#db2777", leftOuter);
+        }
+        g += drawDotsOrCrosses(275, 115, comp.shared === 1 ? 6 : 4, true, "#db2777", rightOuter);
+      } else {
+        // Central atom models (H2O, CO2, PH3, CH4)
+        const cx = 205, cy = 115;
+        g += `<text x="${cx}" y="${cy + 9}" text-anchor="middle" fill="#0f2942" font-size="26" font-weight="800">${comp.center}</text>`;
+        const coords = comp.shape === "co2" || comp.shape === "water"
+          ? [[100, cy], [310, cy]]
+          : comp.shape === "tri"
+            ? [[105, cy], [305, cy], [cx, 192]]
+            : [[105, cy], [305, cy], [cx, 45], [cx, 192]];
+        coords.forEach(([sx, sy]) => {
+          g += `<text x="${sx}" y="${sy + 8}" text-anchor="middle" fill="#0f2942" font-size="22" font-weight="800">${comp.side}</text>`;
+          const mx = (cx + sx) / 2, my = (cy + sy) / 2;
+          g += `<ellipse cx="${mx}" cy="${my}" rx="${sx === cx ? 16 : 24}" ry="${sy === cy ? 15 : 14}" fill="rgba(22,163,74,0.12)" stroke="#16a34a" stroke-width="1.8"/>`;
+          g += `<circle cx="${mx - 5}" cy="${my}" r="3.4" fill="#db2777"/>`;
+          g += `<text x="${mx + 6}" y="${my + 4}" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="800">×</text>`;
+        });
+      }
+
+      g += `<rect x="420" y="55" width="230" height="58" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>`;
+      g += `<text x="535" y="76" text-anchor="middle" fill="#4f46e5" font-size="12" font-weight="700">Fórmula Desarrollada (FD)</text>`;
+      g += `<text x="535" y="100" text-anchor="middle" fill="#0f2942" font-size="20" font-weight="800">${comp.fd}</text>`;
+
+      g += `<rect x="420" y="130" width="230" height="58" rx="10" fill="#e6f7f5" stroke="#99f6e4"/>`;
+      g += `<text x="535" y="151" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="700">Fórmula Molecular (FM)</text>`;
+      g += `<text x="535" y="176" text-anchor="middle" fill="#0f2942" font-size="22" font-weight="800">${comp.fm}</text>`;
+    }
+
+    svg.innerHTML = g;
+    sum.innerHTML = `<strong>Explicación:</strong> ${comp.desc}`;
+  }
+
+  lewisSelect.addEventListener("change", renderLewis);
+  document.getElementById("btnLewisPractice").addEventListener("click", () => {
+    lewisPractice = !lewisPractice;
+    document.getElementById("btnLewisPractice").textContent = lewisPractice ? "👁️ Salir modo práctica" : "🙈 Modo práctica";
+    document.getElementById("lewisPracticeBanner").style.display = lewisPractice ? "block" : "none";
+    renderLewis();
+  });
+  document.getElementById("btnLewisReveal").addEventListener("click", () => {
+    lewisPractice = false;
+    document.getElementById("btnLewisPractice").textContent = "🙈 Modo práctica";
+    document.getElementById("lewisPracticeBanner").style.display = "none";
+    renderLewis();
+  });
+
+  // ===================== TAB 3: REACCIONES Y RADIACTIVIDAD =====================
+  function renderEquations() {
+    const host = document.getElementById("equationsList");
+    host.innerHTML = "";
+    EQUATIONS.forEach((eq, idx) => {
+      const card = document.createElement("div");
+      card.className = "eq-card";
+      let formulaHtml = `<div class="eq-formula">`;
+      eq.parts.forEach((p, pIdx) => {
+        formulaHtml += `<input class="coef-input" type="number" min="1" max="12" id="eq-${idx}-${pIdx}" placeholder="?" aria-label="Coeficiente ${pIdx + 1}" /> <span>${p.txt}</span>`;
+      });
+      formulaHtml += `</div>`;
+      card.innerHTML = `
+        <div class="flex-row" style="justify-content:space-between;">
+          <strong>${idx + 1}. ${eq.name}</strong>
+          <select class="clean-select" style="min-height:34px;padding:4px 8px;font-size:0.82rem;" id="eqType-${idx}">
+            <option value="">Tipo de reacción...</option>
+            <option value="Combinación o síntesis">Combinación o síntesis</option>
+            <option value="Descomposición">Descomposición</option>
+            <option value="Desplazamiento o sustitución">Desplazamiento o sustitución</option>
+            <option value="Óxido-reducción (Redox)">Óxido-reducción (Redox)</option>
+          </select>
+        </div>
+        ${formulaHtml}
+        <div class="flex-row">
+          <button class="btn btn-sm btn-primary" data-eq-check="${idx}">✅ Verificar</button>
+          <button class="btn btn-sm" data-eq-solve="${idx}">👁️ Ver balanceo</button>
+          <span id="eqMsg-${idx}" style="font-size:0.86rem;font-weight:700;"></span>
+        </div>`;
+      host.appendChild(card);
+    });
+
+    host.querySelectorAll("[data-eq-check]").forEach(b => {
+      b.addEventListener("click", () => {
+        const idx = Number(b.dataset.eqCheck);
+        const eq = EQUATIONS[idx];
+        const tp = document.getElementById(`eqType-${idx}`).value;
+        const okCoefs = eq.parts.every((p, pi) => Number(document.getElementById(`eq-${idx}-${pi}`).value) === p.coef);
+        const msg = document.getElementById(`eqMsg-${idx}`);
+        if (okCoefs && tp === eq.type) {
+          msg.style.color = "var(--green)";
+          msg.textContent = "✅ ¡Balanceo y tipo de reacción correctos!";
+          if (!state.eqSolved.includes(idx)) { state.eqSolved.push(idx); saveState(); }
+        } else {
+          msg.style.color = "var(--red)";
+          msg.textContent = `❌ Revisá tipo (${eq.type}) o coeficientes. Pista: ${eq.hint}`;
+        }
+      });
+    });
+
+    host.querySelectorAll("[data-eq-solve]").forEach(b => {
+      b.addEventListener("click", () => {
+        const idx = Number(b.dataset.eqSolve);
+        const eq = EQUATIONS[idx];
+        document.getElementById(`eqType-${idx}`).value = eq.type;
+        eq.parts.forEach((p, pi) => { document.getElementById(`eq-${idx}-${pi}`).value = p.coef; });
+        const msg = document.getElementById(`eqMsg-${idx}`);
+        msg.style.color = "var(--indigo)";
+        msg.textContent = `Solución (${eq.type}): ${eq.hint}`;
+      });
+    });
+  }
+
+  function renderRadLab(kind) {
+    const d = RAD_DATA[kind];
+    const svg = document.getElementById("radSvg");
+    const wave = kind === "gamma"
+      ? `<path d="M 78 105 Q 98 85 118 105 T 158 105 T 198 105 T 238 105 T 278 105 T 318 105 T 358 105 T 396 105" fill="none" stroke="${d.color}" stroke-width="4"/>`
+      : `<line x1="78" y1="105" x2="${d.stopX}" y2="105" stroke="${d.color}" stroke-width="5" stroke-dasharray="10 6"/>`;
+
+    svg.innerHTML = `
+      <circle cx="48" cy="105" r="26" fill="#1e293b" stroke="${d.color}" stroke-width="3"/>
+      <text x="48" y="112" text-anchor="middle" fill="${d.color}" font-size="22" font-weight="800">${kind === "alpha" ? "α" : kind === "beta" ? "β" : "γ"}</text>
+      <!-- Papel -->
+      <rect x="158" y="34" width="10" height="142" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="163" y="24" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Papel</text>
+      <!-- Aluminio / Madera -->
+      <rect x="276" y="28" width="18" height="154" fill="#94a3b8" stroke="#cbd5e1"/>
+      <text x="285" y="20" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Aluminio / Madera</text>
+      <!-- Plomo -->
+      <rect x="396" y="22" width="36" height="166" fill="#475569" stroke="#cbd5e1"/>
+      <text x="414" y="15" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">Plomo</text>
+      ${wave}
+      <circle cx="${d.stopX}" cy="105" r="7" fill="${d.color}"/>
+      <text x="${d.stopX}" y="196" text-anchor="middle" fill="${d.color}" font-size="12" font-weight="800">Se frena aquí</text>
+    `;
+
+    document.getElementById("radInfoBox").innerHTML = `
+      <h3 style="margin:0 0 8px;color:var(--navy);">${d.title}</h3>
+      <p style="margin:0 0 6px;font-size:0.9rem;"><strong>Composición:</strong> ${d.comp}</p>
+      <p style="margin:0 0 6px;font-size:0.9rem;"><strong>Masa:</strong> ${d.mass}</p>
+      <p style="margin:0 0 6px;font-size:0.9rem;"><strong>Penetración:</strong> ${d.pen}</p>
+      <div class="step-banner ok" style="margin:8px 0 0;">${d.note}</div>
+    `;
+  }
+
+  document.querySelectorAll("[data-rad]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-rad]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderRadLab(btn.dataset.rad);
+    });
+  });
+
+  // ===================== TAB 4: RESUMEN Y FLASHCARDS =====================
+  let fcFilter = "all", fcList = [...FLASHCARDS], fcIdx = 0, fcFlipped = false;
+
+  function rebuildFcList() {
+    const byTerm = state.term === "all" ? FLASHCARDS : FLASHCARDS.filter(c => c.term === Number(state.term));
+    let next = fcFilter === "all" ? [...byTerm] : byTerm.filter(c => c.cat === fcFilter);
+    if (!next.length && fcFilter !== "all") {
+      next = FLASHCARDS.filter(c => c.cat === fcFilter);
+    }
+    fcList = next.length ? next : [...FLASHCARDS];
+    fcIdx = 0;
+    fcFlipped = false;
+    renderFlashcard();
+  }
+
+  function renderFlashcard() {
+    if (!fcList.length) fcList = [...FLASHCARDS];
+    if (fcIdx >= fcList.length) fcIdx = 0;
+    const item = fcList[fcIdx];
+    const cardEl = document.getElementById("fcCard");
+    cardEl.classList.toggle("flipped", fcFlipped);
+    document.getElementById("fcCatBadge").textContent = `${item.term}° Cuat. · ${item.tag}`;
+    document.getElementById("fcFront").textContent = fcFlipped ? item.a : item.q;
+    const isKnown = !!state.fcKnown[item.q];
+    document.getElementById("fcHint").textContent = fcFlipped
+      ? (isKnown ? "✅ Marcada como sabida — Tocá para volver" : "Tocá para volver a la pregunta")
+      : "Tocá la tarjeta para darla vuelta";
+    document.getElementById("fcCounter").textContent = `${fcIdx + 1} / ${fcList.length}`;
+  }
+
+  document.getElementById("fcCard").addEventListener("click", () => { fcFlipped = !fcFlipped; renderFlashcard(); });
+  document.getElementById("fcPrev").addEventListener("click", () => {
+    fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; fcFlipped = false; renderFlashcard();
+  });
+  document.getElementById("fcNext").addEventListener("click", () => {
+    fcIdx = (fcIdx + 1) % fcList.length; fcFlipped = false; renderFlashcard();
+  });
+  document.getElementById("fcKnownBtn").addEventListener("click", () => {
+    state.fcKnown[fcList[fcIdx].q] = true; saveState();
+    fcIdx = (fcIdx + 1) % fcList.length; fcFlipped = false; renderFlashcard();
+  });
+  document.getElementById("fcPracticeBtn").addEventListener("click", () => {
+    delete state.fcKnown[fcList[fcIdx].q]; saveState();
+    fcIdx = (fcIdx + 1) % fcList.length; fcFlipped = false; renderFlashcard();
+  });
+
+  document.querySelectorAll("[data-fc-cat]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-fc-cat]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      fcFilter = btn.dataset.fcCat;
+      rebuildFcList();
+    });
+  });
+
+  function renderUnits() {
+    const acc = document.getElementById("unitsAccordion");
+    const list = state.term === "all"
+      ? UNITS_SUMMARY
+      : UNITS_SUMMARY.filter(u => u.term === Number(state.term));
+    acc.innerHTML = list.map((u, i) => `
+      <details class="guide-unit" ${i === 0 ? "open" : ""}>
+        <summary><span>${u.title}</span><span class="badge ${u.term === 2 ? "badge-c2" : "badge-c1"}">${u.badge}</span></summary>
+        <div class="guide-body">${u.html}</div>
+      </details>`).join("");
+  }
+
+  // ===================== TAB 5: SIMULACRO EXAMEN =====================
+  let simMode = null, simQs = [], simAnswers = {}, simGraded = false;
+
+  function startQuiz(mode, count) {
+    simMode = mode;
+    simGraded = false;
+    simAnswers = {};
+    const pool = mode === "int"
+      ? [...QUIZ_BANK]
+      : mode === "cuat2"
+        ? QUIZ_BANK.filter(q => q.term === 2)
+        : QUIZ_BANK.filter(q => q.exam === mode);
+    pool.sort(() => Math.random() - 0.5);
+    simQs = pool.slice(0, Math.min(count, pool.length));
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const body = document.getElementById("quizBody");
+    const label = simMode === "cuat2" ? "🎯 Simulacro 2° Cuatrimestre Completo (Meta: 8)" :
+                  simMode === "eval1" ? "Simulacro Evaluación 1 (1° Cuat. · Bohr e Iones)" :
+                  simMode === "eval2" ? "Simulacro Evaluación 2 (Uniones Químicas)" :
+                  "Integrador Mesa Diciembre (8 Unidades)";
+    let html = `<h3 style="color:var(--navy);margin-top:0;">${label}</h3>`;
+    simQs.forEach((q, qi) => {
+      html += `<div class="eq-card"><div style="font-weight:700;margin-bottom:8px;">${qi + 1}. ${q.q}</div>`;
+      q.opts.forEach((opt, oi) => {
+        let cls = "quiz-option";
+        if (simGraded) {
+          if (oi === q.ans) cls += " correct";
+          else if (simAnswers[qi] === oi) cls += " wrong";
+        } else if (simAnswers[qi] === oi) {
+          cls += " selected";
+        }
+        html += `<button type="button" class="${cls}" data-qi="${qi}" data-oi="${oi}">${opt}</button>`;
+      });
+      if (simGraded) {
+        const isOk = simAnswers[qi] === q.ans;
+        html += `<div style="margin-top:6px;font-size:0.86rem;font-weight:700;color:${isOk ? "var(--green)" : "var(--red)"};">${isOk ? "✅" : "❌"} ${q.exp}</div>`;
+      }
+      html += `</div>`;
+    });
+
+    if (!simGraded) {
+      html += `<button type="button" class="btn btn-primary" id="btnGradeQuiz">📊 Corregir y calcular nota</button>`;
+    } else {
+      const right = simQs.filter((q, i) => simAnswers[i] === q.ans).length;
+      const grade = (right / simQs.length) * 10;
+      let goalMsg = grade >= 6 ? "¡Aprobado!" : "Repasá las marcadas arriba y probá otra vez.";
+      if (simMode === "cuat2" || simMode === "eval2") {
+        if (grade >= 8) {
+          goalMsg = `🎯 ¡META ALCANZADA (${grade.toFixed(1)} ≥ 8,0)! Promediás ${((6 + grade) / 2).toFixed(1)} con tu 6 del 1° Cuatrimestre y sacás la materia.`;
+        } else if (grade >= 6) {
+          goalMsg = `¡Aprobaste este simulacro, pero necesitás llegar a 8,0 para promediar con el 6 del 1° Cuatrimestre! Revisá las flojas.`;
+        }
+      }
+      html = `<div class="step-banner ${grade >= 6 ? "ok" : "err"}">Nota final: <strong>${grade.toFixed(1)} / 10</strong> (${right} de ${simQs.length} correctas) — ${goalMsg}</div>` + html;
+      html += `<button type="button" class="btn btn-navy" id="btnRetryQuiz">🔄 Reintentar mismo modo</button>`;
+    }
+
+    body.innerHTML = html;
+
+    if (!simGraded) {
+      body.querySelectorAll(".quiz-option").forEach(b => {
+        b.addEventListener("click", () => {
+          simAnswers[Number(b.dataset.qi)] = Number(b.dataset.oi);
+          renderQuiz();
+        });
+      });
+      const gBtn = document.getElementById("btnGradeQuiz");
+      if (gBtn) gBtn.addEventListener("click", () => {
+        simGraded = true;
+        const right = simQs.filter((q, i) => simAnswers[i] === q.ans).length;
+        const grade = (right / simQs.length) * 10;
+        if (state.bestSim[simMode] === null || grade > state.bestSim[simMode]) {
+          state.bestSim[simMode] = grade;
+          saveState();
+        }
+        renderQuiz();
+        body.scrollIntoView({ behavior:"smooth" });
+      });
+    } else {
+      const rBtn = document.getElementById("btnRetryQuiz");
+      if (rBtn) rBtn.addEventListener("click", () => startQuiz(simMode, simQs.length));
+    }
+  }
+
+  document.getElementById("startCuat2").addEventListener("click", () => startQuiz("cuat2", 12));
+  document.getElementById("startEval1").addEventListener("click", () => startQuiz("eval1", 10));
+  document.getElementById("startEval2").addEventListener("click", () => startQuiz("eval2", 10));
+  document.getElementById("startIntegrador").addEventListener("click", () => startQuiz("int", 15));
+
+  // ===================== TAB 6: ORALIDAD Y PROGRESO =====================
+  let oralList = [...ORAL_QUESTIONS], oralIdx = 0;
+
+  function rebuildOralList() {
+    oralList = state.term === "all"
+      ? [...ORAL_QUESTIONS]
+      : ORAL_QUESTIONS.filter(o => o.term === Number(state.term));
+    if (!oralList.length) oralList = [...ORAL_QUESTIONS];
+    oralIdx = 0;
+    renderOral();
+  }
+
+  function renderOral() {
+    if (!oralList.length) oralList = [...ORAL_QUESTIONS];
+    if (oralIdx >= oralList.length) oralIdx = 0;
+    const item = oralList[oralIdx];
+    document.getElementById("oralCounter").textContent = `${oralIdx + 1} / ${oralList.length}`;
+    document.getElementById("oralTopic").textContent = `${item.term}° Cuat. · ${item.unit}`;
+    document.getElementById("oralQ").textContent = item.q;
+    const ans = document.getElementById("oralAnsBox");
+    ans.style.display = "none";
+    ans.textContent = item.a;
+    document.getElementById("oralVoiceMsg").textContent = state.oralDone[item.q] ? "✅ Ya marcada como explicada." : "";
+  }
+  document.getElementById("oralPrev").addEventListener("click", () => {
+    oralIdx = (oralIdx - 1 + oralList.length) % oralList.length; renderOral();
+  });
+  document.getElementById("oralNext").addEventListener("click", () => {
+    oralIdx = (oralIdx + 1) % oralList.length; renderOral();
+  });
+  document.getElementById("btnOralToggle").addEventListener("click", () => {
+    const ans = document.getElementById("oralAnsBox");
+    ans.style.display = ans.style.display === "none" ? "block" : "none";
+  });
+  document.getElementById("btnOralGood").addEventListener("click", () => {
+    state.oralDone[oralList[oralIdx].q] = true; saveState(); renderOral();
+  });
+  document.getElementById("btnOralSpeak").addEventListener("click", () => {
+    const msg = document.getElementById("oralVoiceMsg");
+    if (!("speechSynthesis" in window)) {
+      msg.textContent = "Este navegador no tiene voz disponible; leé la pregunta arriba.";
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(oralList[oralIdx].q);
+      u.lang = "es-AR";
+      u.rate = 0.96;
+      window.speechSynthesis.speak(u);
+      msg.textContent = "🔊 Reproduciendo pregunta...";
+    } catch (e) {
+      msg.textContent = "No se pudo iniciar la voz del navegador.";
+    }
+  });
+
+  function renderProgressPanel() {
+    const box = document.getElementById("progressSummaryCards");
+    const c2Scores = [state.bestSim.cuat2, state.bestSim.eval2].filter(v => v !== null);
+    const c2Best = c2Scores.length ? Math.max(...c2Scores) : null;
+    const stepsDone = ["p0", "p1", "p2", "p3"].filter(k => state.theoryDone[k]).length;
+    const oralDoneCount = ORAL_QUESTIONS.filter(o => state.oralDone[o.q]).length;
+    const cards = [
+      { title:"🎯 Meta 2° Cuatrimestre (8)", val: c2Best !== null ? `${c2Best.toFixed(1)} / 10` : "Sin rendir" },
+      { title:"🧭 Pasos Teoría Guiada", val:`${stepsDone} / 4` },
+      { title:"⚛️ Átomos de Bohr", val:`${state.bohrSolved.length} / ${ELEMENTS.length}` },
+      { title:"⚡ Iones resueltos", val:`${state.ionsSolved.length} / ${IONS.length}` },
+      { title:"⚗️ Ecuaciones balanceadas", val:`${state.eqSolved.length} / ${EQUATIONS.length}` },
+      { title:"🃏 Flashcards sabidas", val:`${Object.values(state.fcKnown).filter(Boolean).length} / ${FLASHCARDS.length}` },
+      { title:"🎤 Oralidad defendida", val:`${oralDoneCount} / ${ORAL_QUESTIONS.length}` },
+      { title:"📝 Mejor Integrador", val: state.bestSim.int !== null ? `${state.bestSim.int.toFixed(1)} / 10` : "Sin rendir" }
+    ];
+    box.innerHTML = cards.map(c => `
+      <div class="eq-card" style="margin:0;text-align:center;">
+        <div class="muted">${c.title}</div>
+        <div style="font-size:1.35rem;font-weight:800;color:var(--indigo);margin-top:4px;">${c.val}</div>
+      </div>`).join("");
+  }
+
+  document.getElementById("btnResetProgress").addEventListener("click", () => {
+    state = { term: state.term, theoryDone:{}, bohrSolved:[], ionsSolved:[], eqSolved:[], fcKnown:{}, oralDone:{}, bestSim:{ eval1:null, eval2:null, cuat2:null, int:null } };
+    saveState();
+    renderRoadmap();
+    renderMiniChecks();
+    applyTermFilter();
+  });
+
+  // ===================== INICIALIZACIÓN =====================
+  buildShellControls();
+  loadElement("Ca");
+  loadIon("K+", false);
+  renderPair();
+  renderLewis();
+  renderEquations();
+  renderRadLab("alpha");
+  renderRoadmap();
+  renderMiniChecks();
+  applyTermFilter();
+  renderHeaderStats();
+  renderProgressPanel();
+})();
+</script>
+</body>
+</html>

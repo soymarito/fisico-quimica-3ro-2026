@@ -598,6 +598,99 @@
     .mini-opt-btn.ok { background: var(--green-soft); border-color: var(--green); color: #14532d; }
     .mini-opt-btn.err { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
     @media (max-width: 780px) { .controls-bar { position: static; } }
+
+    /* ===== TABLA PERIODICA INTERACTIVA (PINTAR Y COMPLETAR) ===== */
+    .ptable-layout { display: grid; grid-template-columns: 1fr 310px; gap: 14px; align-items: start; }
+    @media (max-width: 980px) { .ptable-layout { grid-template-columns: 1fr; } }
+    .ptable-scroll { overflow-x: auto; padding-bottom: 6px; border: 1px solid var(--border); border-radius: 12px; background: #f8fafc; padding: 10px; }
+    .ptable-grid { display: grid; grid-template-columns: repeat(18, minmax(40px, 1fr)); gap: 4px; min-width: 760px; }
+    .pt-cell {
+      border: 1.5px solid #94a3b8; border-radius: 7px; background: #fff; padding: 4px 2px;
+      text-align: center; cursor: pointer; transition: transform 0.12s, box-shadow 0.12s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 48px; position: relative; user-select: none;
+    }
+    .pt-cell:hover { transform: translateY(-2px); box-shadow: 0 3px 10px rgba(15,41,66,0.14); z-index: 2; }
+    .pt-cell .pt-z { font-size: 0.62rem; color: #475569; line-height: 1; font-weight: 700; }
+    .pt-cell .pt-sym { font-size: 0.95rem; font-weight: 800; color: var(--navy); line-height: 1.15; }
+    .pt-cell .pt-name { font-size: 0.56rem; color: #475569; line-height: 1.05; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pt-cell.pt-dim { opacity: 0.28; }
+    .pt-cell.pt-exam-dot::after { content: "★"; position: absolute; top: 1px; right: 2px; font-size: 0.56rem; color: #d97706; }
+    .pt-cell.pt-selected { outline: 2.5px solid var(--navy); box-shadow: 0 0 0 3px rgba(79,70,229,0.22); }
+    .pt-cell.pt-quiz-target { background: #fef3c7 !important; border-color: #d97706 !important; animation: pulsePt 1.2s infinite; }
+    .pt-cell.pt-quiz-ok { background: #bbf7d0 !important; border-color: #16a34a !important; }
+    .pt-cell.pt-quiz-err { background: #fecaca !important; border-color: #dc2626 !important; }
+    .pt-cell.pt-paint-err { outline: 2.5px solid #dc2626; background: #fee2e2 !important; }
+    @keyframes pulsePt { 0%,100% { box-shadow: 0 0 0 0 rgba(217,119,6,0.45); } 50% { box-shadow: 0 0 0 5px rgba(217,119,6,0); } }
+    .cat-metal { background: #dbeafe !important; border-color: #3b82f6 !important; }
+    .cat-nometal { background: #fef3c7 !important; border-color: #f59e0b !important; }
+    .cat-noble { background: #d1fae5 !important; border-color: #10b981 !important; }
+    .brush-btn { border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px 10px; background: #fff; cursor: pointer; font-weight: 700; font-size: 0.84rem; display: flex; align-items: center; gap: 6px; width: 100%; text-align: left; }
+    .brush-btn.active { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(15,41,66,0.16); }
+    .brush-swatch { width: 16px; height: 16px; border-radius: 4px; border: 1px solid #475569; flex-shrink: 0; }
+
+    /* ===== MEMOTEST & EMPAREJAR EXPRESS ===== */
+    .memo-toolbar, .memo-mode-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .memo-stats { margin-left: auto; font-size: 0.86rem; font-weight: 700; color: var(--navy); }
+    .memo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 680px) { .memo-grid { grid-template-columns: repeat(3, 1fr); } }
+    .memo-card {
+      min-height: 82px; border: 2px solid #cbd5e1; border-radius: 12px; background: #0f2942; color: #fff;
+      font-weight: 700; font-size: 0.84rem; padding: 8px; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; transition: transform 0.15s, background 0.15s;
+    }
+    .memo-card.flipped { background: #fff; color: var(--navy); border-color: var(--indigo); }
+    .memo-card.matched { background: #dcfce7; color: #14532d; border-color: #16a34a; cursor: default; }
+    .memo-card.wrong { background: #fee2e2; color: #7f1d1d; border-color: #dc2626; }
+    .memo-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 999px; margin-bottom: 4px; font-weight: 800; }
+    .memo-tag.term { background: #e0e7ff; color: #3730a3; }
+    .memo-tag.def { background: #fef3c7; color: #92400e; }
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-item {
+      border: 1.5px solid #cbd5e1; border-radius: 10px; background: #fff; color: var(--navy);
+      padding: 10px 12px; font-weight: 700; font-size: 0.86rem; text-align: left; cursor: pointer; min-height: 44px;
+    }
+    .match-item.selected { border-color: var(--indigo); background: var(--indigo-soft); box-shadow: 0 0 0 2px rgba(79,70,229,0.2); }
+    .match-item.matched { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .match-item.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    /* ===== EVALUACION ORAL Y AUDIO (DICTADO EDITABLE) ===== */
+    .oral-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .oral-q-card { background: var(--surface, #fff); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,41,66,0.04); }
+    .oral-btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .mic-btn {
+      background: #0f766e; color: #fff; border: none; border-radius: 10px; padding: 8px 14px;
+      font-weight: 700; font-size: 0.86rem; cursor: pointer; min-height: 40px;
+    }
+    .mic-btn.recording { background: #dc2626; animation: pulseMic 1.1s infinite; }
+    @keyframes pulseMic { 0%,100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.45); } 50% { box-shadow: 0 0 0 6px rgba(220,38,38,0); } }
+    .interim-bar { font-size: 0.84rem; font-weight: 700; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 6px 10px; margin-bottom: 8px; }
+    .oral-textarea { width: 100%; min-height: 92px; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 0.94rem; line-height: 1.45; resize: vertical; }
+    .oral-textarea:focus { outline: none; border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+    .live-preview-line { margin-top: 6px; padding: 7px 10px; border-radius: 8px; border: 1.5px dashed #3b82f6; background: #eff6ff; color: #1e3a8a; font-size: 0.88rem; font-weight: 600; }
+    .audio-player-box { margin-top: 8px; padding: 8px 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .eval-result-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
+    .kw-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .kw-pill { font-size: 0.78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .kw-pill.hit { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .kw-pill.miss { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+    .model-ans-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 0.9rem; color: #1e3a8a; }
+
+    /* ===== IMPRESION A4 ===== */
+    #ptable-print-sheet, #oral-print-sheet { display: none; }
+    @media print {
+      body.printing-ptable header.app-header,
+      body.printing-ptable .controls-bar,
+      body.printing-ptable main.main-wrap,
+      body.printing-ptable #oral-print-sheet { display: none !important; }
+      body.printing-ptable #ptable-print-sheet { display: block !important; padding: 10mm; font-family: Arial, sans-serif; color: #0f172a; }
+      body.printing-oral header.app-header,
+      body.printing-oral .controls-bar,
+      body.printing-oral main.main-wrap,
+      body.printing-oral #ptable-print-sheet { display: none !important; }
+      body.printing-oral #oral-print-sheet { display: block !important; padding: 12mm; font-family: Arial, sans-serif; color: #0f172a; }
+    }
   </style>
 </head>
 <body>
@@ -628,8 +721,10 @@
       <button class="pill-btn" data-term="all">📚 Todo el Año</button>
     </div>
     <div class="nav-tabs-row">
-      <button class="tab-btn active" data-tab="teoria" data-tab-term="all">🧭 Empezá por Acá (Teoría)</button>
+      <button class="tab-btn active" data-tab="examen" data-tab-term="all">🎯 Temario Examen (Uniones)</button>
+      <button class="tab-btn" data-tab="teoria" data-tab-term="all">🧭 Empezá por Acá (Teoría)</button>
       <button class="tab-btn" data-tab="uniones" data-tab-term="2">🔗 Uniones y Lewis ★</button>
+      <button class="tab-btn" data-tab="tabla" data-tab-term="all">🧪 Tabla Periódica (Pintar)</button>
       <button class="tab-btn" data-tab="reacciones" data-tab-term="2">⚗️ Reacciones y Radiac.</button>
       <button class="tab-btn" data-tab="bohr" data-tab-term="1">⚛️ Bohr e Iones</button>
       <button class="tab-btn" data-tab="resumen" data-tab-term="all">📚 Resumen y Tarjetas</button>
@@ -641,8 +736,104 @@
 
 <main class="main-wrap">
 
+  <!-- ==================== TAB EXAMEN HOY: TEMARIO CONFIRMADO ==================== -->
+  <section id="tab-examen" class="tab-panel active">
+    <div class="theory-hero" style="background:linear-gradient(135deg,#0f2942 0%,#1e3a8a 60%,#0f766e 100%);color:#fff;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <h2 style="margin:0;color:#fff;">🎯 Temario Confirmado del Examen · Uniones Químicas</h2>
+        <span class="badge" style="background:#fef3c7;color:#92400e;font-size:0.84rem;" id="ex-topics-count">0 / 4 bloques repasados</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.12);border-left:4px solid #fbbf24;padding:10px 12px;border-radius:8px;margin-bottom:10px;font-size:0.94rem;">
+        <strong>Temas exactos que entran:</strong> <strong>Uniones Químicas</strong> (¿Qué son?, ¿Cuáles son?, ¿Cómo se producen?) + <strong>Ion (Catión y Anión), Unión Iónica y Unión Covalente</strong>.
+      </div>
+      <p style="margin:0;font-size:0.9rem;opacity:0.95;">Acá tenés <strong>solo lo que te van a tomar</strong>, resumido y directo al grano para repasar rápido, pintar en la Tabla Periódica, practicar Lewis y cerrar con el simulacro focalizado.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--navy);">1. ¿Qué son las Uniones Químicas? (y Regla del Octeto)</h3>
+      <ul style="margin:0 0 8px;padding-left:20px;">
+        <li><strong>Definición:</strong> Es la <strong>manera en que se unen los átomos</strong> que constituyen las sustancias.</li>
+        <li><strong>¿Por qué se unen?</strong> Porque la mayoría de los átomos aislados son <strong>inestables</strong>. Se unen para alcanzar la configuración electrónica estable del <strong>gas noble (gas inerte)</strong> más cercano.</li>
+        <li><strong>Regla del Octeto:</strong> Buscan completar <strong>8 electrones</strong> en su último nivel de energía (capa de valencia), excepto el <strong>Hidrógeno (H)</strong>, que se estabiliza con <strong>2 electrones</strong> (como el Helio).</li>
+      </ul>
+      <label class="muted" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;"><input type="checkbox" data-ex-chk="e1" /> ✓ Bloque 1 repasado</label>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--navy);">2. ¿Cuáles son? (Clasificación completa de carpeta)</h3>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="eq-card" style="margin:0;">
+          <strong style="color:var(--indigo);">🔗 Uniones Interatómicas (entre átomos)</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li><strong>Unión Iónica</strong> (Metal + No Metal)</li>
+            <li><strong>Unión Covalente</strong> (No Metal + No Metal)</li>
+            <li><strong>Unión Metálica</strong> (Metal + Metal)</li>
+          </ul>
+        </div>
+        <div class="eq-card" style="margin:0;">
+          <strong style="color:var(--navy);">🧲 Uniones Intermoleculares (entre moléculas)</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li>Fuerzas de <strong>London</strong></li>
+            <li><strong>Dipolo – Dipolo Inducido</strong> y <strong>Dipolo – Dipolo</strong></li>
+            <li><strong>Puente Hidrógeno</strong> e <strong>Ion – Ion</strong></li>
+          </ul>
+        </div>
+      </div>
+      <label class="muted" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;"><input type="checkbox" data-ex-chk="e2" /> ✓ Bloque 2 repasado</label>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--navy);">3. ¿Cómo se produce cada una? + Ion (Catión y Anión)</h3>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="eq-card" style="margin:0;background:#eff6ff;border-color:#93c5fd;">
+          <strong style="color:#1e3a8a;">⚡ Ion: Catión (+) y Anión (−)</strong>
+          <p style="margin:6px 0 0;font-size:0.89rem;">Un <strong>ion</strong> es un átomo (o grupo) con carga eléctrica por ganar o perder electrones:<br>
+          • <strong>Catión (+):</strong> átomo metálico que <strong>cede/pierde e⁻</strong> (queda <strong>más chico</strong>). Ej: <code>Na⁺</code>, <code>Ca²⁺</code>.<br>
+          • <strong>Anión (−):</strong> átomo no metálico que <strong>acepta/gana e⁻</strong>. Ej: <code>Cl⁻</code>, <code>O²⁻</code>.</p>
+        </div>
+        <div class="eq-card" style="margin:0;background:#fef2f2;border-color:#fca5a5;">
+          <strong style="color:#991b1b;">⚠️ Alerta de Examen (Unión Metálica)</strong>
+          <p style="margin:6px 0 0;font-size:0.89rem;">Si preguntan <strong>Metálica (Metal + Metal)</strong>, NO escribir definición de orbital atómico: los átomos metálicos liberan fácilmente sus e⁻ externos formando una red de cationes en una <strong>nube o mar de electrones libres</strong>.</p>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-bottom:8px;">
+        <table class="study-table">
+          <thead>
+            <tr><th>Tipo de Unión</th><th>¿Entre quiénes?</th><th>¿Cómo se produce?</th><th>Partículas / Propiedades clave</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Unión Iónica</strong></td><td><strong>Metal + No Metal</strong></td><td>El metal <strong>transfiere / cede e⁻</strong> al no metal para completar 8 e⁻, formando <strong>cationes (+) y aniones (−)</strong> que se atraen.</td><td>Agregados cristalinos · P. fusión alto (<strong>&gt; 600 °C</strong>) · Sólidos · Conducen solo fundidos o disueltos en agua. Ej: <code>NaCl</code>, <code>CsCl</code>, <code>CaF₂</code>, <code>Na₂O</code>.</td></tr>
+            <tr><td><strong>Unión Covalente</strong></td><td><strong>No Metal + No Metal</strong></td><td>Los átomos <strong>comparten pares de electrones</strong> del último nivel para alcanzar el octeto (enlaces simples, dobles o triples).</td><td>Forman <strong>moléculas</strong> · P. fusión bajo (<strong>&lt; 400 °C</strong>) · Sólido, líquido o gas · No conducen electricidad. Ej: <code>Cl₂</code>, <code>O₂</code>, <code>H₂O</code>, <code>CO₂</code>, <code>CH₄</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <label class="muted" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;"><input type="checkbox" data-ex-chk="e3" /> ✓ Bloque 3 repasado</label>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,#f8fafc 0%,#eef2ff 100%);">
+      <h3 style="margin-top:0;color:var(--navy);">4. Practicá directo con las herramientas interactivas</h3>
+      <div class="flex-row" style="margin-bottom:10px;">
+        <button type="button" class="btn btn-primary btn-sm" data-jump-tab="tabla">🧪 Pintar Tabla Periódica (Me / NoMe)</button>
+        <button type="button" class="btn btn-navy btn-sm" data-jump-tab="uniones">🔗 Taller de Lewis y Clasificador</button>
+        <button type="button" class="btn btn-emerald btn-sm" data-jump-tab="oralidad">🎤 Explicar en Voz Alta (Audio)</button>
+      </div>
+      <label class="muted" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;"><input type="checkbox" data-ex-chk="e4" /> ✓ Bloque 4 repasado</label>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2 style="margin:0;">📝 Simulacro Express · Solo Temario Confirmado (10 preguntas)</h2>
+          <p class="muted" style="margin:2px 0 0;">100% sobre ¿Qué son?, ¿Cuáles son?, ¿Cómo se producen?, Ion, Iónica y Covalente.</p>
+        </div>
+        <button type="button" class="btn btn-amber btn-sm" id="btn-start-ex-quiz">🏆 Empezar Simulacro (10 preg.)</button>
+      </div>
+      <div id="ex-quiz-stage"><p class="muted" style="margin:0;">Tocá <strong>Empezar Simulacro</strong> para probar si estás listo para sacar 8 o más.</p></div>
+    </div>
+  </section>
+
   <!-- ==================== TAB 0: EMPEZÁ POR ACÁ (TEORÍA PASO A PASO) ==================== -->
-  <section id="tab-teoria" class="tab-panel active">
+  <section id="tab-teoria" class="tab-panel">
     <div class="theory-hero">
       <h2>🧭 ¿Perdidos? Empecemos desde cero, paso a paso</h2>
       <p><strong>Tu objetivo claro:</strong> como en el 1° Cuatrimestre sacaste <strong>6</strong>, si en este examen del <strong>2° Cuatrimestre</strong> sacás un <strong>8</strong> promediás <strong>7</strong> y aprobás la materia. El tema número uno que dijo la profe que sí o sí tenés que dominar es <strong>Uniones Químicas</strong>.</p>
@@ -1159,9 +1350,72 @@
         </table>
       </div>
     </div>
+    <!-- Memotest & Emparejar Express (Uniones Químicas) -->
+    <div class="card" id="fq-memotest-card">
+      <div class="section-head" style="margin-bottom:8px;">
+        <div>
+          <h2>4. 🧩 Memotest &amp; Emparejar Express (Uniones Químicas)</h2>
+          <p class="muted" style="margin:2px 0 0;">Fijá los tipos de unión, propiedades y regla del octeto jugando. En celu podés usar <strong>Emparejar rápido</strong>.</p>
+        </div>
+      </div>
+      <div class="memo-toolbar">
+        <div class="flex-row" role="group" aria-label="Mazos de memotest">
+          <button type="button" class="pill-btn active" data-memodeck="uniones">⚡ Tipos de Unión y Ejemplos</button>
+          <button type="button" class="pill-btn" data-memodeck="propiedades">🌡️ Propiedades</button>
+          <button type="button" class="pill-btn" data-memodeck="octeto">⚛️ Octeto e Iones</button>
+        </div>
+      </div>
+      <div class="memo-mode-row">
+        <button type="button" class="pill-btn active" data-memomode="flip">🃏 Memotest (dar vuelta)</button>
+        <button type="button" class="pill-btn" data-memomode="match">🔗 Emparejar rápido (ideal celu)</button>
+        <button type="button" class="btn btn-sm" id="btn-memo-reset">↻ Reiniciar</button>
+        <span class="memo-stats" id="memo-stats">Pares: 0 / 6 · Intentos: 0</span>
+      </div>
+      <div id="memotest-stage"></div>
+    </div>
   </section>
 
-  <!-- ==================== TAB 3: REACCIONES Y RADIACTIVIDAD ==================== -->
+  <!-- ==================== TABLA PERIODICA INTERACTIVA (PINTAR Y COMPLETAR) ==================== -->
+  <section id="tab-tabla" class="tab-panel">
+    <div class="card">
+      <div class="section-head" style="margin-bottom:10px;">
+        <div>
+          <h2>🧪 Tabla Periódica Interactiva · Pintar, Completar e Imprimir</h2>
+          <p class="muted" style="margin:2px 0 0;">Clave para Uniones Químicas: si sabés distinguir <strong>Metales</strong>, <strong>No Metales</strong> y <strong>Gases Nobles</strong>, deducís al instante si la unión es Iónica, Covalente o Metálica.</p>
+        </div>
+        <span class="badge badge-ion" id="ptable-badge">Modo Explorar</span>
+      </div>
+
+      <div class="memo-toolbar" style="justify-content:space-between;">
+        <div class="flex-row" role="group" aria-label="Modos de tabla periódica">
+          <button type="button" class="pill-btn active" data-ptmode="explore">🔍 Explorar</button>
+          <button type="button" class="pill-btn" data-ptmode="regions">🎨 Regiones (Me / NoMe / Noble)</button>
+          <button type="button" class="pill-btn" data-ptmode="locate">🎯 Ubicá el Elemento</button>
+          <button type="button" class="pill-btn" data-ptmode="paint">✏️ Pintar y Completar</button>
+        </div>
+        <div class="flex-row" style="font-size:0.84rem;">
+          <label><input type="checkbox" id="pt-show-z" checked /> N° Atómico (Z)</label>
+          <label><input type="checkbox" id="pt-show-names" checked /> Nombres</label>
+          <label><input type="checkbox" id="pt-only-exam" /> Destacar clave de clase (★)</label>
+        </div>
+      </div>
+
+      <div class="step-banner" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <span><strong>🖨️ Para practicar en papel:</strong> imprimí la Tabla Muda en A4 o con las regiones que pintaste.</span>
+        <div class="flex-row">
+          <button type="button" class="btn btn-sm" id="btn-print-pt-blank">🖨️ Imprimir Tabla MUDA (A4)</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-print-pt-marked">🖨️ Imprimir CON MIS MARCAS (A4)</button>
+        </div>
+      </div>
+
+      <div class="ptable-layout">
+        <div class="ptable-scroll">
+          <div class="ptable-grid" id="ptable-grid"></div>
+        </div>
+        <div class="card" style="margin:0;background:var(--surface-soft);" id="ptable-side-panel"></div>
+      </div>
+    </div>
+  </section>
   <section id="tab-reacciones" class="tab-panel">
     <!-- Reacciones Químicas -->
     <div class="card">
@@ -1292,27 +1546,27 @@
   <!-- ==================== TAB 6: ORALIDAD Y PROGRESO ==================== -->
   <section id="tab-oralidad" class="tab-panel">
     <div class="card">
-      <div class="section-head">
-        <h2>🎤 Entrenador de Defensa Oral (12 preguntas típicas de mesa)</h2>
-        <div class="flex-row">
-          <button class="btn btn-sm" id="oralPrev">← Anterior</button>
-          <span id="oralCounter" style="font-weight:700;">1 / 12</span>
-          <button class="btn btn-sm" id="oralNext">Siguiente →</button>
+      <div class="section-head" style="margin-bottom:8px;">
+        <div>
+          <h2>🎤 Evaluación Oral y Escrita por Audio (Estilo Dictado Editable)</h2>
+          <p class="muted" style="margin:2px 0 0;">
+            Tocá <strong>🎤 Grabar respuesta</strong> para dictar en español argentino (mantiene la pantalla despierta en el celu, muestra vista previa en vivo debajo del cuadro y se reinicia solo en explicaciones largas hasta que toques <strong>Pausar / Detener</strong>). Si querés escuchar tu voz grabada aparte, usá <strong>🎙️ Audio (escucharme)</strong>; luego tocá <strong>🔍 Evaluar mi respuesta</strong>.
+          </p>
         </div>
+        <span class="badge badge-cov" id="oral-progress-badge">0 / 12 respondidas</span>
       </div>
-
-      <div style="background:var(--surface-soft);border-radius:12px;padding:16px;">
-        <span class="badge badge-cov" id="oralTopic">Unidad</span>
-        <h3 id="oralQ" style="margin:10px 0;color:var(--navy);"></h3>
-        <div class="flex-row">
-          <button class="btn btn-primary btn-sm" id="btnOralSpeak">🔊 Escuchar pregunta</button>
-          <button class="btn btn-sm" id="btnOralToggle">👁️ Ver respuesta modelo</button>
-          <button class="btn btn-emerald btn-sm" id="btnOralGood">✅ La expliqué bien</button>
+      <div class="oral-toolbar">
+        <div class="muted">
+          💡 <em>Tip para celu: en Chrome de Android podés usar <strong>🎤 Grabar respuesta</strong> o el micrófono de tu teclado.</em>
         </div>
-        <div id="oralAnsBox" style="display:none;margin-top:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:0.92rem;"></div>
-        <div id="oralVoiceMsg" class="muted" style="margin-top:6px;"></div>
+        <div class="flex-row">
+          <button type="button" class="btn btn-sm" id="btn-oral-copy">📋 Copiar respuestas</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-oral-print">🖨️ Imprimir mis respuestas (A4)</button>
+        </div>
       </div>
     </div>
+
+    <div id="oral-questions-list"></div>
 
     <div class="card">
       <div class="section-head">
@@ -1324,6 +1578,9 @@
   </section>
 
 </main>
+
+<div id="ptable-print-sheet" aria-hidden="true"></div>
+<div id="oral-print-sheet" aria-hidden="true"></div>
 
 <script>
 (() => {
@@ -1757,6 +2014,8 @@
     eqSolved: [],
     fcKnown: {},
     oralDone: {},
+    oralAnswers: {},
+    userPtablePaint: {},
     bestSim: { eval1: null, eval2: null, cuat2: null, int: null }
   };
   try {
@@ -1764,6 +2023,8 @@
     if (saved && typeof saved === "object") {
       state = Object.assign(state, saved, {
         theoryDone: Object.assign({}, saved.theoryDone || {}),
+        oralAnswers: Object.assign({}, saved.oralAnswers || {}),
+        userPtablePaint: Object.assign({}, saved.userPtablePaint || {}),
         bestSim: Object.assign({ eval1: null, eval2: null, cuat2: null, int: null }, saved.bestSim || {})
       });
       if (!["1", "2", "all"].includes(state.term)) state.term = "2";
@@ -2655,60 +2916,900 @@
   document.getElementById("startEval2").addEventListener("click", () => startQuiz("eval2", 10));
   document.getElementById("startIntegrador").addEventListener("click", () => startQuiz("int", 15));
 
-  // ===================== TAB 6: ORALIDAD Y PROGRESO =====================
-  let oralList = [...ORAL_QUESTIONS], oralIdx = 0;
+  // ===================== MEMOTEST & EMPAREJAR EXPRESS (UNIONES) =====================
+  const FQ_MEMO_DECKS = {
+    uniones: [
+      { id: "u1", left: "Unión Iónica", right: "Metal + No Metal (cede e⁻)" },
+      { id: "u2", left: "Unión Covalente", right: "No Metal + No Metal (comparten e⁻)" },
+      { id: "u3", left: "Unión Metálica", right: "Metal + Metal (nube de e⁻ libres)" },
+      { id: "u4", left: "CsCl · CaF₂ · Na₂O", right: "Compuestos Iónicos (Eval. 2)" },
+      { id: "u5", left: "H₂O · CO₂ · CH₄", right: "Compuestos Covalentes (moléculas)" },
+      { id: "u6", left: "O₂ (Oxígeno)", right: "Covalente con enlace doble (O=O)" }
+    ],
+    propiedades: [
+      { id: "p1", left: "Punto de fusión Iónico", right: "Muy alto (> 600 °C)" },
+      { id: "p2", left: "Punto de fusión Covalente", right: "Bajo en general (< 400 °C)" },
+      { id: "p3", left: "Conductividad Iónica", right: "Solo fundidos o disueltos en agua" },
+      { id: "p4", left: "Conductividad Metálica", right: "Buenos conductores en estado sólido" },
+      { id: "p5", left: "Conductividad Covalente", right: "Poco conductores o aislantes" },
+      { id: "p6", left: "Solubilidad Metálica", right: "En otro metal fundido (aleaciones)" }
+    ],
+    octeto: [
+      { id: "o1", left: "Regla del Octeto", right: "Completar 8 e⁻ externos (2 en H)" },
+      { id: "o2", left: "Catión (+)", right: "Metal que pierde e⁻ (queda más chico)" },
+      { id: "o3", left: "Anión (−)", right: "No metal que gana electrones" },
+      { id: "o4", left: "Gases Nobles (Gr. 18)", right: "Estables: 8 e⁻ externos (He = 2)" },
+      { id: "o5", left: "Isótopos", right: "Igual Z, distinto A (ej. C-12 y C-14)" },
+      { id: "o6", left: "Isóbaros", right: "Igual A, distinto Z (Ca-40 y Ar-40)" }
+    ]
+  };
 
-  function rebuildOralList() {
-    oralList = state.term === "all"
-      ? [...ORAL_QUESTIONS]
-      : ORAL_QUESTIONS.filter(o => o.term === Number(state.term));
-    if (!oralList.length) oralList = [...ORAL_QUESTIONS];
-    oralIdx = 0;
-    renderOral();
+  let fqMemo = { deck: "uniones", mode: "flip", cards: [], flipped: [], matched: {}, attempts: 0, locked: false, left: [], right: [], selL: null, wrong: null };
+
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
   }
 
-  function renderOral() {
-    if (!oralList.length) oralList = [...ORAL_QUESTIONS];
-    if (oralIdx >= oralList.length) oralIdx = 0;
-    const item = oralList[oralIdx];
-    document.getElementById("oralCounter").textContent = `${oralIdx + 1} / ${oralList.length}`;
-    document.getElementById("oralTopic").textContent = `${item.term}° Cuat. · ${item.unit}`;
-    document.getElementById("oralQ").textContent = item.q;
-    const ans = document.getElementById("oralAnsBox");
-    ans.style.display = "none";
-    ans.textContent = item.a;
-    document.getElementById("oralVoiceMsg").textContent = state.oralDone[item.q] ? "✅ Ya marcada como explicada." : "";
+  function resetFqMemo() {
+    const pairs = FQ_MEMO_DECKS[fqMemo.deck] || FQ_MEMO_DECKS.uniones;
+    fqMemo.flipped = []; fqMemo.matched = {}; fqMemo.attempts = 0; fqMemo.locked = false; fqMemo.selL = null; fqMemo.wrong = null;
+    const raw = [];
+    pairs.forEach(p => {
+      raw.push({ pid: p.id, side: "term", label: p.left });
+      raw.push({ pid: p.id, side: "def", label: p.right });
+    });
+    fqMemo.cards = shuffleArr(raw);
+    fqMemo.left = shuffleArr(pairs.map(p => ({ pid: p.id, label: p.left })));
+    fqMemo.right = shuffleArr(pairs.map(p => ({ pid: p.id, label: p.right })));
+    renderFqMemo();
   }
-  document.getElementById("oralPrev").addEventListener("click", () => {
-    oralIdx = (oralIdx - 1 + oralList.length) % oralList.length; renderOral();
-  });
-  document.getElementById("oralNext").addEventListener("click", () => {
-    oralIdx = (oralIdx + 1) % oralList.length; renderOral();
-  });
-  document.getElementById("btnOralToggle").addEventListener("click", () => {
-    const ans = document.getElementById("oralAnsBox");
-    ans.style.display = ans.style.display === "none" ? "block" : "none";
-  });
-  document.getElementById("btnOralGood").addEventListener("click", () => {
-    state.oralDone[oralList[oralIdx].q] = true; saveState(); renderOral();
-  });
-  document.getElementById("btnOralSpeak").addEventListener("click", () => {
-    const msg = document.getElementById("oralVoiceMsg");
-    if (!("speechSynthesis" in window)) {
-      msg.textContent = "Este navegador no tiene voz disponible; leé la pregunta arriba.";
+
+  function renderFqMemo() {
+    const stage = document.getElementById("memotest-stage");
+    const stats = document.getElementById("memo-stats");
+    if (!stage) return;
+    const pairs = FQ_MEMO_DECKS[fqMemo.deck] || FQ_MEMO_DECKS.uniones;
+    const found = Object.keys(fqMemo.matched).length;
+    if (stats) stats.textContent = `Pares: ${found} / ${pairs.length} · Intentos: ${fqMemo.attempts}`;
+
+    const win = found === pairs.length
+      ? `<div class="step-banner" style="background:#dcfce7;border-color:#16a34a;color:#14532d;margin-bottom:10px;">🎉 ¡Completaste los ${pairs.length} pares en ${fqMemo.attempts} intentos! Probá otro mazo o pasá a Evaluación Oral.</div>`
+      : "";
+
+    if (fqMemo.mode === "flip") {
+      stage.innerHTML = win + `<div class="memo-grid">${fqMemo.cards.map((c, idx) => {
+        const isM = !!fqMemo.matched[c.pid];
+        const isF = fqMemo.flipped.includes(idx);
+        const isW = isF && fqMemo.flipped.length === 2 && fqMemo.locked && !isM;
+        const cls = "memo-card" + (isM ? " matched" : isW ? " wrong" : isF ? " flipped" : "");
+        const inner = (isM || isF)
+          ? `<span class="memo-tag ${c.side}">${c.side === "term" ? "Concepto" : "Clave"}</span><span>${c.label}</span>`
+          : `<span style="font-size:1.3rem;">⚛️</span><span style="font-size:0.74rem;opacity:0.85;margin-top:2px;">Tocar</span>`;
+        return `<button type="button" class="${cls}" data-memoidx="${idx}" ${isM ? "disabled" : ""}>${inner}</button>`;
+      }).join("")}</div>`;
+
+      stage.querySelectorAll("[data-memoidx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (fqMemo.locked) return;
+          const idx = Number(btn.getAttribute("data-memoidx"));
+          const card = fqMemo.cards[idx];
+          if (!card || fqMemo.matched[card.pid] || fqMemo.flipped.includes(idx)) return;
+          fqMemo.flipped.push(idx);
+          if (fqMemo.flipped.length === 2) {
+            fqMemo.attempts += 1;
+            const [i1, i2] = fqMemo.flipped;
+            if (fqMemo.cards[i1].pid === fqMemo.cards[i2].pid) {
+              fqMemo.matched[fqMemo.cards[i1].pid] = true;
+              fqMemo.flipped = [];
+              renderFqMemo();
+            } else {
+              fqMemo.locked = true;
+              renderFqMemo();
+              setTimeout(() => { fqMemo.flipped = []; fqMemo.locked = false; renderFqMemo(); }, 850);
+            }
+          } else {
+            renderFqMemo();
+          }
+        });
+      });
+    } else {
+      stage.innerHTML = win + `<div class="match-grid">
+        <div class="match-col">${fqMemo.left.map(it => {
+          const isM = !!fqMemo.matched[it.pid], isS = fqMemo.selL === it.pid, isW = fqMemo.wrong && fqMemo.wrong.l === it.pid;
+          return `<button type="button" class="match-item ${isM ? "matched" : isW ? "wrong" : isS ? "selected" : ""}" data-mleft="${it.pid}" ${isM ? "disabled" : ""}>${it.label}</button>`;
+        }).join("")}</div>
+        <div class="match-col">${fqMemo.right.map(it => {
+          const isM = !!fqMemo.matched[it.pid], isW = fqMemo.wrong && fqMemo.wrong.r === it.pid;
+          return `<button type="button" class="match-item ${isM ? "matched" : isW ? "wrong" : ""}" data-mright="${it.pid}" ${isM ? "disabled" : ""}>${it.label}</button>`;
+        }).join("")}</div>
+      </div>`;
+
+      stage.querySelectorAll("[data-mleft]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (fqMemo.locked) return;
+          fqMemo.selL = btn.getAttribute("data-mleft");
+          renderFqMemo();
+        });
+      });
+      stage.querySelectorAll("[data-mright]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (fqMemo.locked || !fqMemo.selL) return;
+          const rpid = btn.getAttribute("data-mright");
+          fqMemo.attempts += 1;
+          if (rpid === fqMemo.selL) {
+            fqMemo.matched[rpid] = true; fqMemo.selL = null; renderFqMemo();
+          } else {
+            fqMemo.wrong = { l: fqMemo.selL, r: rpid }; fqMemo.locked = true; renderFqMemo();
+            setTimeout(() => { fqMemo.wrong = null; fqMemo.selL = null; fqMemo.locked = false; renderFqMemo(); }, 700);
+          }
+        });
+      });
+    }
+  }
+
+  function initMemotestModule() {
+    document.querySelectorAll("[data-memodeck]").forEach(b => {
+      b.addEventListener("click", () => {
+        fqMemo.deck = b.getAttribute("data-memodeck");
+        document.querySelectorAll("[data-memodeck]").forEach(x => x.classList.toggle("active", x === b));
+        resetFqMemo();
+      });
+    });
+    document.querySelectorAll("[data-memomode]").forEach(b => {
+      b.addEventListener("click", () => {
+        fqMemo.mode = b.getAttribute("data-memomode");
+        document.querySelectorAll("[data-memomode]").forEach(x => x.classList.toggle("active", x === b));
+        renderFqMemo();
+      });
+    });
+    const rBtn = document.getElementById("btn-memo-reset");
+    if (rBtn) rBtn.addEventListener("click", resetFqMemo);
+    resetFqMemo();
+  }
+
+  // ===================== TABLA PERIÓDICA INTERACTIVA (PINTAR, COMPLETAR E IMPRIMIR) =====================
+  const PTABLE_CELLS = [
+    { z:1,  sym:"H",  name:"Hidrógeno", grp:1,  per:1, cat:"No Metal", val:1, exam:true  },
+    { z:2,  sym:"He", name:"Helio",     grp:18, per:1, cat:"Gas noble",val:2, exam:false },
+    { z:3,  sym:"Li", name:"Litio",     grp:1,  per:2, cat:"Metal",    val:1, exam:true  },
+    { z:4,  sym:"Be", name:"Berilio",   grp:2,  per:2, cat:"Metal",    val:2, exam:false },
+    { z:5,  sym:"B",  name:"Boro",      grp:13, per:2, cat:"No Metal", val:3, exam:false },
+    { z:6,  sym:"C",  name:"Carbono",   grp:14, per:2, cat:"No Metal", val:4, exam:true  },
+    { z:7,  sym:"N",  name:"Nitrógeno", grp:15, per:2, cat:"No Metal", val:5, exam:true  },
+    { z:8,  sym:"O",  name:"Oxígeno",   grp:16, per:2, cat:"No Metal", val:6, exam:true  },
+    { z:9,  sym:"F",  name:"Flúor",     grp:17, per:2, cat:"No Metal", val:7, exam:true  },
+    { z:10, sym:"Ne", name:"Neón",      grp:18, per:2, cat:"Gas noble",val:8, exam:false },
+    { z:11, sym:"Na", name:"Sodio",     grp:1,  per:3, cat:"Metal",    val:1, exam:true  },
+    { z:12, sym:"Mg", name:"Magnesio",  grp:2,  per:3, cat:"Metal",    val:2, exam:true  },
+    { z:13, sym:"Al", name:"Aluminio",  grp:13, per:3, cat:"Metal",    val:3, exam:true  },
+    { z:14, sym:"Si", name:"Silicio",   grp:14, per:3, cat:"No Metal", val:4, exam:false },
+    { z:15, sym:"P",  name:"Fósforo",   grp:15, per:3, cat:"No Metal", val:5, exam:true  },
+    { z:16, sym:"S",  name:"Azufre",    grp:16, per:3, cat:"No Metal", val:6, exam:true  },
+    { z:17, sym:"Cl", name:"Cloro",     grp:17, per:3, cat:"No Metal", val:7, exam:true  },
+    { z:18, sym:"Ar", name:"Argón",     grp:18, per:3, cat:"Gas noble",val:8, exam:true  },
+    { z:19, sym:"K",  name:"Potasio",   grp:1,  per:4, cat:"Metal",    val:1, exam:true  },
+    { z:20, sym:"Ca", name:"Calcio",    grp:2,  per:4, cat:"Metal",    val:2, exam:true  },
+    { z:26, sym:"Fe", name:"Hierro",    grp:8,  per:4, cat:"Metal",    val:2, exam:false },
+    { z:29, sym:"Cu", name:"Cobre",     grp:11, per:4, cat:"Metal",    val:1, exam:false },
+    { z:30, sym:"Zn", name:"Zinc",      grp:12, per:4, cat:"Metal",    val:2, exam:true  },
+    { z:35, sym:"Br", name:"Bromo",     grp:17, per:4, cat:"No Metal", val:7, exam:true  },
+    { z:36, sym:"Kr", name:"Kriptón",   grp:18, per:4, cat:"Gas noble",val:8, exam:true  },
+    { z:37, sym:"Rb", name:"Rubidio",   grp:1,  per:5, cat:"Metal",    val:1, exam:false },
+    { z:38, sym:"Sr", name:"Estroncio", grp:2,  per:5, cat:"Metal",    val:2, exam:false },
+    { z:47, sym:"Ag", name:"Plata",     grp:11, per:5, cat:"Metal",    val:1, exam:true  },
+    { z:50, sym:"Sn", name:"Estaño",    grp:14, per:5, cat:"Metal",    val:4, exam:false },
+    { z:53, sym:"I",  name:"Yodo",      grp:17, per:5, cat:"No Metal", val:7, exam:false },
+    { z:54, sym:"Xe", name:"Xenón",     grp:18, per:5, cat:"Gas noble",val:8, exam:false },
+    { z:55, sym:"Cs", name:"Cesio",     grp:1,  per:6, cat:"Metal",    val:1, exam:true  },
+    { z:56, sym:"Ba", name:"Bario",     grp:2,  per:6, cat:"Metal",    val:2, exam:true  },
+    { z:79, sym:"Au", name:"Oro",       grp:11, per:6, cat:"Metal",    val:1, exam:false },
+    { z:80, sym:"Hg", name:"Mercurio",  grp:12, per:6, cat:"Metal",    val:2, exam:false },
+    { z:82, sym:"Pb", name:"Plomo",     grp:14, per:6, cat:"Metal",    val:4, exam:false }
+  ];
+
+  const PT_CAT_CLASS = { "Metal": "cat-metal", "No Metal": "cat-nometal", "Gas noble": "cat-noble" };
+  let ptState = { mode: "explore", selectedSym: "Na", brush: "Metal", paintChecked: false, showZ: true, showNames: true, onlyExam: false, quiz: { queue: [], idx: 0, score: 0, locked: false, picked: null, ok: null } };
+
+  function startPtQuiz() {
+    const pool = shuffleArr(PTABLE_CELLS.filter(e => e.exam));
+    ptState.quiz = { queue: pool, idx: 0, score: 0, locked: false, picked: null, ok: null };
+  }
+
+  function renderPtableGrid() {
+    const grid = document.getElementById("ptable-grid");
+    if (!grid) return;
+    const hideNames = ptState.mode === "locate" && !ptState.quiz.locked;
+    const curTarget = ptState.quiz.queue[ptState.quiz.idx] || null;
+    grid.innerHTML = PTABLE_CELLS.map(el => {
+      let cls = "pt-cell";
+      if (ptState.onlyExam && !el.exam) cls += " pt-dim";
+      if (el.exam) cls += " pt-exam-dot";
+      if (ptState.mode === "explore" && ptState.selectedSym === el.sym) cls += " pt-selected";
+      if (ptState.mode === "regions" || (ptState.mode === "explore" && ptState.selectedSym === el.sym)) {
+        cls += " " + (PT_CAT_CLASS[el.cat] || "");
+      }
+      if (ptState.mode === "paint") {
+        const painted = state.userPtablePaint[el.sym];
+        if (painted) cls += " " + (PT_CAT_CLASS[painted] || "");
+        if (ptState.paintChecked && painted && painted !== el.cat) cls += " pt-paint-err";
+      }
+      if (ptState.mode === "locate" && curTarget && ptState.quiz.locked) {
+        if (el.sym === curTarget.sym) cls += " pt-quiz-ok";
+        else if (el.sym === ptState.quiz.picked) cls += " pt-quiz-err";
+      }
+      const zHtml = ptState.showZ ? `<span class="pt-z">${el.z}</span>` : "";
+      const symText = hideNames ? "?" : el.sym;
+      const nameHtml = (ptState.showNames && !hideNames) ? `<span class="pt-name">${el.name}</span>` : "";
+      return `<button type="button" class="${cls}" data-ptsym="${el.sym}" style="grid-column:${el.grp};grid-row:${el.per};" title="${el.name} (${el.sym})">${zHtml}<span class="pt-sym">${symText}</span>${nameHtml}</button>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-ptsym]").forEach(btn => {
+      btn.addEventListener("click", () => handlePtCellClick(btn.getAttribute("data-ptsym")));
+    });
+  }
+
+  function handlePtCellClick(sym) {
+    const el = PTABLE_CELLS.find(e => e.sym === sym);
+    if (!el) return;
+    if (ptState.mode === "explore" || ptState.mode === "regions") {
+      ptState.selectedSym = sym;
+      renderPtableGrid();
+      renderPtableSidePanel();
+    } else if (ptState.mode === "paint") {
+      if (ptState.brush === "erase") delete state.userPtablePaint[sym];
+      else state.userPtablePaint[sym] = ptState.brush;
+      ptState.paintChecked = false;
+      saveState();
+      renderPtableGrid();
+      renderPtableSidePanel();
+    } else if (ptState.mode === "locate") {
+      const q = ptState.quiz;
+      if (q.locked || q.idx >= q.queue.length) return;
+      const target = q.queue[q.idx];
+      q.locked = true;
+      q.picked = sym;
+      q.ok = sym === target.sym;
+      if (q.ok) q.score += 1;
+      renderPtableGrid();
+      renderPtableSidePanel();
+    }
+  }
+
+  function renderPtableSidePanel() {
+    const panel = document.getElementById("ptable-side-panel");
+    const badge = document.getElementById("ptable-badge");
+    if (!panel) return;
+    const modeNames = { explore: "Modo Explorar", regions: "Regiones Químicas", locate: "Ubicá el Elemento", paint: "Pintar y Completar" };
+    if (badge) badge.textContent = modeNames[ptState.mode] || "Tabla Periódica";
+
+    if (ptState.mode === "explore" || ptState.mode === "regions") {
+      const el = PTABLE_CELLS.find(e => e.sym === ptState.selectedSym) || PTABLE_CELLS[0];
+      const bondTip = el.cat === "Metal"
+        ? "Tiende a <strong>ceder " + el.val + " e⁻</strong> para formar un <strong>catión (+)</strong>. Con un No Metal forma <strong>Unión Iónica</strong>; con otro Metal forma <strong>Unión Metálica</strong>."
+        : el.cat === "No Metal"
+          ? "Con <strong>" + el.val + " e⁻ externos</strong> tiende a ganar o compartir e⁻. Con Metal forma <strong>Unión Iónica</strong>; con otro No Metal forma <strong>Unión Covalente</strong>."
+          : "Tiene su último nivel completo (<strong>Gas Noble</strong>). ¡Es estable y no forma uniones!";
+      panel.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <strong style="font-size:1.15rem;color:var(--navy);">${el.name} (${el.sym})</strong>
+          <span class="badge ${el.cat === "Metal" ? "badge-ion" : el.cat === "No Metal" ? "badge-cov" : "badge-met"}">${el.cat}</span>
+        </div>
+        <p style="margin:0 0 6px;font-size:0.88rem;"><strong>Z = ${el.z}</strong> · Grupo <strong>${el.grp}</strong> · Período <strong>${el.per}</strong> · e⁻ valencia: <strong>${el.val}</strong></p>
+        <p style="margin:0 0 10px;font-size:0.86rem;">${bondTip}</p>
+        <div style="border-top:1px dashed var(--border);padding-top:8px;font-size:0.82rem;color:var(--muted);">
+          <div>🟦 <strong>Metales:</strong> izquierda y centro</div>
+          <div>🟨 <strong>No Metales:</strong> arriba a la derecha + Hidrógeno (H)</div>
+          <div>🟩 <strong>Gases Nobles:</strong> Grupo 18 (columna derecha)</div>
+        </div>`;
       return;
     }
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(oralList[oralIdx].q);
-      u.lang = "es-AR";
-      u.rate = 0.96;
-      window.speechSynthesis.speak(u);
-      msg.textContent = "🔊 Reproduciendo pregunta...";
-    } catch (e) {
-      msg.textContent = "No se pudo iniciar la voz del navegador.";
+
+    if (ptState.mode === "paint") {
+      const paintedSyms = Object.keys(state.userPtablePaint);
+      const okCount = paintedSyms.filter(s => {
+        const el = PTABLE_CELLS.find(e => e.sym === s);
+        return el && state.userPtablePaint[s] === el.cat;
+      }).length;
+      const errCount = paintedSyms.length - okCount;
+      const brushes = [
+        { key: "Metal", label: "Metal (cede e⁻ · izq/centro)", color: "#dbeafe" },
+        { key: "No Metal", label: "No Metal (gana/comparte · der + H)", color: "#fef3c7" },
+        { key: "Gas noble", label: "Gas Noble (Grupo 18 · estable)", color: "#d1fae5" },
+        { key: "erase", label: "Borrador (quitar pintura)", color: "#ffffff" }
+      ];
+      panel.innerHTML = `
+        <strong style="color:var(--navy);display:block;margin-bottom:6px;">✏️ Elegí un pincel y tocá los casilleros (${paintedSyms.length}/${PTABLE_CELLS.length})</strong>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
+          ${brushes.map(b => `<button type="button" class="brush-btn ${ptState.brush === b.key ? "active" : ""}" data-ptbrush="${b.key}"><span class="brush-swatch" style="background:${b.color};"></span><span>${b.label}</span></button>`).join("")}
+        </div>
+        <div class="flex-row" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-pt-check">✅ Verificar</button>
+          <button type="button" class="btn btn-sm" id="btn-pt-solve">🎨 Rellenar solución</button>
+          <button type="button" class="btn btn-sm" id="btn-pt-clear">🧹 Limpiar</button>
+        </div>
+        ${ptState.paintChecked ? `<div class="step-banner" style="margin:0;background:${errCount === 0 && paintedSyms.length === PTABLE_CELLS.length ? "#dcfce7" : "#fef3c7"};border-color:${errCount === 0 ? "#16a34a" : "#d97706"};">
+          Correctos: <strong>${okCount}</strong> · Errores en rojo: <strong>${errCount}</strong> · Sin pintar: <strong>${PTABLE_CELLS.length - paintedSyms.length}</strong>
+        </div>` : ""}`;
+      panel.querySelectorAll("[data-ptbrush]").forEach(b => {
+        b.addEventListener("click", () => { ptState.brush = b.getAttribute("data-ptbrush"); renderPtableSidePanel(); });
+      });
+      document.getElementById("btn-pt-check").addEventListener("click", () => { ptState.paintChecked = true; renderPtableGrid(); renderPtableSidePanel(); });
+      document.getElementById("btn-pt-solve").addEventListener("click", () => {
+        PTABLE_CELLS.forEach(e => { state.userPtablePaint[e.sym] = e.cat; });
+        ptState.paintChecked = false; saveState(); renderPtableGrid(); renderPtableSidePanel();
+      });
+      document.getElementById("btn-pt-clear").addEventListener("click", () => {
+        state.userPtablePaint = {}; ptState.paintChecked = false; saveState(); renderPtableGrid(); renderPtableSidePanel();
+      });
+      return;
     }
+
+    // mode === "locate"
+    const q = ptState.quiz;
+    if (q.idx >= q.queue.length) {
+      panel.innerHTML = `<div style="text-align:center;">
+        <h3 style="margin-top:0;color:var(--navy);">¡Ronda completada!</h3>
+        <p style="font-size:1.1rem;">Aciertos: <strong>${q.score} / ${q.queue.length}</strong></p>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-pt-quiz-again">Jugar otra ronda</button>
+      </div>`;
+      document.getElementById("btn-pt-quiz-again").addEventListener("click", () => { startPtQuiz(); renderPtableGrid(); renderPtableSidePanel(); });
+      return;
+    }
+    const target = q.queue[q.idx];
+    panel.innerHTML = `
+      <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--muted);margin-bottom:8px;">
+        <span>Elemento ${q.idx + 1} de ${q.queue.length}</span>
+        <span>Aciertos: <strong>${q.score}</strong></span>
+      </div>
+      <div style="background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center;margin-bottom:10px;">
+        Tocá en la tabla dónde está:<br>
+        <strong style="font-size:1.25rem;color:var(--indigo);">${target.name} (${target.sym})</strong>
+        <div class="muted" style="margin-top:4px;">${target.cat} · Grupo ${target.grp} · Período ${target.per}</div>
+      </div>
+      ${q.locked ? `
+        <div class="step-banner" style="background:${q.ok ? "#dcfce7" : "#fee2e2"};border-color:${q.ok ? "#16a34a" : "#dc2626"};">
+          ${q.ok ? `✅ ¡Exacto! ${target.name} (${target.sym}) es ${target.cat}.` : `❌ Era ${target.name} (${target.sym}) en Grupo ${target.grp}, Período ${target.per}.`}
+        </div>
+        <div style="text-align:right;"><button type="button" class="btn btn-navy btn-sm" id="btn-pt-quiz-next">Siguiente ▶</button></div>` : ""}`;
+    const nBtn = document.getElementById("btn-pt-quiz-next");
+    if (nBtn) nBtn.addEventListener("click", () => { q.idx += 1; q.locked = false; q.picked = null; renderPtableGrid(); renderPtableSidePanel(); });
+  }
+
+  function printPtable(kind) {
+    const sheet = document.getElementById("ptable-print-sheet");
+    if (!sheet) return;
+    const isBlank = kind === "blank";
+    const bgMap = { "Metal": "#dbeafe", "No Metal": "#fef3c7", "Gas noble": "#d1fae5" };
+    const cellsHtml = PTABLE_CELLS.map(el => {
+      const painted = state.userPtablePaint[el.sym];
+      const bg = isBlank ? "#ffffff" : (bgMap[painted] || bgMap[el.cat] || "#ffffff");
+      return `<div style="grid-column:${el.grp};grid-row:${el.per};border:1px solid #334155;border-radius:4px;padding:3px 2px;text-align:center;background:${bg};min-height:36px;display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:8px;color:#475569;">${el.z}</div>
+        <div style="font-size:12px;font-weight:700;">${isBlank ? "&nbsp;" : el.sym}</div>
+        <div style="font-size:7px;color:#475569;">${isBlank ? "" : el.name}</div>
+      </div>`;
+    }).join("");
+    sheet.innerHTML = `
+      <h2 style="margin:0 0 4px;font-size:16px;">Físico-Química 3° · Tabla Periódica de Estudio (${isBlank ? "MUDA para completar" : "CON MIS MARCAS"})</h2>
+      <p style="margin:0 0 10px;font-size:11px;color:#475569;">Referencia para Uniones Químicas: 🟦 Metal + No Metal = Iónica | 🟨 No Metal + No Metal = Covalente | 🟦 Metal + Metal = Metálica | 🟩 Gas Noble = Estable (8 e⁻)</p>
+      <div style="display:grid;grid-template-columns:repeat(18,1fr);gap:3px;">${cellsHtml}</div>`;
+    document.body.classList.remove("printing-oral");
+    document.body.classList.add("printing-ptable");
+    window.onafterprint = () => { document.body.classList.remove("printing-ptable"); };
+    setTimeout(() => { window.print(); }, 150);
+  }
+
+  function initPtableModule() {
+    document.querySelectorAll("[data-ptmode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ptState.mode = btn.getAttribute("data-ptmode");
+        document.querySelectorAll("[data-ptmode]").forEach(b => b.classList.toggle("active", b === btn));
+        if (ptState.mode === "locate") startPtQuiz();
+        renderPtableGrid();
+        renderPtableSidePanel();
+      });
+    });
+    ["pt-show-z", "pt-show-names", "pt-only-exam"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", () => {
+        ptState.showZ = document.getElementById("pt-show-z").checked;
+        ptState.showNames = document.getElementById("pt-show-names").checked;
+        ptState.onlyExam = document.getElementById("pt-only-exam").checked;
+        renderPtableGrid();
+      });
+    });
+    const pb = document.getElementById("btn-print-pt-blank");
+    const pm = document.getElementById("btn-print-pt-marked");
+    if (pb) pb.addEventListener("click", () => printPtable("blank"));
+    if (pm) pm.addEventListener("click", () => printPtable("marked"));
+    renderPtableGrid();
+    renderPtableSidePanel();
+  }
+
+  // ===================== EVALUACIÓN ORAL Y AUDIO (DICTADO EDITABLE es-AR) =====================
+  const ORAL_EVAL_ITEMS = [
+    { id: "oq6", term: 2, unit: "Unidad 6 ★ Octeto y Lewis", q: "¿Por qué se unen los átomos según la regla del octeto?",
+      hint: "Incluí: gas inerte/noble, 8 electrones en el último nivel (2 en hidrógeno), estabilidad.",
+      a: ORAL_QUESTIONS[5].a,
+      keywords: [
+        { label: "Gas noble / inerte", re: "gas (noble|inerte)" },
+        { label: "8 electrones / octeto", re: "(8|ocho) electron|octeto" },
+        { label: "Último nivel", re: "ultimo nivel|capa externa|valencia" },
+        { label: "Estabilidad", re: "estab" }
+      ] },
+    { id: "oq7", term: 2, unit: "Unidad 6 ★ Uniones Químicas", q: "Explicá los 3 tipos de uniones interatómicas (entre quiénes se dan y cómo se unen).",
+      hint: "Incluí: Iónica (Metal + No Metal, cede/transfiere e⁻), Covalente (No Metal + No Metal, comparte e⁻), Metálica (Metal + Metal, nube de electrones).",
+      a: ORAL_QUESTIONS[6].a,
+      keywords: [
+        { label: "Iónica: Metal + No Metal", re: "ionic" },
+        { label: "Transfiere / cede e⁻", re: "transfer|transfir|ced|cation|anion" },
+        { label: "Covalente: comparten e⁻", re: "covalent" },
+        { label: "Comparten pares / moléculas", re: "compart|molecul" },
+        { label: "Metálica: nube de electrones", re: "metalic.*nube|nube.*electron|mar de electron" }
+      ] },
+    { id: "oq8", term: 2, unit: "Unidad 6 ★ Propiedades", q: "¿Por qué un compuesto iónico conduce electricidad disuelto en agua y uno metálico ya en estado sólido?",
+      hint: "Incluí: iones fijos en sólido vs libres al fundirse/disolverse; nube de electrones libres en metales.",
+      a: ORAL_QUESTIONS[7].a,
+      keywords: [
+        { label: "Iones fijos en sólido", re: "ion.*fij|solido" },
+        { label: "Disuelto o fundido", re: "disuelt|fundid|agua" },
+        { label: "Metales: nube de e⁻ libres", re: "nube|electron.*libr" }
+      ] },
+    { id: "oq9", term: 2, unit: "Unidad 7 · Reacciones Químicas", q: "¿Qué diferencia hay entre energía de activación y energía de reacción?",
+      hint: "Incluí: barrera o impulso inicial (chispa) vs balance total de energía.",
+      a: ORAL_QUESTIONS[8].a,
+      keywords: [
+        { label: "Activación = barrera inicial", re: "activacion|inicial|barrera|impulso|chispa" },
+        { label: "Romper enlaces", re: "romp|enlace|arranc|inici" },
+        { label: "Energía de reacción = balance total", re: "balance|total|transformacion" }
+      ] },
+    { id: "oq10", term: 2, unit: "Unidad 7 · Tipos de Reacciones", q: "¿Cuáles son los 4 tipos principales de reacciones químicas vistas en clase?",
+      hint: "Incluí: combinación/síntesis, descomposición, desplazamiento/sustitución, óxido-reducción (redox).",
+      a: ORAL_QUESTIONS[9].a,
+      keywords: [
+        { label: "Combinación / síntesis", re: "combinacion|sintesis" },
+        { label: "Descomposición", re: "descomposicion" },
+        { label: "Desplazamiento / sustitución", re: "desplazamiento|sustitucion|precipitacion|neutralizacion" },
+        { label: "Óxido-reducción / redox", re: "oxido|reduccion|redox" }
+      ] },
+    { id: "oq11", term: 2, unit: "Unidad 8 · Radiactividad", q: "Compará las radiaciones alfa, beta y gamma (qué son y qué las detiene).",
+      hint: "Incluí: alfa (helio, papel), beta (electrones, aluminio/madera), gamma (ondas, plomo).",
+      a: ORAL_QUESTIONS[10].a,
+      keywords: [
+        { label: "Alfa: helio / papel", re: "alfa.*(helio|papel)|papel.*alfa" },
+        { label: "Beta: electrones / aluminio", re: "beta.*(electron|aluminio|madera)" },
+        { label: "Gamma: ondas / plomo", re: "gamma.*(onda|plomo|penetr)" }
+      ] },
+    { id: "oq12", term: 2, unit: "Unidad 8 · Fisión y Fusión", q: "¿Cuál es la diferencia entre fisión y fusión nuclear?",
+      hint: "Incluí: fisión (rompe núcleo pesado, centrales) y fusión (une núcleos livianos, Sol/estrellas).",
+      a: ORAL_QUESTIONS[11].a,
+      keywords: [
+        { label: "Fisión: rompe núcleo pesado", re: "fision.*(romp|divid|pesad|central)" },
+        { label: "Fusión: une núcleos livianos", re: "fusion.*(un|livian|sol|estrell)" }
+      ] },
+    { id: "oq1", term: 1, unit: "Unidad 1 · Diagnóstico", q: "¿Cómo está formada la materia y cuál es la diferencia entre átomo y molécula?",
+      hint: "Incluí: partículas, átomo (unidad del elemento) y molécula (2 o más átomos unidos).",
+      a: ORAL_QUESTIONS[0].a,
+      keywords: [
+        { label: "Partículas", re: "particul" },
+        { label: "Átomo = unidad", re: "atomo" },
+        { label: "Molécula = unión de átomos", re: "molecul.*(union|dos|varios|atom)" }
+      ] },
+    { id: "oq2", term: 1, unit: "Unidad 2 · Tabla Periódica", q: "¿Qué significan Z, A, Período y Grupo en la tabla periódica?",
+      hint: "Incluí: Z = protones, A = protones + neutrones, Período = niveles, Grupo = electrones externos.",
+      a: ORAL_QUESTIONS[1].a,
+      keywords: [
+        { label: "Z = número atómico / protones", re: "proton|numero atomico" },
+        { label: "A = masa / p + n", re: "masico|neutron" },
+        { label: "Período = niveles", re: "periodo.*nivel|nivel" },
+        { label: "Grupo = e⁻ externos", re: "grupo" }
+      ] },
+    { id: "oq3", term: 1, unit: "Unidad 3 · Modelos Atómicos", q: "Resumí la evolución del átomo desde Demócrito hasta Bohr y la actualidad.",
+      hint: "Incluí: Demócrito, Dalton, Thomson (electrón), Rutherford (núcleo), Bohr (niveles).",
+      a: ORAL_QUESTIONS[2].a,
+      keywords: [
+        { label: "Dalton / Demócrito", re: "democrito|dalton" },
+        { label: "Thomson (electrón)", re: "thomson|electron" },
+        { label: "Rutherford (núcleo)", re: "rutherford|nucleo" },
+        { label: "Bohr (niveles)", re: "bohr|nivel|orbital" }
+      ] },
+    { id: "oq4", term: 1, unit: "Unidad 4 · Isótopos e Isóbaros", q: "¿Cuál es la diferencia entre isótopos e isóbaros? Da un ejemplo.",
+      hint: "Incluí: isótopos (igual Z, distinto A), isóbaros (igual A, distinto Z, ej. Ca-40 y Ar-40).",
+      a: ORAL_QUESTIONS[3].a,
+      keywords: [
+        { label: "Isótopos: igual Z", re: "isotop" },
+        { label: "Isóbaros: igual A", re: "isobar" },
+        { label: "Ejemplo (C-12/14 o Ca/Ar)", re: "carbono|calcio|argon|40" }
+      ] },
+    { id: "oq5", term: 1, unit: "Unidad 5 · Iones", q: "¿Cómo se forma un catión y cómo un anión? ¿Cambia el tamaño del átomo?",
+      hint: "Incluí: catión (+) cede electrones y queda más chico; anión (−) gana electrones.",
+      a: ORAL_QUESTIONS[4].a,
+      keywords: [
+        { label: "Catión (+) pierde e⁻", re: "cation.*(pierd|ced|positiv)" },
+        { label: "Queda más chico", re: "chico|menor|redu" },
+        { label: "Anión (−) gana e⁻", re: "anion.*(gan|acept|negativ)" }
+      ] }
+  ];
+
+  function normSpeech(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  let oralRuntime = {
+    activeId: null, activeMode: null, recognition: null, wantDictate: false, recSessionId: 0,
+    restartTimer: null, pauseFallbackTimer: null, wakeLock: null, mediaRecorder: null, mediaStream: null,
+    audioChunks: [], audioUrls: {}, interimText: {}, pendingInterim: {}, evalResults: {},
+    lastCommittedSeg: "", lastCommittedAt: 0
+  };
+
+  async function acquireWakeLock() {
+    try {
+      if ("wakeLock" in navigator && !oralRuntime.wakeLock) {
+        oralRuntime.wakeLock = await navigator.wakeLock.request("screen");
+        oralRuntime.wakeLock.addEventListener("release", () => { oralRuntime.wakeLock = null; });
+      }
+    } catch (e) {}
+  }
+
+  function releaseWakeLock() {
+    try { if (oralRuntime.wakeLock) { oralRuntime.wakeLock.release(); oralRuntime.wakeLock = null; } } catch (e) {}
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && oralRuntime.wantDictate) acquireWakeLock();
   });
+
+  function updateOralProgressBadge() {
+    const b = document.getElementById("oral-progress-badge");
+    if (!b) return;
+    const answered = ORAL_EVAL_ITEMS.filter(q => (state.oralAnswers[q.id] || "").trim().length > 0).length;
+    b.textContent = `${answered} / ${ORAL_EVAL_ITEMS.length} respondidas`;
+  }
+
+  function updateOralCardUi(qid) {
+    const micBtn = document.getElementById("oral-mic-" + qid);
+    const recBtn = document.getElementById("oral-rec-" + qid);
+    const intEl = document.getElementById("oral-interim-" + qid);
+    const liveEl = document.getElementById("oral-live-" + qid);
+    const isDict = oralRuntime.activeId === qid && oralRuntime.activeMode === "dictate";
+    const isRec = oralRuntime.activeId === qid && oralRuntime.activeMode === "audiorec";
+    const hasTxt = ((document.getElementById("oral-ta-" + qid)?.value) || state.oralAnswers[qid] || "").trim().length > 0;
+    if (micBtn) {
+      micBtn.classList.toggle("recording", isDict);
+      micBtn.textContent = isDict ? "⏸️ Pausar / Detener" : (hasTxt ? "🎤 Continuar grabando" : "🎤 Grabar respuesta");
+    }
+    if (recBtn) {
+      recBtn.classList.toggle("recording", isRec);
+      recBtn.textContent = isRec ? "⏹️ Detener audio" : "🎙️ Audio (escucharme)";
+    }
+    if (intEl) {
+      const msg = oralRuntime.interimText[qid] || "";
+      intEl.style.display = msg ? "block" : "none";
+      intEl.textContent = msg;
+    }
+    if (liveEl) {
+      const pend = (oralRuntime.pendingInterim[qid] || "").trim();
+      liveEl.style.display = (isDict && pend) ? "block" : "none";
+      liveEl.textContent = pend ? ("💬 En vivo: " + pend) : "";
+    }
+  }
+
+  function appendSpeechSegment(qid, rawText) {
+    const clean = String(rawText || "").replace(/\s+/g, " ").trim();
+    if (!clean) return false;
+    const now = Date.now();
+    if (oralRuntime.lastCommittedSeg && normSpeech(clean) === normSpeech(oralRuntime.lastCommittedSeg) && (now - oralRuntime.lastCommittedAt) < 3500) return false;
+    const ta = document.getElementById("oral-ta-" + qid);
+    const cur = (ta ? ta.value : (state.oralAnswers[qid] || "")).trim();
+    let toAppend = clean;
+    if (cur) {
+      const pw = cur.split(/\s+/), nw = clean.split(/\s+/);
+      for (let k = Math.min(8, pw.length, nw.length); k >= 1; k--) {
+        if (normSpeech(pw.slice(-k).join(" ")) === normSpeech(nw.slice(0, k).join(" "))) {
+          toAppend = nw.slice(k).join(" ").trim();
+          break;
+        }
+      }
+    }
+    if (!toAppend) return false;
+    const merged = cur ? (cur + " " + toAppend) : toAppend;
+    if (ta) ta.value = merged;
+    state.oralAnswers[qid] = merged;
+    oralRuntime.lastCommittedSeg = clean;
+    oralRuntime.lastCommittedAt = now;
+    saveState();
+    updateOralProgressBadge();
+    if (oralRuntime.evalResults[qid]) evaluateOralAnswer(qid);
+    return true;
+  }
+
+  function rescuePendingInterim(qid) {
+    const p = (oralRuntime.pendingInterim[qid] || "").trim();
+    if (!p) return false;
+    oralRuntime.pendingInterim[qid] = "";
+    return appendSpeechSegment(qid, p);
+  }
+
+  function stopOralSession(focusTaId, keepNotice) {
+    const prevId = oralRuntime.activeId;
+    oralRuntime.wantDictate = false;
+    if (oralRuntime.restartTimer) { clearTimeout(oralRuntime.restartTimer); oralRuntime.restartTimer = null; }
+    if (oralRuntime.pauseFallbackTimer) { clearTimeout(oralRuntime.pauseFallbackTimer); oralRuntime.pauseFallbackTimer = null; }
+    oralRuntime.recSessionId += 1;
+    if (oralRuntime.recognition) {
+      try { oralRuntime.recognition.onresult = null; oralRuntime.recognition.onerror = null; oralRuntime.recognition.onend = null; oralRuntime.recognition.stop(); } catch (e) {}
+      oralRuntime.recognition = null;
+    }
+    if (oralRuntime.mediaRecorder && oralRuntime.mediaRecorder.state !== "inactive") { try { oralRuntime.mediaRecorder.stop(); } catch (e) {} }
+    if (oralRuntime.mediaStream) { try { oralRuntime.mediaStream.getTracks().forEach(t => t.stop()); } catch (e) {} oralRuntime.mediaStream = null; }
+    if (prevId) {
+      rescuePendingInterim(prevId);
+      const ta = document.getElementById("oral-ta-" + prevId);
+      if (ta) { state.oralAnswers[prevId] = ta.value; saveState(); updateOralProgressBadge(); }
+    }
+    oralRuntime.activeId = null; oralRuntime.activeMode = null;
+    releaseWakeLock();
+    if (prevId) {
+      oralRuntime.pendingInterim[prevId] = "";
+      if (!keepNotice) oralRuntime.interimText[prevId] = "";
+      updateOralCardUi(prevId);
+    }
+    if (focusTaId) { const ta = document.getElementById("oral-ta-" + focusTaId); if (ta) ta.focus(); }
+  }
+
+  function toggleOralDictate(qid) {
+    if (oralRuntime.activeId === qid && oralRuntime.activeMode === "dictate") {
+      oralRuntime.wantDictate = false;
+      oralRuntime.activeId = null; oralRuntime.activeMode = null;
+      if (oralRuntime.restartTimer) { clearTimeout(oralRuntime.restartTimer); oralRuntime.restartTimer = null; }
+      oralRuntime.interimText[qid] = "⏳ Finalizando última frase...";
+      updateOralCardUi(qid);
+      const curSid = oralRuntime.recSessionId;
+      if (oralRuntime.recognition) { try { oralRuntime.recognition.stop(); } catch (e) {} }
+      if (oralRuntime.pauseFallbackTimer) clearTimeout(oralRuntime.pauseFallbackTimer);
+      oralRuntime.pauseFallbackTimer = setTimeout(() => {
+        if (oralRuntime.recSessionId === curSid && !oralRuntime.wantDictate) {
+          rescuePendingInterim(qid);
+          oralRuntime.recognition = null;
+          releaseWakeLock();
+          oralRuntime.interimText[qid] = "✅ Grabación pausada y guardada. Podés editar arriba o tocar 'Continuar grabando'.";
+          updateOralCardUi(qid);
+        }
+      }, 900);
+      document.getElementById("oral-ta-" + qid)?.focus();
+      return;
+    }
+    stopOralSession(null, false);
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      oralRuntime.interimText[qid] = "Tu navegador no soporta dictado por voz. Usá Chrome/Edge o el micrófono del teclado del celu.";
+      updateOralCardUi(qid);
+      return;
+    }
+    oralRuntime.wantDictate = true; oralRuntime.activeId = qid; oralRuntime.activeMode = "dictate";
+    oralRuntime.pendingInterim[qid] = ""; oralRuntime.lastCommittedSeg = ""; oralRuntime.lastCommittedAt = 0;
+    const mySid = ++oralRuntime.recSessionId;
+    const isAndroid = /Android/i.test(navigator.userAgent || "");
+    acquireWakeLock();
+    oralRuntime.interimText[qid] = "🔴 Escuchando (es-AR · pantalla activa)... hablá tranquilo.";
+    updateOralCardUi(qid);
+
+    function startCycle() {
+      if (!oralRuntime.wantDictate || oralRuntime.recSessionId !== mySid || oralRuntime.activeId !== qid) return;
+      try {
+        const inst = new SpeechRec();
+        inst.lang = "es-AR";
+        inst.interimResults = true;
+        inst.continuous = !isAndroid;
+        inst.onresult = (ev) => {
+          if (oralRuntime.recSessionId !== mySid) return;
+          let fin = "", inter = "";
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const tr = ev.results[i][0]?.transcript || "";
+            if (ev.results[i].isFinal) fin += (fin ? " " : "") + tr;
+            else inter += (inter ? " " : "") + tr;
+          }
+          if (fin.trim()) { oralRuntime.pendingInterim[qid] = ""; appendSpeechSegment(qid, fin); }
+          oralRuntime.pendingInterim[qid] = inter.trim();
+          oralRuntime.interimText[qid] = oralRuntime.wantDictate ? "🔴 Escuchando (es-AR · pantalla activa)..." : "⏳ Finalizando última frase...";
+          updateOralCardUi(qid);
+        };
+        inst.onerror = (ev) => {
+          if (oralRuntime.recSessionId !== mySid) return;
+          if (ev.error === "no-speech" && oralRuntime.wantDictate) return;
+          if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+            oralRuntime.interimText[qid] = "⚠️ Permiso de micrófono bloqueado. Habilitá el micrófono en el navegador.";
+            stopOralSession(null, true);
+          }
+        };
+        inst.onend = () => {
+          if (oralRuntime.recSessionId !== mySid) return;
+          rescuePendingInterim(qid);
+          if (oralRuntime.wantDictate && oralRuntime.activeId === qid) {
+            oralRuntime.restartTimer = setTimeout(startCycle, isAndroid ? 220 : 120);
+          } else {
+            if (oralRuntime.pauseFallbackTimer) { clearTimeout(oralRuntime.pauseFallbackTimer); oralRuntime.pauseFallbackTimer = null; }
+            oralRuntime.recognition = null;
+            releaseWakeLock();
+            oralRuntime.interimText[qid] = "✅ Grabación pausada y guardada.";
+            updateOralCardUi(qid);
+          }
+        };
+        oralRuntime.recognition = inst;
+        inst.start();
+      } catch (e) {
+        oralRuntime.interimText[qid] = "⚠️ No se pudo iniciar el micrófono.";
+        stopOralSession(null, true);
+      }
+    }
+    startCycle();
+  }
+
+  async function toggleOralAudioRec(qid) {
+    if (oralRuntime.activeId === qid && oralRuntime.activeMode === "audiorec") { stopOralSession(null, false); return; }
+    stopOralSession(null, false);
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      oralRuntime.interimText[qid] = "Tu navegador no soporta grabación de audio local."; updateOralCardUi(qid); return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mr = new MediaRecorder(stream);
+      oralRuntime.activeId = qid; oralRuntime.activeMode = "audiorec"; oralRuntime.mediaStream = stream; oralRuntime.mediaRecorder = mr; oralRuntime.audioChunks = [];
+      mr.ondataavailable = (e) => { if (e.data && e.data.size > 0) oralRuntime.audioChunks.push(e.data); };
+      mr.onstop = () => {
+        const blob = new Blob(oralRuntime.audioChunks, { type: mr.mimeType || "audio/webm" });
+        if (oralRuntime.audioUrls[qid]) URL.revokeObjectURL(oralRuntime.audioUrls[qid]);
+        oralRuntime.audioUrls[qid] = URL.createObjectURL(blob);
+        const box = document.getElementById("oral-audio-" + qid);
+        if (box) {
+          box.style.display = "flex";
+          box.innerHTML = `<span style="font-size:0.84rem;font-weight:700;color:var(--navy);">🎧 Tu grabación:</span><audio controls src="${oralRuntime.audioUrls[qid]}" style="height:34px;max-width:100%;"></audio>`;
+        }
+      };
+      mr.start();
+      oralRuntime.interimText[qid] = "🎙️ Grabando audio para escucharte...";
+      updateOralCardUi(qid);
+    } catch (e) {
+      oralRuntime.interimText[qid] = "⚠️ No se pudo acceder al micrófono para grabar audio.";
+      updateOralCardUi(qid);
+    }
+  }
+
+  function evaluateOralAnswer(qid) {
+    const qObj = ORAL_EVAL_ITEMS.find(x => x.id === qid);
+    const evalEl = document.getElementById("oral-eval-" + qid);
+    const ta = document.getElementById("oral-ta-" + qid);
+    if (!qObj || !evalEl) return;
+    const raw = (ta ? ta.value : (state.oralAnswers[qid] || "")).trim();
+    if (!raw) {
+      evalEl.style.display = "block";
+      evalEl.innerHTML = `<strong style="color:#b45309;">⚠️ Todavía no hay texto para evaluar.</strong> Tocá <strong>🎤 Grabar respuesta</strong> o escribí arriba.`;
+      return;
+    }
+    const norm = normSpeech(raw);
+    const hits = [], misses = [];
+    qObj.keywords.forEach(kw => {
+      if (new RegExp(kw.re, "i").test(norm)) hits.push(kw.label);
+      else misses.push(kw.label);
+    });
+    const pct = Math.round((hits.length / qObj.keywords.length) * 100);
+    if (pct >= 65) {
+      state.oralDone[qObj.q] = true;
+      saveState();
+    }
+    oralRuntime.evalResults[qid] = { pct, hits, misses };
+    evalEl.style.display = "block";
+    evalEl.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <strong>Sugerencia de evaluación: ${hits.length} / ${qObj.keywords.length} conceptos clave (${pct}%)</strong>
+        <span style="font-size:0.84rem;font-weight:700;color:${pct >= 75 ? "#15803d" : pct >= 45 ? "#b45309" : "#b91c1c"};">${pct >= 75 ? "¡Excelente explicación!" : pct >= 45 ? "Bien encaminada, agregá lo que falta" : "Faltan ideas clave de la carpeta"}</span>
+      </div>
+      <div class="kw-pills">
+        ${hits.map(h => `<span class="kw-pill hit">✅ ${h}</span>`).join("")}
+        ${misses.map(m => `<span class="kw-pill miss">⬜ Falta: ${m}</span>`).join("")}
+      </div>`;
+  }
+
+  function renderOralEvalList() {
+    const container = document.getElementById("oral-questions-list");
+    if (!container) return;
+    const list = state.term === "all" ? ORAL_EVAL_ITEMS : ORAL_EVAL_ITEMS.filter(o => o.term === Number(state.term));
+    container.innerHTML = list.map((qObj, idx) => {
+      const savedTxt = state.oralAnswers[qObj.id] || "";
+      return `<div class="oral-q-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <span class="badge ${qObj.term === 2 ? "badge-cov" : "badge-ion"}">${qObj.term}° Cuat. · ${qObj.unit}</span>
+          <span class="muted">Consigna ${idx + 1} de ${list.length}</span>
+        </div>
+        <h3 style="margin:0 0 4px;color:var(--navy);font-size:1.03rem;">${idx + 1}. ${qObj.q}</h3>
+        <div class="muted" style="margin-bottom:8px;">💡 ${qObj.hint}</div>
+        <div class="oral-btn-row">
+          <button type="button" class="mic-btn" id="oral-mic-${qObj.id}" data-oral-dictate="${qObj.id}">${savedTxt.trim() ? "🎤 Continuar grabando" : "🎤 Grabar respuesta"}</button>
+          <button type="button" class="btn btn-sm" id="oral-rec-${qObj.id}" data-oral-audiorec="${qObj.id}">🎙️ Audio (escucharme)</button>
+          <button type="button" class="btn btn-primary btn-sm" data-oral-eval="${qObj.id}">🔍 Evaluar mi respuesta</button>
+          <button type="button" class="btn btn-sm" data-oral-model="${qObj.id}">📖 Ver respuesta modelo</button>
+          <button type="button" class="btn btn-sm" data-oral-speak="${qObj.id}">🔊 Escuchar pregunta</button>
+          <button type="button" class="btn btn-sm" data-oral-clear="${qObj.id}">🧹 Borrar texto</button>
+        </div>
+        <div class="interim-bar" id="oral-interim-${qObj.id}" style="display:none;"></div>
+        <textarea class="oral-textarea" id="oral-ta-${qObj.id}" placeholder="Tocá '🎤 Grabar respuesta' para dictar tu respuesta por voz, o escribí acá...">${savedTxt.replace(/</g, "&lt;")}</textarea>
+        <div class="live-preview-line" id="oral-live-${qObj.id}" style="display:none;"></div>
+        <div class="audio-player-box" id="oral-audio-${qObj.id}" style="display:none;"></div>
+        <div class="eval-result-box" id="oral-eval-${qObj.id}" style="display:none;"></div>
+        <div class="model-ans-box" id="oral-model-${qObj.id}" style="display:none;"><strong>Respuesta modelo:</strong> ${qObj.a}</div>
+      </div>`;
+    }).join("");
+
+    container.querySelectorAll(".oral-textarea").forEach(ta => {
+      ta.addEventListener("input", () => {
+        const qid = ta.id.replace("oral-ta-", "");
+        state.oralAnswers[qid] = ta.value;
+        saveState();
+        updateOralProgressBadge();
+        updateOralCardUi(qid);
+      });
+    });
+    container.querySelectorAll("[data-oral-dictate]").forEach(b => b.addEventListener("click", () => toggleOralDictate(b.getAttribute("data-oral-dictate"))));
+    container.querySelectorAll("[data-oral-audiorec]").forEach(b => b.addEventListener("click", () => toggleOralAudioRec(b.getAttribute("data-oral-audiorec"))));
+    container.querySelectorAll("[data-oral-eval]").forEach(b => b.addEventListener("click", () => evaluateOralAnswer(b.getAttribute("data-oral-eval"))));
+    container.querySelectorAll("[data-oral-model]").forEach(b => b.addEventListener("click", () => {
+      const m = document.getElementById("oral-model-" + b.getAttribute("data-oral-model"));
+      if (m) m.style.display = m.style.display === "none" ? "block" : "none";
+    }));
+    container.querySelectorAll("[data-oral-speak]").forEach(b => b.addEventListener("click", () => {
+      const qObj = ORAL_EVAL_ITEMS.find(x => x.id === b.getAttribute("data-oral-speak"));
+      if (qObj && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(qObj.q);
+        u.lang = "es-AR"; u.rate = 0.96;
+        window.speechSynthesis.speak(u);
+      }
+    }));
+    container.querySelectorAll("[data-oral-clear]").forEach(b => b.addEventListener("click", () => {
+      const qid = b.getAttribute("data-oral-clear");
+      delete state.oralAnswers[qid];
+      saveState();
+      const ta = document.getElementById("oral-ta-" + qid);
+      if (ta) ta.value = "";
+      const ev = document.getElementById("oral-eval-" + qid);
+      if (ev) ev.style.display = "none";
+      updateOralProgressBadge();
+      updateOralCardUi(qid);
+    }));
+    updateOralProgressBadge();
+  }
+
+  function rebuildOralList() {
+    renderOralEvalList();
+  }
+
+  function initOralEvalModule() {
+    renderOralEvalList();
+    const copyBtn = document.getElementById("btn-oral-copy");
+    if (copyBtn) copyBtn.addEventListener("click", () => {
+      const txt = ORAL_EVAL_ITEMS.map((q, i) => `${i + 1}. ${q.q}\nRespuesta: ${(state.oralAnswers[q.id] || "(sin responder)").trim()}`).join("\n\n");
+      navigator.clipboard?.writeText(txt).then(() => { copyBtn.textContent = "✅ ¡Copiadas!"; setTimeout(() => { copyBtn.textContent = "📋 Copiar respuestas"; }, 1800); });
+    });
+    const printBtn = document.getElementById("btn-oral-print");
+    if (printBtn) printBtn.addEventListener("click", () => {
+      const sheet = document.getElementById("oral-print-sheet");
+      if (!sheet) return;
+      sheet.innerHTML = `<h2 style="margin:0 0 8px;">Físico-Química 3° · Mis Respuestas Orales / Escritas</h2>` +
+        ORAL_EVAL_ITEMS.map((q, i) => `<div style="margin-bottom:10px;border-bottom:1px solid #cbd5e1;padding-bottom:8px;">
+          <div style="font-weight:700;font-size:12px;">${i + 1}. ${q.q}</div>
+          <div style="font-size:11px;margin-top:4px;white-space:pre-wrap;">${(state.oralAnswers[q.id] || "(sin responder)").replace(/</g, "&lt;")}</div>
+        </div>`).join("");
+      document.body.classList.remove("printing-ptable");
+      document.body.classList.add("printing-oral");
+      window.onafterprint = () => { document.body.classList.remove("printing-oral"); };
+      setTimeout(() => { window.print(); }, 150);
+    });
+  }
 
   function renderProgressPanel() {
     const box = document.getElementById("progressSummaryCards");
@@ -2734,19 +3835,119 @@
   }
 
   document.getElementById("btnResetProgress").addEventListener("click", () => {
-    state = { term: state.term, theoryDone:{}, bohrSolved:[], ionsSolved:[], eqSolved:[], fcKnown:{}, oralDone:{}, bestSim:{ eval1:null, eval2:null, cuat2:null, int:null } };
+    state = { term: state.term, theoryDone:{}, bohrSolved:[], ionsSolved:[], eqSolved:[], fcKnown:{}, oralDone:{}, oralAnswers:{}, userPtablePaint:{}, bestSim:{ eval1:null, eval2:null, cuat2:null, int:null } };
     saveState();
     renderRoadmap();
     renderMiniChecks();
+    renderPtableGrid();
+    renderPtableSidePanel();
     applyTermFilter();
   });
 
+  // ===================== TAB TEMARIO EXAMEN (UNIONES QUÍMICAS) =====================
+  const EX_QUIZ_BANK = [
+    { q: "¿Por qué se unen los átomos para formar sustancias?", opts: ["Para completar 8 electrones externos (estabilidad de gas noble)", "Para perder todos sus protones", "Porque los gases nobles son muy reactivos", "Para aumentar su número másico"], ans: 0, exp: "Los átomos aislados suelen ser inestables y buscan completar el octeto (8 e⁻ externos; 2 en el hidrógeno) como el gas noble más cercano." },
+    { q: "¿Cuáles son las tres uniones interatómicas principales?", opts: ["London, Dipolo-Dipolo y Puente Hidrógeno", "Iónica, Covalente y Metálica", "Fisión, Fusión y Radiactividad", "Protón, Neutrón y Electrón"], ans: 1, exp: "Las interatómicas (entre átomos) son Iónica, Covalente y Metálica; London y Puente Hidrógeno son intermoleculares." },
+    { q: "¿Entre qué elementos se produce la Unión Iónica y cómo ocurre?", opts: ["No Metal + No Metal, compartiendo electrones", "Metal + No Metal, transfiriendo electrones", "Metal + Metal, en nube de electrones", "Gas noble + Metal, sin electrones"], ans: 1, exp: "En la unión iónica, el Metal cede electrones al No Metal formando cationes (+) y aniones (−) que se atraen." },
+    { q: "¿Entre qué elementos se produce la Unión Covalente y qué partículas forma?", opts: ["No Metal + No Metal compartiendo pares de e⁻; forma moléculas", "Metal + No Metal transfiriendo e⁻; forma cristales", "Metal + Metal; forma aleaciones", "Solo gases nobles; forma iones"], ans: 0, exp: "En la unión covalente los no metales comparten pares de electrones del último nivel y forman moléculas." },
+    { q: "¿Qué es un Catión y cómo cambia su tamaño respecto al átomo neutro?", opts: ["Gana electrones (−) y queda más grande", "Cede/pierde electrones (+) y queda MÁS CHICO", "No cambia electrones y tiene carga 0", "Gana protones en el núcleo"], ans: 1, exp: "Un catión (+) se forma cuando un metal pierde electrones; al quedar con menos electrones, su tamaño disminuye (es más chico)." },
+    { q: "Un átomo no metálico que gana electrones se transforma en:", opts: ["Catión (+)", "Anión (−)", "Isóbaro", "Gas noble"], ans: 1, exp: "Al aceptar electrones (carga negativa), el no metal se convierte en un anión (−)." },
+    { q: "Según la Evaluación 2, el compuesto CaF₂ (Calcio + Flúor) presenta unión:", opts: ["Covalente doble", "Metálica", "Iónica (Metal + No Metal)", "Puente Hidrógeno"], ans: 2, exp: "El Calcio (Grupo 2, Metal) cede 1 e⁻ a cada uno de los 2 Flúor (Grupo 17, No Metal): Ca²⁺ [F]⁻ [F]⁻." },
+    { q: "En la molécula de oxígeno (O₂) y en el dióxido de carbono (CO₂), ¿qué tipo de unión y enlace hay?", opts: ["Unión Iónica con transferencia de e⁻", "Unión Covalente con enlaces dobles (O=O y O=C=O)", "Unión Metálica", "Enlace triple en ambos"], ans: 1, exp: "Oxígeno y Carbono son no metales: comparten 2 pares de electrones (enlaces dobles)." },
+    { q: "¿Qué propiedad corresponde a los compuestos IÓNICOS?", opts: ["Puntos de fusión bajos (< 400 °C) y gaseosos", "Puntos de fusión altos (> 600 °C) y conducen solo fundidos o disueltos", "Conducen electricidad en estado sólido como los cables", "Insolubles en agua y solubles en éter"], ans: 1, exp: "Los compuestos iónicos forman redes cristalinas firmes (P. fusión > 600 °C) y conducen al liberar sus iones en agua o fundidos." },
+    { q: "¿Qué error NO hay que cometer si preguntan cómo se produce la Unión Metálica?", opts: ["Decir que es entre metales", "Decir que tiene nube de electrones libres", "Confundirla escribiendo la definición de orbital atómico", "Decir que conduce electricidad"], ans: 2, exp: "En la Evaluación 2 se descontó puntaje por definir orbital atómico. Lo correcto: red de cationes metálicos inmersos en una nube o mar de electrones libres." }
+  ];
+
+  function initExamenHoyModule() {
+    function syncExChecks() {
+      const done = ["e1", "e2", "e3", "e4"].filter(k => !!state.theoryDone[k]).length;
+      const badge = document.getElementById("ex-topics-count");
+      if (badge) badge.textContent = `${done} / 4 bloques repasados`;
+      document.querySelectorAll("[data-ex-chk]").forEach(cb => {
+        cb.checked = !!state.theoryDone[cb.getAttribute("data-ex-chk")];
+      });
+    }
+    document.querySelectorAll("[data-ex-chk]").forEach(cb => {
+      cb.addEventListener("change", () => {
+        state.theoryDone[cb.getAttribute("data-ex-chk")] = cb.checked;
+        saveState();
+        syncExChecks();
+      });
+    });
+    document.querySelectorAll("[data-jump-tab]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-jump-tab")));
+    });
+    syncExChecks();
+
+    const startBtn = document.getElementById("btn-start-ex-quiz");
+    const stage = document.getElementById("ex-quiz-stage");
+    if (!startBtn || !stage) return;
+    let exQ = { list: [], idx: 0, score: 0, answered: false, picked: null };
+
+    function renderExQ() {
+      if (exQ.idx >= exQ.list.length) {
+        const nota = ((exQ.score / exQ.list.length) * 10).toFixed(1);
+        stage.innerHTML = `<div class="step-banner" style="background:${Number(nota) >= 8 ? "#dcfce7" : "#fef3c7"};border-color:${Number(nota) >= 8 ? "#16a34a" : "#d97706"};margin:0;">
+          <strong>🏁 Simulacro terminado:</strong> ${exQ.score} / ${exQ.list.length} correctas · Nota estimada: <strong>${nota} / 10</strong>.
+          <div style="margin-top:8px;"><button type="button" class="btn btn-primary btn-sm" id="btn-ex-retry">🔄 Volver a rendir</button></div>
+        </div>`;
+        document.getElementById("btn-ex-retry")?.addEventListener("click", () => {
+          exQ = { list: shuffleArr(EX_QUIZ_BANK), idx: 0, score: 0, answered: false, picked: null };
+          renderExQ();
+        });
+        return;
+      }
+      const item = exQ.list[exQ.idx];
+      stage.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--muted);margin-bottom:6px;">
+          <span>Pregunta ${exQ.idx + 1} de ${exQ.list.length}</span>
+          <span>Aciertos: <strong>${exQ.score}</strong></span>
+        </div>
+        <h3 style="margin:0 0 10px;color:var(--navy);font-size:1.02rem;">${item.q}</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${item.opts.map((opt, i) => {
+            let cls = "mini-opt-btn";
+            if (exQ.answered) {
+              if (i === item.ans) cls += " ok";
+              else if (i === exQ.picked) cls += " err";
+            }
+            return `<button type="button" class="${cls}" style="text-align:left;" data-exopt="${i}" ${exQ.answered ? "disabled" : ""}>${String.fromCharCode(65 + i)}) ${opt}</button>`;
+          }).join("")}
+        </div>
+        ${exQ.answered ? `<div class="step-banner" style="margin:10px 0 0;background:${exQ.picked === item.ans ? "#dcfce7" : "#fee2e2"};border-color:${exQ.picked === item.ans ? "#16a34a" : "#dc2626"};">
+          ${exQ.picked === item.ans ? "✅ ¡Correcto!" : "❌ Revisar:"} ${item.exp}
+          <div style="text-align:right;margin-top:8px;"><button type="button" class="btn btn-navy btn-sm" id="btn-ex-next">${exQ.idx + 1 < exQ.list.length ? "Siguiente ▶" : "Ver nota final"}</button></div>
+        </div>` : ""}`;
+      stage.querySelectorAll("[data-exopt]").forEach(b => {
+        b.addEventListener("click", () => {
+          if (exQ.answered) return;
+          exQ.picked = Number(b.getAttribute("data-exopt"));
+          exQ.answered = true;
+          if (exQ.picked === item.ans) exQ.score += 1;
+          renderExQ();
+        });
+      });
+      document.getElementById("btn-ex-next")?.addEventListener("click", () => {
+        exQ.idx += 1; exQ.answered = false; exQ.picked = null; renderExQ();
+      });
+    }
+
+    startBtn.addEventListener("click", () => {
+      exQ = { list: shuffleArr(EX_QUIZ_BANK), idx: 0, score: 0, answered: false, picked: null };
+      renderExQ();
+    });
+  }
+
   // ===================== INICIALIZACIÓN =====================
+  initExamenHoyModule();
   buildShellControls();
   loadElement("Ca");
   loadIon("K+", false);
   renderPair();
   renderLewis();
+  initMemotestModule();
+  initPtableModule();
+  initOralEvalModule();
   renderEquations();
   renderRadLab("alpha");
   renderRoadmap();
